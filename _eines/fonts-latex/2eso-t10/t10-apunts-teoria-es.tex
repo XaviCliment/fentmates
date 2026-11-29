@@ -1,0 +1,888 @@
+% Apuntes de teoría en PDF · 2.º ESO · Unidad 10: Funciones (versión en castellano)
+% Mateix estil que els apunts de Batxillerat (franja i caixes de teoria en blau, exemples en roig), però més visuals,
+% curts i amb dibuixos, per a l'alumnat de 3r ESO. Es compila amb pdflatex dues vegades (per als enllaços de l'índex),
+% amb logo-fentmates.pdf (_eines/logo/pdf/horitzontal-clar.pdf) al costat.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-nolists]{babel}
+\usepackage[sfdefault,book,lining]{FiraSans}
+\usepackage[italic,noplusnominus,noequal]{mathastext}
+\linespread{1.18}
+\usepackage[a4paper,top=2.4cm,bottom=2.2cm,left=1.6cm,right=1.6cm,headheight=1.1cm,headsep=0.5cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb,cancel}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}\usetikzlibrary{calc,positioning,arrows.meta,decorations.pathreplacing,shapes.geometric}
+\usepackage{fontawesome5}
+\usepackage{ccicons}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Apuntes de teoría. Unidad 10: Funciones. 2.º ESO},pdfsubject={Matemáticas 2.º ESO},pdfkeywords={función, variable independiente, variable dependiente, tablas de valores, gráficas, ecuación de una función, proporcionalidad directa, pendiente, función lineal, ordenada en el origen, función constante, interpretación de gráficas, problemas}}
+
+% colors de la web (bloc d'Àlgebra: blau)
+\definecolor{fmnavy}{HTML}{1B2748}
+\definecolor{fmblue}{HTML}{3D6AA0}
+\definecolor{fmbluel}{HTML}{4E81BD}
+\definecolor{fmyellow}{HTML}{FFC94D}
+\definecolor{fmgold}{HTML}{E9A919}
+\definecolor{fmaccent}{HTML}{FF7A50}
+\definecolor{fmdef}{HTML}{1D4F73}\definecolor{fmdefbg}{HTML}{EEF4F9}
+\definecolor{fmex}{HTML}{A3203A}\definecolor{fmexbg}{HTML}{FBF0F2}
+\definecolor{fmsf}{HTML}{C2410C}
+\definecolor{fmok}{HTML}{15803D}
+\definecolor{fmmuted}{HTML}{5D6685}
+\definecolor{fmsurface}{HTML}{EEF1F8}
+\definecolor{fmA}{HTML}{2F6FD6}\definecolor{fmB}{HTML}{EA6A10}\definecolor{fmR}{HTML}{E11D48}\definecolor{fmK}{HTML}{16A34A}\definecolor{fmV}{HTML}{7C3AED}
+
+% lletres
+\newcommand{\comic}{\fontfamily{ComicNeue-TLF}\selectfont}
+\newcommand{\heavy}{\fontseries{eb}\selectfont}
+\newcommand{\semi}{\fontseries{sb}\selectfont}
+\DeclareUnicodeCharacter{2212}{-}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\lineskip}{4pt}\setlength{\lineskiplimit}{4pt}
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=3pt,topsep=3pt,leftmargin=1.4em}
+\setcounter{secnumdepth}{1}
+\renewcommand{\thesection}{10.\arabic{section}}
+\titleformat{\section}[hang]{\color{fmnavy}\fontsize{23}{27}\heavy\selectfont}{\tcbox[on line,colback=fmblue,colframe=fmblue,arc=3mm,boxsep=2pt,left=6pt,right=6pt,top=3pt,bottom=3pt]{\color{white}\thesection}}{0.45em}{}[\vspace{5pt}{\color{fmblue}\titlerule[2pt]}]
+\titlespacing*{\section}{0pt}{4pt}{6pt}
+\titleformat{\subsection}{\color{fmblue}\Large\semi}{}{0pt}{\faCaretRight\ }
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+
+% frase de cada apartat, «a mà»
+\newcommand{\frase}[1]{\par\vspace{-2pt}{\comic\Large\color{fmbluel}\faCommentDots[regular]\ \ #1\par}\vspace{2pt}}
+\newcommand{\seccio}[3]{\Needspace{16\baselineskip}\section{#2}\hypertarget{#1}{}\frase{#3}}
+% notes a mà dins dels exemples
+\newcommand{\nota}[1]{{\comic\small\color{fmex!85!black}#1}}
+\newcommand{\notab}[1]{{\comic\small\color{fmblue}#1}}
+% bé / malament
+\newcommand{\be}[1]{{\color{fmok}\faCheckCircle}\ \ensuremath{#1}}
+\newcommand{\mal}[1]{{\color{fmR}\faTimesCircle}\ {\color{fmR}\ensuremath{#1}}}
+% pas numerat
+\newcommand{\pas}[1]{\tikz[baseline=(p.base)]\node[circle,fill=fmblue,text=white,inner sep=1.2pt,minimum size=1.25em,font=\small\heavy](p){#1};}
+% etiqueta de color
+\newcommand{\chip}[2]{\tcbox[on line,colback=#1!14,colframe=#1!60,arc=2mm,boxsep=1pt,left=5pt,right=5pt,top=1pt,bottom=1pt]{#2}}
+\newcommand{\fmkey}[1]{\colorbox{fmyellow!55}{\strut #1}}
+\newcommand{\cA}[1]{{\color{fmA}#1}}\newcommand{\cB}[1]{{\color{fmB}#1}}\newcommand{\cK}[1]{{\color{fmK}#1}}\newcommand{\cR}[1]{{\color{fmR}#1}}\newcommand{\cV}[1]{{\color{fmV}#1}}
+
+% caixes
+\tcbset{fmbase/.style={enhanced,arc=3mm,boxrule=1.2pt,left=4mm,right=4mm,top=2mm,bottom=2.5mm,before skip=8pt,after skip=8pt,fonttitle=\heavy\large,before upper=\raggedright}}
+\newtcolorbox{idea}[1][Idea clave]{fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={\faKey\ \ #1}}
+\newtcolorbox{exemple}[1][Ejemplo]{fmbase,colback=fmexbg,colframe=fmex,colbacktitle=fmexbg,coltitle=fmex,title={\faPencil*\ \ #1},titlerule=0.5pt,titlerule style={fmex!40,dashed}}
+\newtcolorbox{compte}[1][¡Cuidado!]{fmbase,colback=fmsf!6,colframe=fmsf,coltitle=white,fonttitle=\comic\bfseries\Large,title={\faExclamationTriangle\ \ #1}}
+\newtcolorbox{truc}[1][Truco]{fmbase,colback=fmyellow!20,colframe=fmgold,colbacktitle=fmyellow,coltitle=fmnavy,fonttitle=\comic\bfseries\Large,title={\faLightbulb[regular]\ \ #1}}
+
+% dibuix de la targeta de la unitat, en blanc
+\newcommand{\fmcard}{\begin{tikzpicture}[x=0.062cm,y=-0.062cm,white,line width=3pt,line cap=round]
+  \begin{scope}[transparency group,opacity=0.15]
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{28}{28}\selectfont] at (14,44) {$y=mx+n$};
+  \draw[line width=2pt] (120,120) -- (235,120) (140,135) -- (140,15); \draw (125,130) -- (230,30);
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\fmbrand}{\raisebox{-0.25\height}{\includegraphics[height=0.5cm]{logo-fentmates.pdf}}}
+
+% regla de Ruffini: #1 = a, #2 = coeficients, #3 = fila del mig (sense el primer), #4 = fila de baix, #5 = nombre de coeficients
+\newcommand{\ruffini}[5]{\begin{tikzpicture}[x=1.25cm,y=0.85cm,every node/.style={font=\large}]
+  \foreach \v [count=\i] in {#2} \node (t\i) at (\i,0) {$\v$};
+  \foreach \v [count=\i] in {#3} {\pgfmathtruncatemacro\j{\i+1}\node (m\j) at (\j,-1) {$\v$};}
+  \foreach \v [count=\i] in {#4} \node (b\i) at (\i,-2.1) {$\v$};
+  \node[text=fmB] at (0,-1) {$#1$};
+  \draw[line width=1.1pt,fmnavy] (0.45,0.5)--(0.45,-1.5) (0.45,-1.5)--(#5+0.5,-1.5);
+  \node[draw=fmR,line width=1.3pt,rounded corners=2mm,minimum size=0.75cm] at (#5,-2.1) {};
+  \draw[-{Latex[length=2.2mm]},fmK,line width=1.1pt] (t1.south) -- (b1.north);
+  \pgfmathtruncatemacro\last{#5-1}
+  \foreach \i in {1,...,\last} {\pgfmathtruncatemacro\j{\i+1}
+    \draw[-{Latex[length=2.2mm]},fmB,line width=1.1pt,shorten >=1pt] (b\i.north east) -- (m\j.south west);
+    \draw[-{Latex[length=2.2mm]},fmA!70,line width=1pt,dashed,shorten >=2pt] ([xshift=8pt]t\j.south) -- ([xshift=8pt]b\j.north);}
+\end{tikzpicture}}
+
+% capçalera i peu
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\fmbrand}
+\fancyhead[R]{\small\color{fmmuted}2.º ESO · Unidad 10: Funciones}
+\fancyfoot[L]{\scriptsize\color{fmmuted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es}{\ccbyncsa}\ \ FentMates · fentmates.org · CC BY-NC-SA 4.0}
+\fancyfoot[R]{\small\color{fmmuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\color{fmmuted!40}\hrule height \headrulewidth}
+\fancypagestyle{primera}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\scriptsize\color{fmmuted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es}{\ccbyncsa}\ \ FentMates · fentmates.org · CC BY-NC-SA 4.0}
+  \fancyfoot[R]{\small\color{fmmuted}\thepage}}
+
+% targeta de l'índex
+\newcommand{\itile}[4]{\begin{tcolorbox}[enhanced,colback=white,colframe=fmblue!35,arc=3mm,boxrule=1pt,boxsep=0pt,left=6pt,right=6pt,top=5pt,bottom=5pt,before skip=0pt,after skip=7pt]
+  \hyperlink{#1}{\begin{minipage}[c]{0.9cm}\centering{\color{fmblue}\LARGE #3}\end{minipage}\hspace{6pt}%
+  \begin{minipage}[c]{0.78\linewidth}{\color{fmblue}\heavy #2}\\[-2pt]{\color{fmnavy}\semi\large #4}\end{minipage}}\end{tcolorbox}}
+
+% taula amb vores arrodonides: el contingut es retalla amb la forma (sense @{} a les vores ni entre columnes)
+\newsavebox\tabclipbox
+\newcommand{\taulaclip}[3][3mm]{\sbox\tabclipbox{#3}\begin{tikzpicture}[baseline=(tcn.base)]
+  \begin{scope}\clip[rounded corners=#1] (0,-\dp\tabclipbox) rectangle (\wd\tabclipbox,\ht\tabclipbox);
+  \node[inner sep=0pt,outer sep=0pt,anchor=base west] (tcn) at (0,0) {\usebox\tabclipbox};\end{scope}
+  \draw[#2,rounded corners=#1] (0,-\dp\tabclipbox) rectangle (\wd\tabclipbox,\ht\tabclipbox);
+\end{tikzpicture}}
+\newcommand{\taularod}[3][fmblue]{\taulaclip{#1,line width=1.2pt}{\renewcommand{\arraystretch}{1.5}\begin{tabular}{#2}#3\end{tabular}}}
+% balança
+\newcommand{\balanca}[3]{\begin{tikzpicture}[scale=#3,transform shape,every node/.style={anchor=center}]
+  \fill[fmnavy] (-0.45,-1.9) rectangle (0.45,-1.75);
+  \fill[fmnavy!80] (-0.12,-1.75) rectangle (0.12,0);
+  \fill[fmgold] (0,0.05) circle (0.13);
+  \draw[fmnavy,line width=2.4pt,line cap=round] (-2,0) -- (2,0);
+  \foreach \s in {-1,1} {
+    \draw[fmmuted,line width=0.8pt] (\s*2,0) -- (\s*2-0.75,-1.05) (\s*2,0) -- (\s*2+0.75,-1.05);
+    \fill[fmyellow!70,draw=fmgold,line width=1pt] (\s*2-0.95,-1.05) arc[start angle=180,end angle=360,x radius=0.95,y radius=0.32] -- cycle;}
+  \node[font=\Large,fill=fmA!15,draw=fmA,rounded corners=1.5mm,inner sep=3pt] at (-2,-0.68) {$#1$};
+  \node[font=\Large,fill=fmB!15,draw=fmB,rounded corners=1.5mm,inner sep=3pt] at (2,-0.68) {$#2$};
+\end{tikzpicture}}
+% eixos amb quadrícula (dins d'un tikzpicture): xmin, xmax, ymin, ymax
+\newcommand{\eixos}[4]{\draw[fmmuted!22,line width=0.4pt] (#1,#3) grid (#2,#4);
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (#1-0.2,0)--(#2+0.4,0) node[right,font=\small]{$x$};
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,#3-0.2)--(0,#4+0.4) node[above,font=\small]{$y$};}
+% taula de traduccions (diccionari) amb les vores arrodonides
+\newcommand{\dic}[2]{#1 & {\large$#2$}\\}
+\newcommand{\dicratio}{0.62}
+\newcommand{\dichead}{\begin{tabular}{@{}>{\raggedright}p{\dimexpr\dicratio\linewidth-12pt}>{\centering\arraybackslash}p{\dimexpr\linewidth-\dicratio\linewidth-12pt}@{}}\faComment[regular]\ Lo decimos así\dots & \dots\ así\end{tabular}}
+\newenvironment{dicbox}{\begin{tcolorbox}[enhanced,arc=3mm,boxrule=1.2pt,colframe=fmblue,colback=white,coltitle=white,fonttitle=\heavy,
+  title={\dichead},left=0pt,right=0pt,top=0pt,bottom=1.5mm,boxsep=0pt,lefttitle=6pt,righttitle=6pt,before skip=0pt,after skip=0pt]\rowcolors{1}{white}{fmsurface}%
+  \begin{tabular}{@{\hspace{6pt}}>{\raggedright}p{\dimexpr\dicratio\linewidth-12pt}>{\centering\arraybackslash}p{\dimexpr\linewidth-\dicratio\linewidth-12pt}@{\hspace{6pt}}}}
+  {\end{tabular}\end{tcolorbox}}
+% resum
+\newcommand{\rtile}[3]{\begin{tcolorbox}[enhanced,colback=white,colframe=fmblue!45,arc=3mm,boxrule=1pt,left=3mm,right=3mm,top=2.5mm,bottom=2.5mm,fontupper=\large,
+  title={\tcbox[on line,colback=fmblue,colframe=fmblue,arc=2mm,boxsep=0pt,left=4pt,right=4pt,top=1pt,bottom=1pt]{\color{white}\small\heavy #1}\ \ #2},coltitle=fmnavy,colbacktitle=fmdefbg,fonttitle=\semi,toptitle=0.5mm,bottomtitle=0.5mm]#3\end{tcolorbox}}
+% portada: #1 subtítol a mà
+\newcommand{\portada}[1]{\thispagestyle{primera}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[fmblue] (current page.north west) rectangle ([yshift=-9.4cm]current page.north east);
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-9.4cm]current page.north east);
+    \node[anchor=north west,inner sep=0pt] at ([xshift=6.6cm,yshift=-1.3cm]current page.north west) {\fmcard};
+  \end{scope}
+  \node[anchor=north west,inner sep=0pt] at ([xshift=1.6cm,yshift=-1.1cm]current page.north west) {\tcbox[colback=white,colframe=white,arc=2.5mm,boxsep=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt]{\includegraphics[height=0.75cm]{logo-fentmates.pdf}}};
+\end{tikzpicture}
+\vspace*{0.55cm}
+\tcbox[colback=white!15!fmblue,colframe=white!15!fmblue,arc=2.5mm,boxsep=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt]{\color{white}\small\bfseries Apuntes de teoría · 2.º ESO · Matemáticas}
+
+\vspace{2pt}
+{\raggedright\color{white}\fontsize{30}{36}\heavy\selectfont{\color{fmyellow}Unidad 10}\\[2pt]Funciones\par}
+\vspace{8pt}
+{\color{white}\comic\Large #1\par}
+\vspace*{\dimexpr 7.4cm-\pagetotal\relax}
+}
+\newcommand{\llegenda}{\par\vspace{16pt}
+{\color{fmnavy}\heavy\Large\faPalette\ \ Cómo se leen estos apuntes}\par\smallskip
+\begin{tcbraster}[raster columns=4,raster equal height,raster column skip=8pt,raster before skip=12pt]
+\tcbox[colback=fmdefbg,colframe=fmdef,arc=3mm,boxrule=1.2pt,halign=center,width=\linewidth]{{\color{fmdef}\Large\faKey}\\[2pt]{\color{fmdef}\heavy Idea clave}\\[-1pt]{\small lo esencial}}
+\tcbox[colback=fmexbg,colframe=fmex,arc=3mm,boxrule=1.2pt,halign=center,width=\linewidth]{{\color{fmex}\Large\faPencil*}\\[2pt]{\color{fmex}\heavy Ejemplo}\\[-1pt]{\small paso a paso}}
+\tcbox[colback=fmsf!6,colframe=fmsf,arc=3mm,boxrule=1.2pt,halign=center,width=\linewidth]{{\color{fmsf}\Large\faExclamationTriangle}\\[2pt]{\color{fmsf}\heavy ¡Cuidado!}\\[-1pt]{\small errores típicos}}
+\tcbox[colback=fmyellow!20,colframe=fmgold,arc=3mm,boxrule=1.2pt,halign=center,width=\linewidth]{{\color{fmgold!80!black}\Large\faLightbulb[regular]}\\[2pt]{\color{fmnavy}\heavy Truco}\\[-1pt]{\small para recordarlo}}
+\end{tcbraster}}
+\newcommand{\resumtitol}{\clearpage
+\hypertarget{resum}{}
+{\color{fmnavy}\fontsize{23}{27}\heavy\selectfont\faClipboardList\ \ En resumen}\par\vspace{5pt}{\color{fmblue}\titlerule[2pt]}
+\frase{Toda la unidad en una página.}}
+% els 5 passos per a resoldre problemes: #2 = text del pas 2
+\newcommand{\passosproblema}[2]{\begin{center}
+\begin{tikzpicture}[s/.style={draw=fmblue,fill=fmdefbg,rounded corners=3mm,line width=1.2pt,minimum width=2.75cm,minimum height=2.45cm,align=center,font=\small},
+  ic/.style={font=\LARGE,text=fmblue}]
+  \foreach \i/\ic/\t in {1/\faBookOpen/{\textbf{Leemos}\\y entendemos},2/\faQuestionCircle/{#1},3/\faEquals/{#2},4/\faCogs/{\textbf{Resolvemos}},5/\faCheckDouble/{\textbf{Comprobamos}\\y respondemos}} {
+    \node[s] (s\i) at (3.3*\i,0) {};
+    \node[ic] at ([yshift=-0.5cm]s\i.north) {\ic};
+    \node[align=center,font=\small,anchor=north] at ([yshift=-0.95cm]s\i.north) {\t};
+    \node[circle,fill=fmblue,text=white,font=\small\heavy,inner sep=1.5pt,minimum size=1.3em] at (s\i.north west) {\i};}
+  \foreach \i [evaluate=\i as \j using int(\i+1)] in {1,...,4} \draw[-{Latex[length=3mm]},fmmuted,line width=1.5pt] (s\i) -- (s\j);
+\end{tikzpicture}
+\end{center}}
+
+\newcommand{\lo}{\mathopen{]}}\newcommand{\ro}{\mathclose{[}}
+% punts ple i buit, nombres dels eixos i taula de valors
+\newcommand{\pple}[2][fmblue]{\fill[#1] #2 circle (3.6pt);}
+\newcommand{\nums}[4]{\foreach \k in {#1,...,#2} {\ifnum\k=0\else\node[below,font=\scriptsize,text=fmmuted] at (\k,0) {$\k$};\fi}
+  \foreach \k in {#3,...,#4} {\ifnum\k=0\else\node[left,font=\scriptsize,text=fmmuted] at (0,\k) {$\k$};\fi}}
+\newcommand{\tv}[3][fmblue]{\taulaclip{#1,line width=1.2pt}{\renewcommand{\arraystretch}{1.45}%
+  \begin{tabular}{>{\columncolor{#1}\color{white}\heavy}c*{12}{w{c}{0.8cm}}}#2\\\rowcolor{#1!8}\cellcolor{#1}#3\end{tabular}}}
+% etiqueta d'una recta o corba
+\newcommand{\etq}[3]{\node[fill=white,inner sep=1.5pt,text=#1,font=\small] at #2 {#3};}
+
+
+\newcommand{\pbuit}[2][fmblue]{\filldraw[fill=white,draw=#1,line width=1.3pt] #2 circle (3.4pt);}
+\newcommand{\Dom}{\mathrm{Dom}\,}\newcommand{\Rec}{\mathrm{Rec}\,}
+\newcommand{\passos}[1]{\begin{tcolorbox}[fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={\faListOl\ \ Cómo se resuelven}]#1\end{tcolorbox}}
+\def\intvdot#1#2#3{\ifx#2o\filldraw[fill=white,draw=#3,line width=1.3pt] (#1,0) circle (3.3pt);\fi\ifx#2c\fill[#3] (#1,0) circle (3.5pt);\fi}
+\newcommand{\intv}[5]{\begin{tikzpicture}[x=0.4cm,baseline=-3pt]
+  \draw[fmmuted,line width=0.8pt] (-6,0)--(7,0);
+  \foreach \k in {-5,...,6} \draw[fmmuted,line width=0.6pt] (\k,-0.08)--(\k,0.08);
+  \ifx#3a\def\xa{-6}\else\def\xa{#1}\fi
+  \ifx#4a\def\xb{7}\else\def\xb{#2}\fi
+  \ifx#4a\draw[#5,line width=2.6pt,-{Latex[length=2.6mm]}] (\xa,0)--(\xb,0);\else\ifx#3a\draw[#5,line width=2.6pt,{Latex[length=2.6mm]}-] (\xa,0)--(\xb,0);\else\draw[#5,line width=2.6pt] (\xa,0)--(\xb,0);\fi\fi
+  \intvdot{#1}{#3}{#5}\intvdot{#2}{#4}{#5}
+  \ifx#3a\else\node[below=2pt,font=\scriptsize] at (#1,0) {$#1$};\fi
+  \ifx#4a\else\node[below=2pt,font=\scriptsize] at (#2,0) {$#2$};\fi
+\end{tikzpicture}}
+\newcommand{\pbu}[2][fmblue]{\draw[#1,fill=white,line width=1.2pt] #2 circle (3.4pt);}
+\newcommand{\miniax}[4]{\draw[-{Latex[length=1.5mm]},fmmuted,line width=0.6pt] (#1,0)--(#2,0); \draw[-{Latex[length=1.5mm]},fmmuted,line width=0.6pt] (0,#3)--(0,#4);}
+\newcommand{\passosT}[2]{\begin{tcolorbox}[fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={\faListOl\ \ #1}]#2\end{tcolorbox}}
+\newcommand{\caixa}[3]{\begin{tcolorbox}[fmbase,colback=#1!8,colframe=#1,coltitle=white,title={#2},before upper=\centering,left=2mm,right=2mm]#3\end{tcolorbox}}
+
+\begin{document}
+\portada{A cada $x$, una sola $y$: en una tabla, en una gráfica o con una ecuación.}
+
+{\color{fmnavy}\heavy\Large\faMapSigns\ \ ¿Qué aprenderás?}\par\smallskip
+\begin{minipage}[t]{0.485\linewidth}
+\itile{sec1}{10.1}{\faIcon{project-diagram}}{Concepto de función}
+\itile{sec2}{10.2}{\faTable}{Funciones dadas por tablas}
+\itile{sec3}{10.3}{\faIcon{equals}}{Funciones dadas por la ecuación}
+\itile{sec4}{10.4}{\faChartLine}{Proporcionalidad: $y=mx$}
+\itile{sec5}{10.5}{\faIcon{level-up-alt}}{Pendiente de una recta}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\itile{sec6}{10.6}{\faIcon{chart-line}}{Funciones lineales: $y=mx+n$}
+\itile{sec7}{10.7}{\faIcon{grip-lines}}{Funciones constantes: $y=k$}
+\itile{sec8}{10.8}{\faBookOpen}{Interpretación y problemas}
+\itile{resum}{\phantom{10.8}}{\faClipboardList}{En resumen}
+\end{minipage}
+\llegenda
+
+% ============================================================ 10.1
+\clearpage
+\seccio{sec1}{Concepto de función}{A cada valor de la $x$, un solo valor de la $y$.}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}[b/.style={draw=#1,fill=#1!12,line width=1.3pt,rounded corners=3mm,minimum height=1.3cm,align=center,font=\large}]
+  \node[b=fmA,minimum width=3.3cm] (x) at (0,0) {\heavy $x$\\[-2pt]\small variable independiente};
+  \node[b=fmblue,fill=fmblue,text=white,minimum width=2.2cm,font=\LARGE\heavy] (f) at (4.6,0) {$f$};
+  \node[b=fmB,minimum width=3.3cm] (y) at (9.2,0) {\heavy $y=f(x)$\\[-2pt]\small variable dependiente};
+  \draw[-{Latex[length=3mm]},line width=1.5pt,fmmuted] (x) -- (f);
+  \draw[-{Latex[length=3mm]},line width=1.5pt,fmmuted] (f) -- (y);
+  \node[font=\comic,text=fmA,below=4pt of x] {le damos nosotros los valores};
+  \node[font=\comic,text=fmB,below=4pt of y] {depende del valor de la $x$};
+\end{tikzpicture}
+\end{center}
+
+\vfill
+\begin{idea}[Función]
+Una \textbf{función} es una relación entre dos variables que a cada valor de la primera ($x$) le hace corresponder \textbf{un único} valor de la segunda ($y$).\\[3pt]
+Se escribe $y=f(x)$ y se lee «$y$ es igual a $f$ de $x$». \ El valor $f(a)$ es la \textbf{imagen} de $a$.
+\end{idea}
+
+\vfill
+\begin{exemple}[Ejemplos: ¿es una función?]
+\begin{minipage}[t]{0.5\linewidth}
+\be{} Kilos de manzanas $\to$ precio \ \nota{cada peso, un solo precio}\\[3pt]
+\be{} Lado de un cuadrado $\to$ área \ \nota{$A=x^2$}\\[3pt]
+\be{} Hora del día $\to$ temperatura
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\mal{}\ {\color{black}Edad $\to$ estatura de los alumnos}\\
+\hspace*{1.4em}\nota{misma edad, estaturas distintas}\\[3pt]
+\mal{}\ {\color{black}Número $\to$ sus raíces cuadradas}\\
+\hspace*{1.4em}\nota{al 9 le corresponden el 3 y el $-3$}
+\end{minipage}
+\end{exemple}
+
+\vfill
+\subsection{¿Es la gráfica de una función? La prueba de la recta vertical}
+\begin{minipage}[c]{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=0.42]
+  \eixos{-3}{3}{-1}{4}
+  \draw[fmK,line width=1.6pt,domain=-2.1:2.1,samples=40] plot (\x,{0.8*\x*\x});
+  \draw[fmR,line width=1.2pt,dashed] (1,-1.2) -- (1,4.4);
+  \fill[fmR] (1,0.8) circle (5pt);
+\end{tikzpicture}\\[2pt]
+{\heavy\color{fmK}\faCheckCircle\ Es función}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.3\linewidth}\centering
+\begin{tikzpicture}[scale=0.42]
+  \eixos{-3}{3}{-3}{3}
+  \draw[fmR!80!black,line width=1.6pt] (0,0) circle (2.3);
+  \draw[fmR,line width=1.2pt,dashed] (1,-3.2) -- (1,3.4);
+  \fill[fmR] (1,2.07) circle (5pt); \fill[fmR] (1,-2.07) circle (5pt);
+\end{tikzpicture}\\[2pt]
+{\heavy\color{fmR}\faTimesCircle\ No es función}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}
+\begin{truc}[Recta vertical]
+Si \textbf{ninguna} recta vertical corta la gráfica en más de un punto, es una función. Si una la corta dos veces, esa $x$ tendría \textbf{dos} imágenes.
+\end{truc}
+\end{minipage}
+
+\vfill
+\begin{exemple}[Ejemplo: \ ¿cuál es la variable independiente y cuál la dependiente?]
+\begin{minipage}[t]{0.5\linewidth}
+Tiempo que está encendido un horno $\to$ electricidad que gasta\\[2pt]
+\hspace*{1em}\chip{fmA}{$x$: el tiempo} \ \chip{fmB}{$y$: la electricidad}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+Velocidad de un coche $\to$ tiempo para hacer 100 km\\[2pt]
+\hspace*{1em}\chip{fmA}{$x$: la velocidad} \ \chip{fmB}{$y$: el tiempo}
+\end{minipage}
+\end{exemple}
+
+\vfill
+\begin{compte}[Dos $x$ con la misma imagen, sí]
+En $f(x)=x^2$, \ $f(3)=9$ \ y \ $f(-3)=9$: eso está permitido. Lo que no puede pasar es que \textbf{una} $x$ tenga \textbf{dos} imágenes.
+\end{compte}
+
+\vfill
+% ============================================================ 10.2
+\clearpage
+\seccio{sec2}{Funciones dadas por tablas de valores}{Cada columna de la tabla es un punto de la gráfica.}
+
+\vfill
+\begin{tcolorbox}[fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={\faListOl\ \ De la tabla a la gráfica}]
+\pas{1} Dibujamos los ejes y escribimos el \textbf{nombre} de cada variable y su \textbf{unidad} (h, °C, kg, €\dots).\\[2pt]
+\pas{2} Elegimos una \textbf{escala} para cada eje: cada cuadro puede valer 1, 2, 5, 10\dots \ Los ejes pueden tener escalas distintas, pero dentro de cada eje, siempre la misma.\\[2pt]
+\pas{3} Dibujamos los \textbf{puntos} de la tabla: cada columna es un punto $(x,y)$.\\[2pt]
+\pas{4} Decidimos si los \textbf{unimos}: sí, si tienen sentido los valores intermedios; no, si solo hay valores sueltos.
+\end{tcolorbox}
+
+\vfill
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=10pt]
+\begin{tcolorbox}[fmbase,colback=fmA!8,colframe=fmA,coltitle=white,title={Los unimos: la temperatura},before upper=\centering]
+{\small\taularod{>{\heavy}c*{7}{c}}{
+\rowcolor{fmblue}\color{white}h & \color{white}0 & \color{white}4 & \color{white}8 & \color{white}12 & \color{white}16 & \color{white}20 & \color{white}24\\
+°C & 6 & 4 & 9 & 17 & 19 & 12 & 7}}\par\medskip
+\begin{tikzpicture}[x=0.27cm,y=0.13cm]
+  \draw[fmmuted!25] (0,0) grid[xstep=4,ystep=5] (24,20);
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (25.5,0) node[right,font=\scriptsize] {h};
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (0,22) node[above,font=\scriptsize] {°C};
+  \foreach \x in {0,4,...,24} \node[below,font=\tiny] at (\x,0) {\x};
+  \foreach \y in {5,10,15,20} \node[left,font=\tiny] at (0,\y) {\y};
+  \draw[fmA,line width=1.3pt] plot[smooth] coordinates {(0,6) (4,4) (8,9) (12,17) (16,19) (20,12) (24,7)};
+  \foreach \p in {(0,6),(4,4),(8,9),(12,17),(16,19),(20,12),(24,7)} \fill[fmA] \p circle (2.2pt);
+\end{tikzpicture}\par\smallskip
+{\small Tiene sentido la temperatura a cualquier hora.}
+\end{tcolorbox}
+\begin{tcolorbox}[fmbase,colback=fmB!8,colframe=fmB,coltitle=white,title={No los unimos: entradas de cine},before upper=\centering]
+{\small\taularod{>{\heavy}c*{5}{c}}{
+\rowcolor{fmblue}\color{white}entradas & \color{white}1 & \color{white}2 & \color{white}3 & \color{white}4 & \color{white}5\\
+€ & 8 & 16 & 24 & 32 & 40}}\par\medskip
+\begin{tikzpicture}[x=1.05cm,y=0.065cm]
+  \draw[fmmuted!25] (0,0) grid[xstep=1,ystep=10] (5,40);
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (5.5,0) node[right,font=\scriptsize] {entradas};
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (0,44) node[above,font=\scriptsize] {€};
+  \foreach \x in {1,...,5} \node[below,font=\tiny] at (\x,0) {\x};
+  \foreach \y in {10,20,30,40} \node[left,font=\tiny] at (0,\y) {\y};
+  \foreach \x in {1,...,5} \fill[fmB] (\x,8*\x) circle (2.6pt);
+\end{tikzpicture}\par\smallskip
+{\small No se puede comprar media entrada: puntos sueltos.}
+\end{tcolorbox}
+\end{tcbraster}
+
+\vfill
+\begin{compte}[La escala, siempre igual dentro de cada eje]
+Si en el eje $Y$ un cuadro vale 5 °C, todos los cuadros de ese eje deben valer 5 °C. Si no, la gráfica engaña.
+\end{compte}
+
+\vfill
+% ============================================================ 10.3
+\clearpage
+\seccio{sec3}{Funciones dadas por su ecuación}{Una fórmula que dice qué hay que hacer con la $x$ para obtener la $y$.}
+
+\vfill
+\begin{minipage}[c]{0.55\linewidth}
+\begin{idea}[La ecuación de una función]
+Una \textbf{ecuación} (o fórmula) dice cómo obtenemos la $y$ a partir de la $x$: \ $y=2x-1$ quiere decir «multiplica por 2 y resta 1».\\[3pt]
+Para calcular la $y$, \textbf{sustituimos} la $x$ (si es negativa, entre paréntesis) y operamos.
+\end{idea}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\begin{exemple}[Ejemplo: \ $y=2x-1$]
+$x=3$: \ $y=2\cdot3-1=\boxed{5}$\\[4pt]
+$x=-2$: \ $y=2\cdot(-2)-1=\boxed{-5}$
+\end{exemple}
+\end{minipage}
+
+\vfill
+\begin{truc}[La notación $f(x)$]
+A veces se escribe $f(x)=2x-1$ en lugar de $y=2x-1$. \ $f(3)=5$ quiere decir que para $x=3$ la función vale 5: el punto $(3,\,5)$ es de la gráfica.
+\end{truc}
+
+\vfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{tcolorbox}[fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={\faListOl\ \ De la ecuación a la gráfica}]
+\pas{1} Elegimos unos cuantos valores de $x$: negativos, el 0 y positivos.\\[2pt]
+\pas{2} Calculamos la $y$ y hacemos una \textbf{tabla de valores}.\\[2pt]
+\pas{3} Dibujamos los puntos en unos ejes.\\[2pt]
+\pas{4} Los unimos: con una \textbf{recta} si están alineados o con una \textbf{curva} suave si no lo están.
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\linewidth}\centering
+{\small\taularod{>{\heavy}c*{6}{c}}{
+\rowcolor{fmblue}\color{white}$x$ & \color{white}$-2$ & \color{white}$-1$ & \color{white}0 & \color{white}1 & \color{white}2 & \color{white}3\\
+$y$ & $-5$ & $-3$ & $-1$ & 1 & 3 & 5}}\par\medskip
+\begin{tikzpicture}[scale=0.42]
+  \eixos{-3}{4}{-6}{6}
+  \draw[fmA,line width=1.4pt] (-2.5,-6) -- (3.5,6) node[right,font=\small] {$y=2x-1$};
+  \foreach \x in {-2,...,3} \fill[fmR] (\x,2*\x-1) circle (4pt);
+\end{tikzpicture}
+\end{minipage}
+
+\vfill
+\begin{minipage}[c]{0.46\linewidth}\centering
+{\small\taularod{>{\heavy}c*{5}{c}}{
+\rowcolor{fmblue}\color{white}$x$ & \color{white}$-2$ & \color{white}$-1$ & \color{white}0 & \color{white}1 & \color{white}2\\
+$y$ & 4 & 1 & 0 & 1 & 4}}\par\medskip
+\begin{tikzpicture}[scale=0.42]
+  \eixos{-3}{3}{-1}{5}
+  \draw[fmB,line width=1.4pt,domain=-2.2:2.2,samples=40] plot (\x,{\x*\x}) node[right,font=\small] {$y=x^2$};
+  \foreach \x in {-2,...,2} \fill[fmR] (\x,\x*\x) circle (4pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{exemple}[Ejemplo: \ $y=x^2$]
+Los puntos \textbf{no} están alineados: los unimos con una curva suave, la \textbf{parábola}.\\[3pt]
+$x=-3$: \ $y=(-3)^2=\boxed{9}$ \ \nota{¡con paréntesis!}
+\end{exemple}
+\begin{compte}[El negativo, entre paréntesis]
+$x=-3$ en $y=x^2$: \ $(-3)^2=9$, \ \mal{-3^2=-9}
+\end{compte}
+\end{minipage}
+
+\vfill
+% ============================================================ 10.4
+\clearpage
+\seccio{sec4}{Función de proporcionalidad: $y=mx$}{El doble de $x$, el doble de $y$: una recta por el origen.}
+
+\vfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{idea}[Función de proporcionalidad directa]
+{\centering\fontsize{22}{26}\selectfont$y=\cA{m}\,x$\par}\smallskip
+\chip{fmA}{$m$} es la \textbf{constante de proporcionalidad}: \ $m=\dfrac{y}{x}$, igual para todos los pares.\\[3pt]
+La gráfica es una \textbf{recta que pasa por el origen} $(0,\,0)$.\\[3pt]
+$m$ también es la \textbf{pendiente}: lo que aumenta la $y$ cuando la $x$ aumenta 1.
+\end{idea}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}\centering
+\begin{tikzpicture}[scale=0.68]
+  \eixos{-3}{3}{-3}{3}
+  \draw[fmK,line width=1.6pt] (-1.5,-3) -- (1.5,3); \draw[fmK!60,line width=1.6pt] (-3,-1.5) -- (3,1.5);
+  \draw[fmR,line width=1.6pt] (-1,3) -- (1,-3); \draw[fmR!60,line width=1.6pt] (-3,1) -- (3,-1);
+  \node[above,font=\small,text=fmK!80!black] at (1.5,3) {$y=2x$}; \node[right,font=\small,text=fmK!60!black] at (3,1.5) {$y=\frac12x$};
+  \node[above,font=\small,text=fmR] at (-1,3) {$y=-3x$}; \node[left,font=\small,text=fmR!70!black] at (-3,1) {$y=-\frac13x$};
+\end{tikzpicture}
+\end{minipage}
+
+\vfill
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=8pt]
+\begin{tcolorbox}[fmbase,colback=fmK!8,colframe=fmK,coltitle=white,title={$m>0$},before upper=\centering]
+\textbf{Creciente}: la recta sube.
+\end{tcolorbox}
+\begin{tcolorbox}[fmbase,colback=fmR!6,colframe=fmR,coltitle=white,title={$m<0$},before upper=\centering]
+\textbf{Decreciente}: la recta baja.
+\end{tcolorbox}
+\begin{tcolorbox}[fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={$|m|$ más grande},before upper=\centering]
+Más \textbf{inclinada}.
+\end{tcolorbox}
+\end{tcbraster}
+
+\vfill
+\begin{minipage}[c]{0.58\linewidth}
+\begin{truc}[Basta un punto]
+El origen ya lo tenemos. Para $y=\tfrac32x$, elegimos una $x$ que haga la $y$ entera: \ $x=2\ \to\ y=3$. \ Unimos $(0,\,0)$ y $(2,\,3)$.
+\end{truc}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\linewidth}\centering
+\begin{tikzpicture}[scale=0.45]
+  \eixos{-2}{4}{-2}{4}
+  \draw[fmblue,line width=1.6pt] (-1.33,-2) -- (2.67,4);
+  \pple[fmR]{(0,0)} \pple[fmR]{(2,3)}
+  \node[right,font=\small\heavy,text=fmR] at (2.1,2.8) {$(2,\,3)$};
+\end{tikzpicture}
+\end{minipage}
+
+\vfill
+\begin{exemple}[Ejemplo: \ un kilo de cerezas cuesta 4,50 €]
+\begin{minipage}[c]{0.5\linewidth}\centering
+\tv[fmex]{$x$ (kg) & 0 & 1 & 2 & 3 & 4}{$y$ (€) & 0 & 4,5 & 9 & 13,5 & 18}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+$y=4{,}5\,x$ \ \nota{$m$: el precio de 1 kg}\\[3pt]
+$2{,}4$ kg: \ $4{,}5\cdot2{,}4=\boxed{10{,}80\text{ €}}$
+\end{minipage}
+\end{exemple}
+
+\vfill
+\begin{exemple}[Ejemplo: \ un coche gasta 6 L cada 100 km. ¿Cuántos km hace con 45 L?]
+$m=\dfrac{6}{100}=0{,}06$ L/km \ $\to$ \ $y=0{,}06\,x$ \qquad $0{,}06\,x=45\ \to\ x=\dfrac{45}{0{,}06}=\boxed{750\text{ km}}$
+\end{exemple}
+
+\vfill
+\begin{exemple}[Ejemplo: \ pasa por $(-4,\,6)$. ¿Pasa también por $(10,\,-15)$?]
+$m=\dfrac{6}{-4}=-\dfrac32\ \to\ \boxed{y=-\tfrac32x}$ \qquad $x=10:\ \ y=-\tfrac32\cdot10=-15$ \ \be{} \ \ \textbf{sí}
+\end{exemple}
+
+\vfill
+
+\vfill
+% ============================================================ 10.5
+\clearpage
+\seccio{sec5}{Pendiente de una recta}{Cuánto sube (o baja) la recta cuando avanzamos una unidad hacia la derecha.}
+
+\vfill
+\begin{minipage}[c]{0.55\linewidth}
+\begin{idea}[La pendiente $m$]
+La \textbf{pendiente} mide lo inclinada que está una recta: es lo que aumenta (o disminuye) la $y$ cuando la $x$ aumenta 1.\\[3pt]
+Si la recta pasa por $A(x_1,y_1)$ y $B(x_2,y_2)$:\par\smallskip
+{\centering\Large$m=\dfrac{y_2-y_1}{x_2-x_1}=\dfrac{\text{lo que sube}}{\text{lo que avanza}}$\par}
+\end{idea}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  \eixos{-1}{6}{-1}{8}
+  \draw[fmA,line width=1.4pt] (-0.5,-2+1) -- (4.5,8);
+  \draw[fmB,line width=1.3pt,-{Latex[length=2mm]}] (1,1) -- node[below,font=\small] {3} (4,1);
+  \draw[fmK,line width=1.3pt,-{Latex[length=2mm]}] (4,1) -- node[right,font=\small] {6} (4,7);
+  \fill[fmR] (1,1) circle (5pt) node[above left,font=\small] {$A$}; \fill[fmR] (4,7) circle (5pt) node[left,font=\small] {$B$};
+\end{tikzpicture}\\
+{\small$A(1,1)$, \ $B(4,7)$: \ $m=\dfrac{7-1}{4-1}=\dfrac63=\boxed{2}$}
+\end{minipage}
+
+\vfill
+\begin{truc}[El mismo orden arriba y abajo]
+$B$ menos $A$, o $A$ menos $B$, pero igual en los dos sitios: \ $\frac{1-7}{1-4}=\frac{-6}{-3}=2$ \ también.
+\end{truc}
+
+\vfill
+\begin{tcbraster}[raster columns=3,raster equal height,raster column skip=8pt]
+\caixa{fmK}{$m>0$: sube}{\begin{tikzpicture}[scale=0.45]\eixos{-2}{2}{-2}{2}\draw[fmK,line width=1.4pt] (-1.6,-1.6) -- (1.6,1.6);\end{tikzpicture}\par\smallskip función \textbf{creciente}}
+\caixa{fmR}{$m<0$: baja}{\begin{tikzpicture}[scale=0.45]\eixos{-2}{2}{-2}{2}\draw[fmR,line width=1.4pt] (-1.6,1.6) -- (1.6,-1.6);\end{tikzpicture}\par\smallskip función \textbf{decreciente}}
+\caixa{fmB}{$m=0$: horizontal}{\begin{tikzpicture}[scale=0.45]\eixos{-2}{2}{-2}{2}\draw[fmB,line width=1.4pt] (-1.8,1) -- (1.8,1);\end{tikzpicture}\par\smallskip función \textbf{constante}}
+\end{tcbraster}
+
+\vfill
+\begin{minipage}[c]{0.55\linewidth}
+\begin{idea}[Inclinación y pendiente fraccionaria]
+Cuanto mayor es $m$ sin el signo, más inclinada: $y=5x$ lo es más que $y=2x$.\\[3pt]
+Si $m=\frac23$: por cada \textbf{3} que avanzamos hacia la derecha, la recta sube \textbf{2}.
+\end{idea}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  \eixos{-1}{7}{-1}{5}
+  \draw[fmA,line width=1.4pt] (-0.75,-0.5) -- (7,4.667) node[above,font=\small] {$y=\frac23x$};
+  \draw[fmB,line width=1.2pt,-{Latex[length=2mm]}] (0,0) -- (3,0); \draw[fmK,line width=1.2pt,-{Latex[length=2mm]}] (3,0) -- (3,2);
+  \draw[fmB,line width=1.2pt,-{Latex[length=2mm]}] (3,2) -- (6,2); \draw[fmK,line width=1.2pt,-{Latex[length=2mm]}] (6,2) -- (6,4);
+  \node[below,font=\scriptsize,text=fmB] at (1.5,0) {3}; \node[right,font=\scriptsize,text=fmK] at (3,1) {2};
+  \foreach \p in {(0,0),(3,2),(6,4)} \fill[fmR] \p circle (4pt);
+\end{tikzpicture}\\
+{\comic\small\color{fmmuted}3 a la derecha, 2 arriba}
+\end{minipage}
+
+\vfill
+\begin{exemple}[Ejemplos: \ pendiente de la recta que pasa por\dots]
+\begin{minipage}[t]{0.32\linewidth}
+$(0,\,2)$ y $(2,\,8)$:\\[2pt] $m=\dfrac{8-2}{2-0}=\boxed{3}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+$(1,\,5)$ y $(3,\,1)$:\\[2pt] $m=\dfrac{1-5}{3-1}=\boxed{-2}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\linewidth}
+$(-2,\,4)$ y $(3,\,4)$:\\[2pt] $m=\dfrac{4-4}{3+2}=\boxed{0}$ \ \nota{horizontal}
+\end{minipage}
+\end{exemple}
+
+\vfill
+% ============================================================ 10.6
+\clearpage
+\seccio{sec6}{Funciones lineales: $y=mx+n$}{La recta de $y=mx$, subida o bajada $n$ unidades.}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}[t/.style={font=\fontsize{30}{30}\selectfont,inner sep=3pt,text height=25pt,text depth=8pt}]
+  \node[t] (y) {$y=$};
+  \node[t,right=2pt of y,fill=fmA!12,rounded corners=2mm] (m) {$\cA{m}$};
+  \node[t,right=0pt of m] (x) {$x$};
+  \node[t,right=2pt of x] (p) {$+$};
+  \node[t,right=2pt of p,fill=fmB!12,rounded corners=2mm] (n) {$\cB{n}$};
+  \node[fill=fmA!14,draw=fmA,rounded corners=2mm,font=\large,anchor=east,align=center] (lm) at ([xshift=-1.4cm,yshift=0.5cm]y.west) {{\heavy\color{fmA}pendiente}\\[-2pt]\small lo que varía la $y$ si la $x$ aumenta 1};
+  \node[fill=fmB!14,draw=fmB,rounded corners=2mm,font=\large,anchor=west,align=center] (ln) at ([xshift=1.2cm,yshift=0.5cm]n.east) {{\heavy\color{fmB}ordenada en el origen}\\[-2pt]\small corta el eje $Y$ en $(0,\,n)$};
+  \draw[-{Latex[length=3mm]},fmA,line width=1.3pt] (lm.east) to[out=0,in=110] ([yshift=2pt]m.north);
+  \draw[-{Latex[length=3mm]},fmB,line width=1.3pt] (ln.west) to[out=180,in=70] ([yshift=2pt]n.north);
+\end{tikzpicture}
+\end{center}
+
+\vfill
+\begin{minipage}[c]{0.36\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  \eixos{-3}{3}{-3}{4}
+  \draw[fmmuted,line width=1.4pt,dashed] (-1.5,-3) -- (1.5,3);
+  \draw[fmblue,line width=1.7pt] (-3,-3) -- (0.5,4);
+  \pple[fmB]{(0,3)}
+  \draw[-{Latex[length=2mm]},fmB,line width=1.1pt] (0.5,0.5) -- (0.5,2.6);
+  \etq{fmblue}{(-2.3,1)}{$y=2x+3$} \etq{fmmuted}{(2.2,1.6)}{$y=2x$}
+\end{tikzpicture}\\
+{\comic\small\color{fmmuted}la misma recta, 3 unidades arriba}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\linewidth}
+\begin{idea}[Cómo se dibuja]
+\pas{1} Marcamos $(0,\,n)$.\\[3pt]
+\pas{2} Avanzamos \textbf{1} a la derecha y \textbf{subimos $m$} (o bajamos si $m<0$). Si $m$ es una fracción $\tfrac{a}{b}$: avanzamos $b$ y subimos $a$.\\[3pt]
+\pas{3} Unimos los dos puntos.
+\end{idea}
+\end{minipage}
+
+\vfill
+\begin{minipage}[c]{0.5\linewidth}
+\begin{exemple}[Ejemplo: \ $y=-\tfrac23x+2$]
+\begin{minipage}[c]{0.5\linewidth}\centering
+\begin{tikzpicture}[scale=0.42]
+  \eixos{-2}{5}{-2}{4}
+  \draw[fmblue,line width=1.6pt] (-1.5,3) -- (4.5,-1);
+  \draw[fmK,line width=1.1pt,-{Latex[length=1.8mm]}] (0,2) -- (3,2);
+  \draw[fmR,line width=1.1pt,-{Latex[length=1.8mm]}] (3,2) -- (3,0);
+  \pple[fmB]{(0,2)} \pple[fmB]{(3,0)}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\linewidth}\small
+$n=2$: \ $(0,\,2)$\\[2pt]
+\cK{avanza 3}, \cR{baja 2}:\\ $(3,\,0)$
+\end{minipage}
+\end{exemple}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}
+\begin{tcolorbox}[fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={Cortes con los ejes}]
+Eje $Y$: \ $x=0\ \to\ (0,\,n)$\\[2pt]
+Eje $X$: \ $y=0$, resolvemos $mx+n=0$\\[4pt]
+{\centering$y=3x-6$: \ $(0,\,-6)$ \ y \ $3x-6=0\to(2,\,0)$\par}
+\end{tcolorbox}
+\end{minipage}
+
+\vfill
+\begin{tcbraster}[raster columns=2,raster equal height,raster column skip=10pt]
+\begin{tcolorbox}[fmbase,colback=fmsurface,colframe=fmmuted,coltitle=white,title={Función constante: \ $m=0$}]
+\begin{minipage}[c]{0.55\linewidth}$y=n$ es una recta \textbf{horizontal}.\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}\centering\begin{tikzpicture}[scale=0.3]\eixos{-3}{3}{-2}{3}\draw[fmblue,line width=1.5pt] (-3,2) -- (3,2);\etq{fmblue}{(1.6,2.9)}{$y=2$}\end{tikzpicture}\end{minipage}
+\end{tcolorbox}
+\begin{tcolorbox}[fmbase,colback=fmR!6,colframe=fmR,coltitle=white,title={Recta vertical: \ $x=k$}]
+\begin{minipage}[c]{0.55\linewidth}\textbf{No es una función}: a $k$ le corresponden infinitas $y$.\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}\centering\begin{tikzpicture}[scale=0.3]\eixos{-3}{3}{-2}{3}\draw[fmR,line width=1.5pt] (-2,-2) -- (-2,3);\etq{fmR}{(-1.6,-2.8)}{$x=-2$}\end{tikzpicture}\end{minipage}
+\end{tcolorbox}
+\end{tcbraster}
+
+\vfill
+\begin{compte}[Primero, en la forma $y=mx+n$]
+$y=\dfrac{2-3x}{4}=\dfrac24-\dfrac34x\ \to\ y=-\dfrac34x+\dfrac12$: \ $m=-\tfrac34$, \ $n=\tfrac12$. \qquad \mal{m=2}
+\end{compte}
+
+\vfill
+
+\vfill
+% ============================================================ 10.7
+\clearpage
+\seccio{sec7}{Funciones constantes: $y=k$}{Pase lo que pase con la $x$, la $y$ no cambia.}
+
+\vfill
+\begin{minipage}[c]{0.55\linewidth}
+\begin{idea}[Función constante]
+Toma siempre el \textbf{mismo valor}, sea cual sea $x$:\par\smallskip
+{\centering\Large$y=k$ \quad {\normalsize($k$, un número)}\par}\smallskip
+Su gráfica es una recta \textbf{horizontal} que corta el eje $Y$ en $(0,\,k)$.\\[3pt]
+Es una función lineal con pendiente $m=0$: \ $y=0\cdot x+k$. No crece ni decrece.
+\end{idea}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  \eixos{-4}{4}{-3}{4}
+  \draw[fmA,line width=1.5pt] (-4,3) -- (4,3) node[above left,font=\small] {$y=3$};
+  \draw[fmR,line width=1.5pt] (-4,-2) -- (4,-2) node[below left,font=\small] {$y=-2$};
+  \foreach \x in {-2,...,2} \fill[fmA] (\x,3) circle (4pt);
+\end{tikzpicture}\par\medskip
+{\small\taularod{>{\heavy}c*{5}{c}}{
+\rowcolor{fmblue}\color{white}$x$ & \color{white}$-2$ & \color{white}$-1$ & \color{white}0 & \color{white}1 & \color{white}2\\
+$y$ & 3 & 3 & 3 & 3 & 3}}
+\end{minipage}
+
+\vfill
+\begin{truc}[Ejemplos de la vida real]
+Una tarifa plana de móvil de 15 € al mes: pagamos lo mismo hablemos lo que hablemos. La temperatura de un frigorífico: siempre 4 °C. \ Y la función $y=0$ es el eje $X$.
+\end{truc}
+
+\vfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[scale=0.5]
+  \eixos{-3}{4}{-3}{3}
+  \draw[fmR,line width=1.5pt] (2,-3) -- (2,3) node[above right,font=\small] {$x=2$};
+  \foreach \y in {-2,...,2} \fill[fmR] (2,\y) circle (4pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\linewidth}
+\begin{compte}[Una recta vertical no es una función]
+$x=2$ es una recta \textbf{vertical}: al valor $x=2$ le corresponden infinitos valores de $y$. No supera la prueba de la recta vertical.\\[3pt]
+\textbf{Horizontal} ($y=k$): función. \ \textbf{Vertical} ($x=k$): no.
+\end{compte}
+\end{minipage}
+
+\vfill
+\begin{exemple}[Ejemplos]
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{a)} La recta horizontal que pasa por $(5,\,-4)$: \ $\boxed{y=-4}$\\[5pt]
+\textbf{b)} $y=6$: \ ¿cuánto vale para $x=-100$? \ $\boxed{6}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{c)} Un aparcamiento cobra 3 € al día, estés el tiempo que estés: \ $\boxed{y=3}$\\[5pt]
+\textbf{d)} $y=2x+5$ \ y \ $y=5$ \ se cortan en $(0,\,5)$.
+\end{minipage}
+\end{exemple}
+
+\vfill
+% ============================================================ 10.8
+\clearpage
+\seccio{sec8}{Interpretación de gráficas y problemas}{Explicar con palabras, y con unidades, lo que dice la gráfica.}
+
+\vfill
+\begin{minipage}[c]{0.55\linewidth}
+\passosT{Guion para leer una gráfica}{\pas{1} \textbf{Variables}: qué hay en cada eje y en qué unidades. La independiente, en el horizontal.\\[3pt]
+\pas{2} \textbf{Dominio y recorrido}: entre qué valores se mueve cada una.\\[3pt]
+\pas{3} \textbf{Crecimiento}: dónde sube, baja o es constante. Más inclinado, cambio más rápido.\\[3pt]
+\pas{4} \textbf{Máximos y mínimos}: los valores extremos y cuándo ocurren.\\[3pt]
+\pas{5} \textbf{Valores concretos}: imágenes y antiimágenes.}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}
+\begin{compte}[No es un dibujo del camino]
+En una gráfica distancia a casa–tiempo, un tramo que \textbf{baja} significa que nos \textbf{acercamos} a casa, no que bajamos una cuesta; un tramo \textbf{horizontal}, que estamos \textbf{parados}.
+\end{compte}
+\end{minipage}
+
+\vfill
+\begin{exemple}[Ejemplo: \ una excursión a pie (distancia a casa, en km, según el tiempo, en h)]
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[x=0.95cm,y=0.33cm]
+  \draw[fmmuted!25] (0,0) grid[xstep=1,ystep=2] (6,10);
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (6.5,0) node[right,font=\scriptsize] {$t$ (h)};
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (0,11) node[above,font=\scriptsize] {$d$ (km)};
+  \foreach \k in {1,...,6} \node[below,font=\scriptsize] at (\k,0) {\k};
+  \foreach \k in {2,4,...,10} \node[left,font=\scriptsize] at (0,\k) {\k};
+  \draw[fmblue,line width=1.8pt] (0,0) -- (2,8) -- (3,8) -- (4,10) -- (6,0);
+  \foreach \p in {(0,0),(2,8),(3,8),(4,10),(6,0)} \fill[fmblue] \p circle (2.4pt);
+  \draw[fmR,dashed] (0,6) -- (4.8,6); \fill[fmR] (1.5,6) circle (2.4pt); \fill[fmR] (4.8,6) circle (2.4pt);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\linewidth}
+\pas{1} $t$ en horas, $d$ en km. \ \pas{2} $D=[0,6]$, \ $R=[0,10]$.\\[3pt]
+\pas{3} Se alejan en $\lo0,2\ro\cup\lo3,4\ro$; parados a 8 km entre las 2 h y las 3 h; vuelven en $\lo4,6\ro$.\\[3pt]
+\pas{4} Máximo $(4,10)$: el punto más lejano. Mínimos $(0,0)$ y $(6,0)$: en casa.\\[3pt]
+Velocidades: \ $8:2=4$ km/h; \ $2$ km/h \nota{(tramo menos inclinado)}; \ vuelven a $10:2=5$ km/h.\\[3pt]
+\pas{5} A 6 km de casa: a las $6:4=1{,}5$ h, y a la vuelta a las $4+\frac45=4{,}8$ h $=$ \boxed{4\text{ h }48\text{ min}}
+\end{minipage}
+\end{exemple}
+
+\vfill
+\begin{exemple}[Ejemplo: \ el volumen de agua (L) de un depósito según el tiempo (min)]
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[x=0.2cm,y=0.012cm]
+  \draw[fmmuted!25] (0,0) grid[xstep=5,ystep=50] (25,200);
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (27,0) node[right,font=\scriptsize] {min};
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0) -- (0,225) node[above,font=\scriptsize] {L};
+  \foreach \k in {5,10,...,25} \node[below,font=\scriptsize] at (\k,0) {\k};
+  \foreach \k in {100,200} \node[left,font=\scriptsize] at (0,\k) {\k};
+  \draw[fmK!80!black,line width=1.8pt] (0,0) -- (10,200) -- (15,200) -- (25,0);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\linewidth}
+En $\lo0,10\ro$ se llena a $200:10=\boxed{20\text{ L/min}}$.\\[3pt]
+En $\lo10,15\ro$ se mantiene con 200 L (constante).\\[3pt]
+En $\lo15,25\ro$ se vacía, también a 20 L/min.\\[3pt]
+Hay 100 L a los \boxed{5\text{ min}} (llenándose) y a los \boxed{20\text{ min}} (vaciándose).
+\end{minipage}
+\end{exemple}
+
+\vfill
+\begin{truc}[Cuanto más inclinado, más rápido]
+La rapidez del cambio es lo que sube (o baja) la $y$ por cada unidad de $x$: en una gráfica distancia–tiempo, es la \textbf{velocidad}.
+\end{truc}
+
+\vfill
+
+\vfill
+
+\vfill
+\clearpage
+\subsection{Problemas con funciones lineales}
+
+\vfill
+\begin{idea}
+{\centering\Large$y=\cA{m}\,x+\cB{n}$\qquad \normalsize\chip{fmB}{$n$: el valor inicial (cuando $x=0$)} \ \ \chip{fmA}{$m$: el ritmo de cambio por unidad}\par}
+\end{idea}
+
+\vfill
+\begin{center}
+\taularod{l<{\hspace{6pt}}>{\hspace{6pt}}c<{\hspace{6pt}}>{\hspace{6pt}}c<{\hspace{6pt}}>{\hspace{6pt}}c<{\hspace{4pt}}}{
+\rowcolor{fmblue}\color{white}\heavy Situación & \color{white}\heavy Función & \color{white}\heavy $m$ & \color{white}\heavy $n$\\
+Taxi: 3 € fijos y 1,20 € por km & $P=1{,}2x+3$ & precio por km & precio fijo\\
+\rowcolor{fmsurface}Movimiento a velocidad constante & $d=d_0+v\,t$ & velocidad & posición inicial\\
+Grados Celsius $\to$ Fahrenheit & $F=1{,}8\,C+32$ & $1{,}8$ & $32$\\
+\rowcolor{fmsurface}Depósito de 500 L que se vacía a 25 L/min & $V=500-25t$ & $-25$ & $500$
+}
+\end{center}
+
+\vfill
+\begin{minipage}[c]{0.45\linewidth}\raggedright
+\pas{1} \textbf{Variables}: qué es la $x$ y qué la $y$ (con unidades).\\[5pt]
+\pas{2} Halla $m$ y $n$. Si te dan \textbf{dos pares}, calcula la recta que pasa por esos puntos.\\[5pt]
+\pas{3} Escribe la fórmula, responde e \textbf{interpreta}.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\linewidth}
+\begin{exemple}[Ejemplo: \ bicis a 5 € fijos y 2,50 € por hora]
+$P(x)=2{,}5x+5$\\[3pt]
+4 h: \ $P(4)=10+5=\boxed{15\text{ €}}$\\[3pt]
+Con 25 €: \ $2{,}5x+5=25\ \to\ 2{,}5x=20\ \to\ \boxed{x=8\text{ h}}$
+\end{exemple}
+\end{minipage}
+
+\vfill
+\begin{exemple}[Ejemplo: \ un reloj de arena tiene 300 g arriba y caen 12 g por minuto]
+\begin{minipage}[c]{0.55\linewidth}
+$S(t)=300-12t$\\[4pt]
+Se vacía cuando $S=0$: \ $12t=300\ \to\ t=25$ min\\[4pt]
+Dominio con sentido: \ $\boxed{[0,\,25]}$
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\begin{tikzpicture}[x=0.17cm,y=0.0082cm]
+  \draw[fmmuted!22,line width=0.4pt,xstep=5,ystep=50] (0,0) grid (25,300);
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0)--(27.5,0) node[right,font=\small]{$t$};
+  \draw[-{Latex[length=2mm]},fmmuted,line width=0.8pt] (0,0)--(0,330) node[above,font=\small]{$S$};
+  \draw[fmex,line width=1.7pt] (0,300) -- (25,0);
+  \pple[fmex]{(0,300)} \pple[fmex]{(25,0)}
+  \node[left,font=\scriptsize] at (0,300) {300}; \node[below,font=\scriptsize] at (25,0) {25};
+\end{tikzpicture}
+\end{minipage}
+\end{exemple}
+
+\vfill
+\begin{minipage}[t]{0.5\linewidth}
+\begin{exemple}[Ejemplo: \ de °C a °F]
+El agua hierve a 100 °C $=$ 212 °F y se congela a 0 °C $=$ 32 °F:\\[3pt]
+$m=\dfrac{212-32}{100-0}=1{,}8$, \ $n=32$ \ $\to$ \ $F=1{,}8\,C+32$
+\end{exemple}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+\begin{compte}[Solo para algunos valores]
+La fórmula tiene sentido en un \textbf{dominio}: el tiempo no es negativo, un depósito no puede tener menos de 0 L\dots
+\end{compte}
+\end{minipage}
+
+\vfill
+
+\vfill
+% ============================================================ resum
+\resumtitol
+\begin{tcbraster}[raster columns=2,raster equal height=rows,raster column skip=14pt,raster row skip=24pt,raster before skip=16pt]
+\rtile{10.1}{Función}{A cada $x$, una sola $y$.\\[1ex] $x$: independiente. \ $y$: dependiente.}
+\rtile{10.2}{Tablas}{Cada columna es un punto.\\[1ex] Unimos si tienen sentido los valores intermedios.}
+\rtile{10.3}{Ecuación}{Sustituimos la $x$ y operamos.\\[1ex] Tabla, puntos y línea.}
+\rtile{10.4}{Proporcionalidad}{$y=mx$: recta por el origen.}
+\rtile{10.5}{Pendiente}{$m=\frac{y_2-y_1}{x_2-x_1}$\\[1ex] $m>0$ sube; \ $m<0$ baja.}
+\rtile{10.6}{Función lineal}{$y=mx+n$\\[1ex] $n$: donde corta el eje $Y$.}
+\rtile{10.7}{Constante}{$y=k$: recta horizontal.\\[1ex] $x=k$, vertical, no es función.}
+\rtile{10.8}{Interpretar}{Leemos los ejes, con unidades.\\[1ex] Parte fija $n$ y parte que crece $m$.}
+\end{tcbraster}
+\end{document}
