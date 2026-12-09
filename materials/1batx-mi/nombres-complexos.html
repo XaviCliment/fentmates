@@ -1,0 +1,1990 @@
+<!doctype html>
+<html lang="ca-ES-valencia" data-lang="va">
+<head>
+<meta charset="utf-8">
+<meta name="format-detection" content="telephone=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nombres complexos · FentMates</title>
+<meta name="description" content="Apunts interactius de la unitat de Nombres complexos (unitat imaginària, forma binòmica, operacions, forma polar i trigonomètrica, potències, fórmula de De Moivre i arrels) de 1r de Batxillerat MI, en valencià, castellà i anglés.">
+<meta name="theme-color" content="#1b2748">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script>
+/* Idioma i tema abans de pintar (comparteix preferències amb la web) */
+(function () {
+  var L = ["va", "es", "en"], p = new URLSearchParams(location.search), l = p.get("lang"), t = null;
+  try { if (L.indexOf(l) < 0) l = localStorage.getItem("lang"); t = localStorage.getItem("theme"); } catch (e) {}
+  if (L.indexOf(l) < 0) l = "va";
+  var d = document.documentElement;
+  d.setAttribute("data-lang", l);
+  d.lang = { va: "ca-ES-valencia", es: "es", en: "en" }[l];
+  if (t) d.setAttribute("data-theme", t);
+  var embed = p.get("embed") === "1";
+  try { if (window.self !== window.top) embed = true; } catch (e) { embed = true; }
+  if (embed) d.setAttribute("data-embed", "1");
+})();
+</script>
+<style>
+:root {
+  --navy: #1b2748; --navy-2: #24375f; --accent: #ff7a50; --accent-2: #2bb3a3; --yellow: #ffc94d;
+  --bg: #f6f7fb; --surface: #ffffff; --surface-2: #eef1f8; --text: #1b2340; --muted: #5d6685; --border: #e1e5f0;
+  --shadow: 0 10px 30px -12px rgba(27, 39, 72, .22);
+  --def: #1d4f73; --def-bg: #eef4f9; --prop: #3b4252; --prop-bg: #f3f4f7;
+  --ex: #a3203a; --ex-bg: #fbf0f2; --pr: #b7791f; --pr-bg: #fff8e8;
+  --hl-a: rgba(255, 122, 80, .22); --hl-b: rgba(43, 179, 163, .25); --hl-c: rgba(59, 130, 246, .2);
+  --plus: #2563eb; --minus: #dc2626; --ok: #15803d; --bad: #c2410c;
+  --radius: 16px; --header-h: 60px;
+  --r1: #ff7a50; --r2: #2bb3a3; --r3: #7c6cf0; --r4: #e0a21b;
+}
+:root[data-theme="dark"] {
+  --bg: #0f1526; --surface: #172036; --surface-2: #1e2943; --text: #e8ecf7; --muted: #a1abc8; --border: #2a3654;
+  --shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+  --def: #7cb7e3; --def-bg: #15243a; --prop: #c3c9d8; --prop-bg: #1a2236;
+  --ex: #f28ba0; --ex-bg: #2a1a25; --pr: #f5c065; --pr-bg: #2a2416;
+  --plus: #6ea2ff; --minus: #ff7676; --ok: #4ade80; --bad: #fb923c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1526; --surface: #172036; --surface-2: #1e2943; --text: #e8ecf7; --muted: #a1abc8; --border: #2a3654;
+    --shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+    --def: #7cb7e3; --def-bg: #15243a; --prop: #c3c9d8; --prop-bg: #1a2236;
+    --ex: #f28ba0; --ex-bg: #2a1a25; --pr: #f5c065; --pr-bg: #2a2416;
+    --plus: #6ea2ff; --minus: #ff7676; --ok: #4ade80; --bad: #fb923c;
+  }
+}
+
+/* idiomes */
+html[data-lang="va"] [data-l]:not([data-l="va"]),
+html[data-lang="es"] [data-l]:not([data-l="es"]),
+html[data-lang="en"] [data-l]:not([data-l="en"]) { display: none !important; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
+body {
+  margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 17px; line-height: 1.7; color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: "Outfit", "Inter", system-ui, sans-serif; line-height: 1.2; letter-spacing: -.01em; margin: 0 0 .5em; }
+a { color: inherit; }
+p { margin: .6em 0; }
+strong { font-weight: 650; }
+.katex { font-size: 1.08em; }
+.katex-display { margin: .9em 0; overflow-x: auto; overflow-y: hidden; padding: 4px 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+/* capçalera */
+.topbar {
+  position: sticky; top: 0; z-index: 50; height: var(--header-h);
+  background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar .in { max-width: 1240px; margin: 0 auto; height: 100%; padding: 0 16px; display: flex; align-items: center; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 1.15rem; }
+.brand .logo { width: 32px; height: 32px; border-radius: 9px; background: var(--navy); color: #fff; display: grid; place-items: center; font-size: 1rem; }
+.crumb { color: var(--muted); font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb a { text-decoration: none; } .crumb a:hover { color: var(--accent); }
+.spacer { flex: 1; }
+.lang-switch { display: flex; background: var(--surface-2); border-radius: 999px; padding: 3px; }
+.lang-switch button { border: 0; background: none; color: var(--muted); font: 600 .8rem "Inter", sans-serif; padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text); display: grid; place-items: center; cursor: pointer; flex: none; }
+.icon-btn svg { width: 18px; height: 18px; }
+.progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 0; background: linear-gradient(90deg, var(--accent), var(--yellow)); transition: width .1s; }
+html[data-embed="1"] .brand, html[data-embed="1"] .crumb { display: none; }
+
+/* portada */
+.hero { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; position: relative; overflow: hidden; }
+.hero::after { content: "|A|"; position: absolute; right: -10px; bottom: -60px; font: 800 15rem/1 "Outfit", sans-serif; color: rgba(255,255,255,.05); pointer-events: none; }
+.hero .in { max-width: 1240px; margin: 0 auto; padding: 44px 16px 40px; position: relative; z-index: 1; }
+.hero .kicker { display: inline-block; background: rgba(255,255,255,.12); padding: 4px 12px; border-radius: 999px; font-size: .85rem; font-weight: 600; letter-spacing: .02em; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 14px 0 8px; }
+.hero h1 .u { color: var(--yellow); }
+.hero p { color: rgba(255,255,255,.82); max-width: 640px; margin: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chips span { font-size: .82rem; padding: 4px 10px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; color: rgba(255,255,255,.9); }
+html[data-embed="1"] .hero .in { padding: 28px 16px 26px; }
+
+/* disposició */
+.layout { max-width: 1240px; margin: 0 auto; padding: 28px 16px 80px; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 36px; }
+.toc { position: sticky; top: calc(var(--header-h) + 18px); align-self: start; max-height: calc(100vh - var(--header-h) - 36px); overflow: auto; }
+.toc details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 10px 10px; }
+.toc summary { list-style: none; font: 700 .78rem "Inter", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 8px 8px; cursor: default; display: flex; justify-content: space-between; align-items: center; }
+.toc summary::-webkit-details-marker { display: none; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 10px; text-decoration: none; font-size: .9rem; color: var(--muted); line-height: 1.35; }
+.toc a:hover { background: var(--surface-2); color: var(--text); }
+.toc a.active { background: var(--surface-2); color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+.toc a .n { font-variant-numeric: tabular-nums; font-weight: 700; min-width: 2em; color: var(--accent); }
+.toc a .ck { margin-left: auto; color: var(--ok); visibility: hidden; }
+.toc a.done .ck { visibility: visible; }
+.toc .meter { margin: 10px 8px 4px; height: 6px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.toc .meter i { display: block; height: 100%; width: 0; background: var(--accent-2); transition: width .3s; }
+.toc .meter-l { font-size: .78rem; color: var(--muted); padding: 2px 8px 0; }
+article { min-width: 0; max-width: 860px; }
+
+/* seccions */
+section.unit { margin-bottom: 56px; }
+.sec-head { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 2px solid var(--border); flex-wrap: wrap; }
+.sec-head .num { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 1.05rem "Outfit", sans-serif; }
+:root[data-theme="dark"] .sec-head .num { background: var(--accent); }
+.sec-head h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 1.9rem); flex: 1; min-width: 200px; }
+.done-btn { border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: 6px 12px; font: 600 .8rem "Inter", sans-serif; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.done-btn[aria-pressed="true"] { background: var(--accent-2); border-color: var(--accent-2); color: #fff; }
+h3.sub { font-size: 1.2rem; margin: 30px 0 10px; }
+
+/* caixes */
+.box { border-radius: var(--radius); margin: 18px 0; border: 1.5px solid; overflow: hidden; }
+.box > .bh { padding: 9px 18px; font: 700 1rem "Outfit", sans-serif; letter-spacing: .01em; display: flex; align-items: center; gap: 8px; }
+.box > .bb { padding: 6px 20px 14px; }
+.box .tag { font: 700 .68rem "Inter", sans-serif; text-transform: uppercase; letter-spacing: .08em; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.2); }
+.box.def { border-color: var(--def); background: var(--def-bg); }
+.box.def > .bh { background: var(--def); color: #fff; }
+.box.prop { border-color: var(--prop); background: var(--prop-bg); }
+.box.prop > .bh { background: var(--prop); color: var(--bg); justify-content: center; text-transform: uppercase; font-size: .95rem; letter-spacing: .04em; }
+.box.ex { border-color: var(--ex); background: var(--ex-bg); }
+.box.ex > .bh { color: var(--ex); border-bottom: 1px dashed color-mix(in srgb, var(--ex) 40%, transparent); }
+.box.pr { border-color: var(--pr); background: var(--pr-bg); }
+.box.pr > .bh { color: var(--pr); }
+.box.lab { border-color: var(--accent-2); background: var(--surface); box-shadow: var(--shadow); }
+.box.lab > .bh { background: linear-gradient(90deg, var(--accent-2), #3fc7b6); color: #fff; }
+:root[data-theme="dark"] .box.def > .bh, :root[data-theme="dark"] .box.prop > .bh { color: #0f1526; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .box.def > .bh, :root:not([data-theme="light"]) .box.prop > .bh { color: #0f1526; } }
+.box ul, .box ol { padding-left: 1.4em; }
+.box li { margin: .45em 0; }
+ol.alpha { list-style: lower-alpha; }
+.key { background: color-mix(in srgb, var(--yellow) 35%, transparent); padding: 0 4px; border-radius: 4px; }
+.u-line { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.note { border-left: 4px solid var(--accent); background: var(--surface); padding: 10px 16px; border-radius: 0 12px 12px 0; margin: 14px 0; }
+.ex-list > li { margin: 1.1em 0; }
+.ex-list > li::marker { font-weight: 700; color: var(--ex); }
+
+/* passos */
+.steps > .step { transition: opacity .3s, transform .3s; }
+.steps.js > .step.hidden { display: none; }
+.steps-ctl { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+.btn { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 7px 14px; font: 600 .85rem "Inter", sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.step-count { font-size: .8rem; color: var(--muted); align-self: center; }
+
+/* solucions */
+details.sol { margin: 12px 0 4px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--pr); }
+details.sol > summary { cursor: pointer; padding: 8px 14px; font-weight: 600; color: var(--pr); list-style: none; }
+details.sol > summary::before { content: "▸ "; } details.sol[open] > summary::before { content: "▾ "; }
+details.sol > div { padding: 0 16px 12px; }
+
+/* taula COVID */
+.tbl-wrap { overflow-x: auto; margin: 12px 0; }
+table.data { border-collapse: collapse; width: 100%; min-width: 460px; font-size: .9rem; background: var(--surface); border-radius: 12px; overflow: hidden; }
+table.data th, table.data td { padding: 8px 12px; text-align: center; border: 1px solid var(--border); }
+table.data thead th, table.data tbody th { background: color-mix(in srgb, var(--yellow) 70%, var(--surface)); color: #1b2340; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .03em; }
+table.data tbody tr:hover td { background: var(--hl-a); }
+
+/* matrius interactives */
+.widget { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin: 14px 0; box-shadow: var(--shadow); }
+.widget .wt { font: 700 .75rem "Inter", sans-serif; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-2); margin-bottom: 8px; display: flex; gap: 6px; align-items: center; }
+.wrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.mx { display: inline-grid; gap: 2px 4px; padding: 6px 12px; position: relative; font-variant-numeric: tabular-nums; }
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 9px; border: 2px solid var(--text); }
+.mx::before { left: 0; border-right: 0; border-radius: 10px 0 0 10px; }
+.mx::after { right: 0; border-left: 0; border-radius: 0 10px 10px 0; }
+.mx.det::before, .mx.det::after { width: 0; border-radius: 0; border-width: 0 0 0 2px; }
+.mx.det::after { border-width: 0 2px 0 0; }
+.mx .c { min-width: 2.3em; height: 2.1em; display: grid; place-items: center; border-radius: 8px; transition: background .15s, opacity .15s, color .15s; cursor: default; font-size: .98rem; }
+.mx .c.hot { cursor: pointer; }
+.mx .c.hot:hover { background: var(--surface-2); }
+.mx .c.on { background: var(--hl-a); font-weight: 700; }
+.mx .c.on2 { background: var(--hl-b); font-weight: 700; }
+.mx .c.off { opacity: .25; text-decoration: line-through; }
+.mx .c.plus { background: var(--hl-c); color: var(--plus); font-weight: 700; }
+.mx .c.minus { background: rgba(220, 38, 38, .14); color: var(--minus); font-weight: 700; }
+.mx .c.r1 { color: var(--r1); } .mx .c.r2 { color: var(--r2); } .mx .c.r3 { color: var(--r3); } .mx .c.r4 { color: var(--r4); }
+.mx .c.r1, .mx .c.r2, .mx .c.r3, .mx .c.r4 { font-weight: 700; }
+.mx input { width: 3.1em; height: 2.1em; text-align: center; font: 500 .95rem "Inter", sans-serif; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); padding: 0; }
+.mx input.sel { outline: 2px solid var(--accent); background: var(--hl-a); }
+.mx input.off { opacity: .3; }
+.op { font: 600 1.25rem "Outfit", sans-serif; color: var(--muted); }
+.lbl { font: 700 1.05rem "Outfit", sans-serif; }
+.info { margin-top: 10px; padding: 10px 14px; border-radius: 10px; background: var(--surface-2); min-height: 2.8em; font-size: .95rem; overflow-x: auto; }
+.terms { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.terms button { font: 600 .82rem "Inter", sans-serif; border-radius: 999px; padding: 5px 11px; cursor: pointer; border: 1.5px solid; background: var(--surface); }
+.terms button.p { color: var(--plus); border-color: var(--plus); }
+.terms button.m { color: var(--minus); border-color: var(--minus); }
+.terms button.act.p { background: var(--plus); color: #fff; } .terms button.act.m { background: var(--minus); color: #fff; }
+input[type="range"] { accent-color: var(--accent); width: 180px; }
+select { font: 500 .9rem "Inter", sans-serif; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; }
+.seg button { border: 0; background: none; color: var(--muted); font: 600 .82rem "Inter", sans-serif; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.lab-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 12px; }
+.lab-out .card { background: var(--surface-2); border-radius: 12px; padding: 10px 14px; overflow-x: auto; }
+.lab-out .card h4 { margin: 0 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-family: "Inter", sans-serif; }
+
+/* SVG Sarrus */
+.sarrus-fig { display: flex; justify-content: center; gap: 28px; flex-wrap: wrap; margin: 10px 0; }
+.sarrus-fig svg { width: 210px; height: auto; }
+.sarrus-fig text { font: italic 600 15px "Times New Roman", serif; fill: var(--text); }
+.sarrus-fig text.sgn { font: 700 28px "Inter", sans-serif; font-style: normal; }
+
+/* qüestionari */
+.quiz .q { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 18px; margin: 12px 0; }
+.quiz .q p.qt { font-weight: 600; margin: 0 0 8px; }
+.quiz .opts { display: grid; gap: 6px; }
+.quiz .opts button { text-align: left; border: 1.5px solid var(--border); background: var(--bg); color: var(--text); border-radius: 10px; padding: 8px 12px; font: 500 .95rem "Inter", sans-serif; cursor: pointer; }
+.quiz .opts button:hover:not([disabled]) { border-color: var(--accent); }
+.quiz .opts button.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg)); }
+.quiz .opts button.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 14%, var(--bg)); }
+.quiz .fb { font-size: .9rem; margin-top: 8px; color: var(--muted); }
+.score { font: 700 1.1rem "Outfit", sans-serif; margin-top: 12px; }
+
+footer.foot { border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; text-align: center; padding: 24px 16px 40px; }
+html[data-embed="1"] footer.foot { display: none; }
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 40; opacity: 0; pointer-events: none; transition: opacity .2s; box-shadow: var(--shadow); }
+.to-top.show { opacity: 1; pointer-events: auto; }
+
+@media (max-width: 960px) {
+  .layout { grid-template-columns: 1fr; gap: 18px; padding-top: 18px; }
+  .toc { position: static; max-height: none; }
+  .toc summary { cursor: pointer; }
+  .toc summary::after { content: "▾"; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .box > .bb { padding: 4px 14px 12px; }
+  .crumb { display: none; }
+  .widget { padding: 12px; }
+  .mx .c { min-width: 2em; }
+}
+@media print {
+  .topbar, .toc, .steps-ctl, .done-btn, .to-top, .widget, .quiz-sec, footer.foot { display: none !important; }
+  .layout { display: block; padding: 0; }
+  .steps.js > .step.hidden { display: block; }
+  details.sol { display: none; }
+  .hero { background: none; color: #000; } .hero p, .hero .chips span { color: #333; }
+  .box { break-inside: avoid; }
+}
+
+/* unitat 4: límits i continuïtat */
+.hero::after { content: "lím"; font-size: 12rem; bottom: -40px; }
+figure.lfig { margin: 16px auto; max-width: 460px; }
+figure.lfig.sm { max-width: 300px; margin: 8px auto; }
+figure.lfig figcaption { text-align: center; font-size: .88rem; color: var(--muted); margin-top: 4px; }
+.lp-svg { width: 100%; height: auto; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); display: block; }
+.lp-svg .g { stroke: var(--border); stroke-width: 1; }
+.lp-svg .ax { stroke: var(--muted); stroke-width: 1.5; }
+.lp-svg .asy { stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 5; fill: none; }
+.lp-svg text { font: 600 10.5px "Inter", sans-serif; fill: var(--muted); }
+.lp-svg text.vl { fill: var(--text); font-size: 12px; paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.lp-svg .cv { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.lp-svg .gd { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.lp-svg circle.open { fill: var(--bg); stroke-width: 2.2; }
+.lp-svg circle.mk { stroke: var(--bg); stroke-width: 2; }
+.two figure.lfig { margin: 8px auto; }
+.fig4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 12px 0; }
+.fig4 figure { margin: 0; }
+.fig4 .ttl { font: 700 .95rem "Outfit", sans-serif; text-align: center; margin: 4px 0 2px; }
+.badge { display: inline-block; font: 700 .78rem "Inter", sans-serif; padding: 3px 10px; border-radius: 999px; color: #fff; letter-spacing: .02em; vertical-align: middle; }
+.badge.ok { background: #15803d; } .badge.ev { background: #2563eb; } .badge.sf { background: #c2410c; } .badge.si { background: #7c3aed; } .badge.as { background: #a3203a; }
+.lw-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .lw-wrap { grid-template-columns: 1fr; } }
+.tin { height: 2.2em; font: 500 .95rem "Inter", sans-serif; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); padding: 0 8px; min-width: 0; }
+.tin.w { width: 100%; max-width: 320px; }
+.tin.s { width: 4.2em; text-align: center; }
+.tin.bad { outline: 2px solid var(--bad); }
+.wctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 8px 0; font-size: .92rem; }
+.wctl label { display: inline-flex; align-items: center; gap: 6px; }
+.pcs { display: grid; gap: 6px; margin: 8px 0; }
+.pc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .9rem; }
+.pc .tin.w { max-width: 210px; flex: 1 1 150px; }
+.pc .tin.s { width: 3.6em; }
+.pc .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+.vtbl { overflow-x: auto; margin-top: 8px; }
+table.data.sm { min-width: 0; font-variant-numeric: tabular-nums; }
+table.data td.hl { background: var(--hl-b); font-weight: 700; }
+table.data.rf td { min-width: 3.2em; }
+.verdict { margin-top: 8px; font-weight: 600; }
+.msg-ok { color: var(--ok); font-weight: 700; }
+.msg-bad { color: var(--bad); font-weight: 700; }
+.hier { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; font-size: 1.05rem; }
+.hier .lv { background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px; padding: 6px 14px; text-align: center; line-height: 1.3; }
+.hier .lv small { display: block; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.hier .lt { color: var(--accent); font: 800 1.3rem "Outfit", sans-serif; }
+table.data.ops td, table.data.ops th { font-size: .95rem; }
+table.data.ops td.ind { background: color-mix(in srgb, var(--bad) 14%, var(--surface)); font-weight: 700; color: var(--bad); }
+.indet { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+.indet > span { background: color-mix(in srgb, var(--bad) 12%, var(--surface)); border: 1.5px solid color-mix(in srgb, var(--bad) 50%, transparent); border-radius: 10px; padding: 4px 12px; }
+.pau { display: inline-block; font: 700 .72rem "Inter", sans-serif; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 99px; background: var(--navy); color: #fff; margin-right: 6px; vertical-align: 2px; }
+:root[data-theme="dark"] .pau { background: var(--accent); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pau { background: var(--accent); } }
+.rf { border-collapse: collapse; margin: 6px 0; font-variant-numeric: tabular-nums; }
+.rf td { padding: 3px 10px; text-align: center; }
+.rf tr:first-child td:first-child { border-right: 2px solid var(--text); }
+.rf tr:nth-child(2) td { border-bottom: 2px solid var(--text); }
+.rf tr td:first-child { border-right: 2px solid var(--text); }
+.rf .rz { color: var(--ok); font-weight: 700; }
+table.data th .katex, .widget .wt .katex { text-transform: none; }
+.kv-tbl td:first-child { white-space: nowrap; }
+input[type="range"].wide { width: min(320px, 100%); }
+
+/* unitat 9: probabilitat (s'afegeix després de l'extra.css de la unitat 4) */
+.hero::after { content: "P(A)"; font-size: 11rem; bottom: -40px; right: 10px; font-style: italic; }
+.pr-svg { width: 100%; height: auto; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); display: block; }
+.pr-svg text { font: 600 13px "Inter", sans-serif; fill: var(--text); }
+.pr-svg text.sm { font-size: 11px; fill: var(--muted); }
+.pr-svg text.pb { font-size: 12px; fill: var(--accent-2); font-weight: 700; }
+.pr-svg .omega { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+.pr-svg .set { fill: none; stroke: var(--text); stroke-width: 1.8; }
+.pr-svg .reg { fill: var(--accent); fill-opacity: 0; transition: fill-opacity .2s; }
+.pr-svg .reg.on { fill-opacity: .55; }
+.pr-svg .hit { cursor: pointer; }
+.pr-svg .br { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+.pr-svg .br.on { stroke: var(--accent); stroke-width: 3; }
+.pr-svg .nd { fill: var(--surface); stroke: var(--border); stroke-width: 1.2; }
+.pr-svg .nd.on { stroke: var(--accent); stroke-width: 2.2; }
+.pr-svg circle.ball { stroke: var(--bg); stroke-width: 1.5; }
+.pr-svg .cell { fill: var(--surface); stroke: var(--border); }
+.pr-svg .cell.on { fill: var(--accent); fill-opacity: .45; }
+.venn-fig { max-width: 300px; margin: 8px auto; }
+.venn-fig figcaption { text-align: center; font-size: .88rem; color: var(--muted); margin-top: 4px; }
+.venn6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
+.venn6 figure { margin: 0; }
+.venn6 figcaption { text-align: center; font-size: .9rem; margin-top: 2px; }
+.ops-btns { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.ops-btns .btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.big-p { font: 700 1.15rem "Outfit", sans-serif; }
+table.data.ct td, table.data.ct th { font-variant-numeric: tabular-nums; }
+table.data.ct td.on { background: var(--hl-a); font-weight: 700; }
+table.data.ct td.on2 { background: var(--hl-b); font-weight: 700; }
+table.data.ct td.tot, table.data.ct th.tot { font-weight: 700; }
+table.data.ct input { width: 4.6em; text-align: center; }
+.sim-bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin: 6px 0; }
+.sim-bar > span { display: grid; place-items: center; color: #fff; font: 700 .78rem "Inter", sans-serif; min-width: 0; transition: width .25s; }
+.ballrow { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; min-height: 22px; }
+.ballrow i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.15); }
+.kvs { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; align-items: baseline; }
+.kvs > :nth-child(odd) { color: var(--muted); }
+.dat-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.dat-row select { height: 2.2em; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); padding: 0 6px; font: 500 .9rem "Inter", sans-serif; }
+.info h4 { margin: 10px 0 2px; font: 700 .8rem "Outfit", sans-serif; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.info h4:first-child { margin-top: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted); margin-top: 6px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin-right: 5px; }
+.chk { display: inline-block; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.chk.ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+.chk.no { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+.info .katex-display { margin: 4px 0; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .cmp { grid-template-columns: 1fr; } }
+.cmp > div { border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+.cmp h4 { margin: 0 0 4px; font: 700 .95rem "Outfit", sans-serif; }
+.seg-ctl { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.seg-ctl .btn.on, .steps-ctl .btn.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 560px) {
+  table.data.ct th, table.data.ct td { padding: 6px 4px; }
+  table.data.ct input { width: 3.4em; padding: 0 2px; }
+}
+
+/* 1r Batx MI, unitat 5: trigonometria (s'afegeix després dels extra.css de les unitats 4 i 9 de 2n Batx CCSS) */
+.hero::after { content: "sin α"; font-size: 9rem; bottom: -30px; right: 18px; font-style: italic; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.two > .box { margin: 0; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.info .kv { display: grid; grid-template-columns: fit-content(36%) minmax(0, 1fr); gap: 4px 10px; align-items: baseline; }
+.info .kv > :nth-child(odd) { color: var(--muted); font-size: .88rem; }
+.info .kv > span { min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.info { overflow-x: auto; }
+.bh .katex, .info h4 .katex { text-transform: none; }
+/* figures i ginys (circumferència, triangles i gràfiques) */
+.tg-svg { width: 100%; height: auto; background: var(--bg); border-radius: 12px; border: 1px solid var(--border); display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+.tg-svg .g { stroke: var(--border); stroke-width: 1; }
+.tg-svg .ax { stroke: var(--muted); stroke-width: 1.5; }
+.tg-svg .cir { fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.tg-svg text { font: 600 10.5px "Inter", sans-serif; fill: var(--muted); }
+.tg-svg text.lb { font: 700 13px "Inter", sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; }
+.tg-svg text.it { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 15px; }
+.tg-svg .sg { stroke-width: 3.2; stroke-linecap: round; fill: none; }
+.tg-svg .ln { stroke-width: 2.2; fill: none; }
+.tg-svg .gd { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 4; fill: none; }
+.tg-svg .arc { fill: none; stroke-width: 1.8; }
+.tg-svg .sect { fill-opacity: .14; stroke: none; }
+.tg-svg .tri { fill: var(--accent); fill-opacity: .1; stroke: var(--text); stroke-width: 2; stroke-linejoin: round; }
+.tg-svg .tri.b { fill: #7c3aed; fill-opacity: .08; stroke: #7c3aed; stroke-dasharray: 6 4; }
+.tg-svg .cv { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tg-svg circle.pt { stroke: var(--bg); stroke-width: 2; }
+.tg-svg circle.drag { cursor: grab; }
+.tg-svg circle.drag:hover { stroke: var(--text); stroke-width: 2.5; }
+.tg-svg circle.halo { fill: transparent; stroke: none; cursor: grab; }
+.tg-svg.dragging, .tg-svg.dragging circle { cursor: grabbing; }
+figure.tfig { margin: 12px auto; max-width: 340px; }
+figure.tfig.w { max-width: 460px; }
+figure.tfig figcaption { text-align: center; font-size: .86rem; color: var(--muted); margin-top: 4px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 12px 0; }
+.figs figure { margin: 0; }
+.figs figcaption { text-align: center; font-size: .88rem; margin-top: 4px; }
+.lw-wrap > div > svg { max-width: 420px; margin: 0 auto; }
+.wctl input[type="range"] { width: 150px; }
+.wctl select, .dat-row select { height: 2.2em; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); padding: 0 6px; font: 600 .95rem "Inter", sans-serif; }
+.wctl .tin.m { width: 6.5em; text-align: center; }
+.tag-c { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+/* taules de raons */
+table.data.tr td, table.data.tr th { text-align: center; white-space: nowrap; padding: 6px 8px; }
+table.data.tr td:first-child, table.data.tr th:first-child { text-align: left; }
+table.data.tr td.hl { background: var(--hl-b); font-weight: 700; }
+.sp { color: var(--ok); font-weight: 800; }
+.sm { color: var(--bad); font-weight: 800; }
+/* llista de fórmules */
+.fml { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4px 18px; overflow-x: auto; }
+.fml > div { padding: 3px 0; }
+.sol-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.sol-list > span { background: var(--hl-b); border-radius: 8px; padding: 2px 8px; font-weight: 700; }
+@media (max-width: 560px) { .hero::after { font-size: 5.6rem; } .wctl input[type="range"] { width: 120px; } }
+
+/* FentMates: 80% de l'ample en ordinador (marc i text) */
+@media (min-width: 1101px) {
+  .topbar .in, .hero .in, .layout { max-width: 80vw; }
+  article { max-width: none; }
+  .slide > .in, .overview .in { max-width: 80vw; }
+}
+.widget .wt code { text-transform: none; }
+</style>
+<link rel="stylesheet" href="../../assets/css/fm-materials.css?v=20261113r"><script defer src="../../assets/js/fm-materials.js?v=20261113r"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="in">
+    <a class="brand" href="../../index.html"><span class="logo">∑</span>FentMates</a>
+    <span class="crumb"><a href="../../1batx-mi.html"><span data-l="va">1r Batxillerat MI</span><span data-l="es">1º Bachillerato MI</span><span data-l="en">1st Baccalaureate Maths I</span></a> / <span data-l="va">Nombres complexos</span><span data-l="es">Números complejos</span><span data-l="en">Complex numbers</span></span>
+    <span class="spacer"></span>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-setlang="va">VA</button><button type="button" data-setlang="es">ES</button><button type="button" data-setlang="en">EN</button>
+    </div>
+    <button class="icon-btn" type="button" id="theme-btn" aria-label="Mode clar / fosc"></button>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<section class="hero">
+  <div class="in">
+    <span class="kicker"><span data-l="va">Apunts de teoria · 1r Batxillerat · Matemàtiques I</span><span data-l="es">Apuntes de teoría · 1º Bachillerato · Matemáticas I</span><span data-l="en">Theory notes · 1st Baccalaureate · Mathematics I</span></span>
+    <h1><span data-l="va">Nombres complexos</span><span data-l="es">Números complejos</span><span data-l="en">Complex numbers</span></h1>
+    <p><span data-l="va">Teoria, exemples resolts pas a pas i eines interactives: la unitat imaginària i les seues potències, la forma binòmica, el conjugat i la representació en el pla complex, les operacions en forma binòmica i les equacions de segon grau amb solucions complexes, el mòdul i l'argument (forma polar i trigonomètrica), el producte, el quocient i les potències en forma polar (fórmula de De Moivre) i les arrels \(n\)-èsimes.</span><span data-l="es">Teoría, ejemplos resueltos paso a paso y herramientas interactivas: la unidad imaginaria y sus potencias, la forma binómica, el conjugado y la representación en el plano complejo, las operaciones en forma binómica y las ecuaciones de segundo grado con soluciones complejas, el módulo y el argumento (forma polar y trigonométrica), el producto, el cociente y las potencias en forma polar (fórmula de De Moivre) y las raíces \(n\)-ésimas.</span><span data-l="en">Theory, step-by-step worked examples and interactive tools: the imaginary unit and its powers, binomial form, conjugates and the complex plane, operations in binomial form and quadratic equations with complex solutions, modulus and argument (polar and trigonometric form), products, quotients and powers in polar form (De Moivre's formula) and \(n\)th roots.</span></p>
+    <div class="chips"><span><span data-l="va">6 apartats</span><span data-l="es">6 apartados</span><span data-l="en">6 sections</span></span><span><span data-l="va">8 eines interactives</span><span data-l="es">8 herramientas interactivas</span><span data-l="en">8 interactive tools</span></span><span><span data-l="va">Pla complex interactiu</span><span data-l="es">Plano complejo interactivo</span><span data-l="en">Interactive complex plane</span></span><span><span data-l="va">Autoavaluació final</span><span data-l="es">Autoevaluación final</span><span data-l="en">Final self-check</span></span></div>
+  </div>
+</section>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índex">
+    <details open id="toc-d">
+      <summary><span data-l="va">Índex</span><span data-l="es">Índice</span><span data-l="en">Contents</span></summary>
+      <ol id="toc-list">
+        <li><a href="#s1"><span class="n">1</span><span data-l="va">La unitat imaginària</span><span data-l="es">La unidad imaginaria</span><span data-l="en">The imaginary unit</span><span class="ck">✓</span></a></li>
+        <li><a href="#s2"><span class="n">2</span><span data-l="va">Forma binòmica i representació gràfica</span><span data-l="es">Forma binómica y representación gráfica</span><span data-l="en">Binomial form and the complex plane</span><span class="ck">✓</span></a></li>
+        <li><a href="#s3"><span class="n">3</span><span data-l="va">Operacions en forma binòmica</span><span data-l="es">Operaciones en forma binómica</span><span data-l="en">Operations in binomial form</span><span class="ck">✓</span></a></li>
+        <li><a href="#s4"><span class="n">4</span><span data-l="va">Forma polar i forma trigonomètrica</span><span data-l="es">Forma polar y forma trigonométrica</span><span data-l="en">Polar and trigonometric form</span><span class="ck">✓</span></a></li>
+        <li><a href="#s5"><span class="n">5</span><span data-l="va">Producte, quocient i potències en forma polar</span><span data-l="es">Producto, cociente y potencias en forma polar</span><span data-l="en">Products, quotients and powers in polar form</span><span class="ck">✓</span></a></li>
+        <li><a href="#s6"><span class="n">6</span><span data-l="va">Arrels de nombres complexos</span><span data-l="es">Raíces de números complejos</span><span data-l="en">Roots of complex numbers</span><span class="ck">✓</span></a></li>
+        <li><a href="#quiz"><span class="n">?</span><span data-l="va">Autoavaluació</span><span data-l="es">Autoevaluación</span><span data-l="en">Self-check</span></a></li>
+      </ol>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="meter-l"><span id="meter-n">0</span>/6 <span data-l="va">apartats estudiats</span><span data-l="es">apartados estudiados</span><span data-l="en">sections studied</span></div>
+    </details>
+  </nav>
+
+<article>
+
+<!-- ======================= 1 ======================= -->
+<section class="unit" id="s1">
+  <div class="sec-head"><span class="num">1</span><h2><span data-l="va">La unitat imaginària</span><span data-l="es">La unidad imaginaria</span><span data-l="en">The imaginary unit</span></h2></div>
+
+  <p><span data-l="va">L'equació \(x^2+1=0\) no té solució real: el quadrat d'un nombre real mai és negatiu. Igual que en el seu moment vam passar dels naturals als enters (per a poder restar) o dels racionals als reals (per a calcular \(\sqrt2\)), ara ampliem els nombres reals amb un nombre nou que permet calcular arrels quadrades de nombres negatius.</span><span data-l="es">La ecuación \(x^2+1=0\) no tiene solución real: el cuadrado de un número real nunca es negativo. Igual que en su momento pasamos de los naturales a los enteros (para poder restar) o de los racionales a los reales (para calcular \(\sqrt2\)), ahora ampliamos los números reales con un número nuevo que permite calcular raíces cuadradas de números negativos.</span><span data-l="en">The equation \(x^2+1=0\) has no real solution: the square of a real number is never negative. Just as we once went from the natural numbers to the integers (to be able to subtract) or from the rationals to the reals (to work out \(\sqrt2\)), we now extend the real numbers with a new number that lets us take square roots of negative numbers.</span></p>
+
+  <div class="box def">
+    <div class="bh"><span data-l="va">Definició: unitat imaginària</span><span data-l="es">Definición: unidad imaginaria</span><span data-l="en">Definition: imaginary unit</span></div>
+    <div class="bb">
+      <p><span data-l="va">La <strong>unitat imaginària</strong> és el nombre \(i\) que compleix</span><span data-l="es">La <strong>unidad imaginaria</strong> es el número \(i\) que cumple</span><span data-l="en">The <strong>imaginary unit</strong> is the number \(i\) such that</span></p>
+      \[i^2=-1\qquad\Longleftrightarrow\qquad i=\sqrt{-1}\]
+      <p><span data-l="va">Amb \(i\) ja podem escriure l'arrel quadrada de qualsevol nombre negatiu: si \(a\gt0\), \(\ \sqrt{-a}=\sqrt{a}\cdot\sqrt{-1}=\sqrt a\, i\). Per exemple, \(\sqrt{-9}=3i\) i \(\sqrt{-5}=\sqrt5\,i\). Els nombres de la forma \(bi\) (amb \(b\) real i \(b\ne0\)) s'anomenen <strong>imaginaris purs</strong>.</span><span data-l="es">Con \(i\) ya podemos escribir la raíz cuadrada de cualquier número negativo: si \(a\gt0\), \(\ \sqrt{-a}=\sqrt{a}\cdot\sqrt{-1}=\sqrt a\, i\). Por ejemplo, \(\sqrt{-9}=3i\) y \(\sqrt{-5}=\sqrt5\,i\). Los números de la forma \(bi\) (con \(b\) real y \(b\ne0\)) se llaman <strong>imaginarios puros</strong>.</span><span data-l="en">With \(i\) we can now write the square root of any negative number: if \(a\gt0\), \(\ \sqrt{-a}=\sqrt{a}\cdot\sqrt{-1}=\sqrt a\, i\). For example, \(\sqrt{-9}=3i\) and \(\sqrt{-5}=\sqrt5\,i\). Numbers of the form \(bi\) (with \(b\) real and \(b\ne0\)) are called <strong>pure imaginary</strong> numbers.</span></p>
+    </div>
+  </div>
+
+  <div class="box prop">
+    <div class="bh"><span data-l="va">Potències de \(i\)</span><span data-l="es">Potencias de \(i\)</span><span data-l="en">Powers of \(i\)</span></div>
+    <div class="bb">
+      <div class="two">
+        <div>
+          <p><span data-l="va">Les potències de \(i\) es repeteixen cada quatre:</span><span data-l="es">Las potencias de \(i\) se repiten cada cuatro:</span><span data-l="en">The powers of \(i\) repeat every four:</span></p>
+          \[i^0=1,\qquad i^1=i,\qquad i^2=-1\]
+          \[i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1\]
+          <p><span data-l="va">Per a calcular \(i^n\), dividim \(n\) entre 4: si \(n=4q+r\) (amb \(0\le r\le3\)), aleshores</span><span data-l="es">Para calcular \(i^n\), dividimos \(n\) entre 4: si \(n=4q+r\) (con \(0\le r\le3\)), entonces</span><span data-l="en">To work out \(i^n\), divide \(n\) by 4: if \(n=4q+r\) (with \(0\le r\le3\)), then</span></p>
+          \[i^n=(i^4)^q\cdot i^r=i^r\]
+          <p><span data-l="va">Només compta el <strong>residu</strong> de dividir l'exponent entre 4.</span><span data-l="es">Solo cuenta el <strong>resto</strong> de dividir el exponente entre 4.</span><span data-l="en">Only the <strong>remainder</strong> of the exponent divided by 4 matters.</span></p>
+        </div>
+        <figure class="tfig">
+          <svg class="tg-svg" viewBox="0 0 300 250" role="img" aria-label="i">
+            <line class="ax" x1="40" y1="128" x2="260" y2="128"/>
+            <line class="ax" x1="150" y1="44" x2="150" y2="212"/>
+            <circle class="cir" cx="150" cy="128" r="70" style="stroke-dasharray:4 5"/>
+            <path class="arc" style="stroke:#f97316;stroke-width:2.4" d="M217.9 111.1 A70 70 0 0 0 166.9 60.1"/>
+            <path d="M165 59.6 L176.8 57.9 L174.6 66.6 Z" style="fill:#f97316"/>
+            <text class="lb it" x="211.5" y="71.5" text-anchor="middle" style="fill:#f97316">· i</text>
+            <path class="arc" style="stroke:#f97316;stroke-width:2.4" d="M133.1 60.1 A70 70 0 0 0 82.1 111.1"/>
+            <path d="M81.6 113 L79.9 101.2 L88.6 103.4 Z" style="fill:#f97316"/>
+            <text class="lb it" x="88.5" y="71.5" text-anchor="middle" style="fill:#f97316">· i</text>
+            <path class="arc" style="stroke:#f97316;stroke-width:2.4" d="M82.1 144.9 A70 70 0 0 0 133.1 195.9"/>
+            <path d="M135 196.4 L123.2 198.1 L125.4 189.4 Z" style="fill:#f97316"/>
+            <text class="lb it" x="88.5" y="194.5" text-anchor="middle" style="fill:#f97316">· i</text>
+            <path class="arc" style="stroke:#f97316;stroke-width:2.4" d="M166.9 195.9 A70 70 0 0 0 217.9 144.9"/>
+            <path d="M218.4 143 L220.1 154.8 L211.4 152.6 Z" style="fill:#f97316"/>
+            <text class="lb it" x="211.5" y="194.5" text-anchor="middle" style="fill:#f97316">· i</text>
+            <circle class="pt" cx="220" cy="128" r="5.5" style="fill:#3b82f6"/>
+            <text class="lb" x="230" y="121" text-anchor="start" style="fill:#3b82f6">1</text>
+            <text class="it" x="230" y="143" text-anchor="start" style="font-size:12.5px">i⁰, i⁴, i⁸…</text>
+            <circle class="pt" cx="150" cy="58" r="5.5" style="fill:#16a34a"/>
+            <text class="lb it" x="160" y="50" text-anchor="start" style="fill:#16a34a">i</text>
+            <text class="it" x="160" y="34" text-anchor="start" style="font-size:12.5px">i¹, i⁵, i⁹…</text>
+            <circle class="pt" cx="80" cy="128" r="5.5" style="fill:#e11d48"/>
+            <text class="lb" x="70" y="121" text-anchor="end" style="fill:#e11d48">−1</text>
+            <text class="it" x="70" y="143" text-anchor="end" style="font-size:12.5px">i², i⁶, i¹⁰…</text>
+            <circle class="pt" cx="150" cy="198" r="5.5" style="fill:#7c3aed"/>
+            <text class="lb it" x="160" y="216" text-anchor="start" style="fill:#7c3aed">−i</text>
+            <text class="it" x="160" y="232" text-anchor="start" style="font-size:12.5px">i³, i⁷, i¹¹…</text>
+          </svg>
+          <figcaption><span data-l="va">Cada vegada que multipliquem per \(i\) avancem un quart de volta.</span><span data-l="es">Cada vez que multiplicamos por \(i\) avanzamos un cuarto de vuelta.</span><span data-l="en">Each time we multiply by \(i\) we move a quarter turn.</span></figcaption>
+        </figure>
+      </div>
+      <div class="widget" id="w-ipow">
+        <div class="wt">◉ <span data-l="va">Escriu un exponent (també negatiu) i mira on cau la potència en el cicle</span><span data-l="es">Escribe un exponente (también negativo) y mira dónde cae la potencia en el ciclo</span><span data-l="en">Type an exponent (negative ones too) and see where the power lands on the cycle</span></div>
+        <div class="wctl"><label>\(n=\) <input class="tin s" data-role="n" value="27" autocomplete="off" spellcheck="false" inputmode="numeric"></label><span class="ops-btns" data-role="pre"></span></div>
+        <div class="lw-wrap">
+          <div class="info" aria-live="polite"></div>
+          <div><svg class="tg-svg" viewBox="0 0 260 230" role="img" aria-label="i^n"></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ex">
+    <div class="bh">✎ <span data-l="va">Exemple resolt</span><span data-l="es">Ejemplo resuelto</span><span data-l="en">Worked example</span></div>
+    <div class="bb">
+      <ol class="ex-list">
+        <li><span data-l="va">Resol l'equació \(x^2+9=0\).</span><span data-l="es">Resuelve la ecuación \(x^2+9=0\).</span><span data-l="en">Solve the equation \(x^2+9=0\).</span>
+          <div class="steps">
+            <div class="step"><p>\(x^2=-9\ \Rightarrow\ x=\pm\sqrt{-9}=\pm\sqrt9\cdot\sqrt{-1}=\pm3i\)</p></div>
+            <div class="step"><p><span data-l="va">Comprovació:</span><span data-l="es">Comprobación:</span><span data-l="en">Check:</span> \(\ (3i)^2+9=9i^2+9=-9+9=0\)<span data-l="va"> i també \((-3i)^2+9=0\).</span><span data-l="es"> y también \((-3i)^2+9=0\).</span><span data-l="en"> and also \((-3i)^2+9=0\).</span></p></div>
+          </div></li>
+        <li><span data-l="va">Calcula \(i^{27}\), \(i^{100}\) i \(i^{-1}\).</span><span data-l="es">Calcula \(i^{27}\), \(i^{100}\) e \(i^{-1}\).</span><span data-l="en">Work out \(i^{27}\), \(i^{100}\) and \(i^{-1}\).</span>
+          <div class="steps">
+            <div class="step"><p>\(27=4\cdot6+3\ \Rightarrow\ i^{27}=i^3=-i\)</p></div>
+            <div class="step"><p>\(100=4\cdot25+0\ \Rightarrow\ i^{100}=i^0=1\)</p></div>
+            <div class="step"><p>\(i^{-1}=\dfrac1i=\dfrac{i}{i\cdot i}=\dfrac{i}{-1}=-i\)<span data-l="va">. També amb la regla: \(-1=4\cdot(-1)+3\), i \(i^3=-i\).</span><span data-l="es">. También con la regla: \(-1=4\cdot(-1)+3\), e \(i^3=-i\).</span><span data-l="en">. The rule gives the same: \(-1=4\cdot(-1)+3\), and \(i^3=-i\).</span></p></div>
+          </div></li>
+      </ol>
+      <p class="note"><span data-l="va"><span class="u-line">Compte</span>: la propietat \(\sqrt a\cdot\sqrt b=\sqrt{ab}\) només val si \(a,b\ge0\). Per exemple, \(\sqrt{-4}\cdot\sqrt{-9}=2i\cdot3i=6i^2=-6\), i no \(\sqrt{36}=6\). Abans d'operar, escriu sempre les arrels de nombres negatius amb \(i\).</span><span data-l="es"><span class="u-line">Cuidado</span>: la propiedad \(\sqrt a\cdot\sqrt b=\sqrt{ab}\) solo vale si \(a,b\ge0\). Por ejemplo, \(\sqrt{-4}\cdot\sqrt{-9}=2i\cdot3i=6i^2=-6\), y no \(\sqrt{36}=6\). Antes de operar, escribe siempre las raíces de números negativos con \(i\).</span><span data-l="en"><span class="u-line">Careful</span>: the rule \(\sqrt a\cdot\sqrt b=\sqrt{ab}\) only holds when \(a,b\ge0\). For example, \(\sqrt{-4}\cdot\sqrt{-9}=2i\cdot3i=6i^2=-6\), not \(\sqrt{36}=6\). Always write roots of negative numbers with \(i\) before operating.</span></p>
+    </div>
+  </div>
+
+  <div class="box pr">
+    <div class="bh">✍ <span data-l="va">Practica</span><span data-l="es">Practica</span><span data-l="en">Practice</span></div>
+    <div class="bb">
+      <ol class="alpha">
+        <li><span data-l="va">Resol les equacions \(x^2+25=0\) i \(x^2+2=0\).</span><span data-l="es">Resuelve las ecuaciones \(x^2+25=0\) y \(x^2+2=0\).</span><span data-l="en">Solve the equations \(x^2+25=0\) and \(x^2+2=0\).</span></li>
+        <li><span data-l="va">Calcula \(i^{43}\), \(i^{-10}\) i \(i^{2026}\).</span><span data-l="es">Calcula \(i^{43}\), \(i^{-10}\) e \(i^{2026}\).</span><span data-l="en">Work out \(i^{43}\), \(i^{-10}\) and \(i^{2026}\).</span></li>
+        <li><span data-l="va">Calcula \(i^{15}+i^{16}+i^{17}\). Quant val la suma de quatre potències consecutives de \(i\)?</span><span data-l="es">Calcula \(i^{15}+i^{16}+i^{17}\). ¿Cuánto vale la suma de cuatro potencias consecutivas de \(i\)?</span><span data-l="en">Work out \(i^{15}+i^{16}+i^{17}\). What is the sum of four consecutive powers of \(i\)?</span></li>
+      </ol>
+      <details class="sol"><summary><span data-l="va">Mostra les solucions</span><span data-l="es">Mostrar las soluciones</span><span data-l="en">Show the solutions</span></summary><div>
+        <ol class="alpha">
+          <li>\(x=\pm5i\); \(\ x=\pm\sqrt2\,i\)</li>
+          <li>\(i^{43}=i^3=-i\); \(\ i^{-10}=i^2=-1\ \ (-10=4\cdot(-3)+2)\); \(\ i^{2026}=i^2=-1\)</li>
+          <li>\(-i+1+i=1\). <span data-l="va">La suma de quatre potències consecutives és \(0\): \(\ i^n(1+i-1-i)=0\).</span><span data-l="es">La suma de cuatro potencias consecutivas es \(0\): \(\ i^n(1+i-1-i)=0\).</span><span data-l="en">The sum of four consecutive powers is \(0\): \(\ i^n(1+i-1-i)=0\).</span></li>
+        </ol>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 2 ======================= -->
+<section class="unit" id="s2">
+  <div class="sec-head"><span class="num">2</span><h2><span data-l="va">Forma binòmica i representació gràfica</span><span data-l="es">Forma binómica y representación gráfica</span><span data-l="en">Binomial form and the complex plane</span></h2></div>
+
+  <div class="box def">
+    <div class="bh"><span data-l="va">Definició: nombre complex</span><span data-l="es">Definición: número complejo</span><span data-l="en">Definition: complex number</span></div>
+    <div class="bb">
+      <p><span data-l="va">Un <strong>nombre complex</strong> és una expressió de la forma</span><span data-l="es">Un <strong>número complejo</strong> es una expresión de la forma</span><span data-l="en">A <strong>complex number</strong> is an expression of the form</span></p>
+      \[z=a+bi\qquad(a,\,b\in\mathbb R)\]
+      <p><span data-l="va">Aquesta és la <strong>forma binòmica</strong>. El nombre \(a=\text{Re}(z)\) és la <strong>part real</strong> i \(b=\text{Im}(z)\) és la <strong>part imaginària</strong> (sense la \(i\)). El conjunt de tots els nombres complexos s'escriu \(\mathbb C\).</span><span data-l="es">Esta es la <strong>forma binómica</strong>. El número \(a=\text{Re}(z)\) es la <strong>parte real</strong> y \(b=\text{Im}(z)\) es la <strong>parte imaginaria</strong> (sin la \(i\)). El conjunto de todos los números complejos se escribe \(\mathbb C\).</span><span data-l="en">This is the <strong>binomial form</strong> (or Cartesian form). The number \(a=\text{Re}(z)\) is the <strong>real part</strong> and \(b=\text{Im}(z)\) is the <strong>imaginary part</strong> (without the \(i\)). The set of all complex numbers is written \(\mathbb C\).</span></p>
+      <ul>
+        <li><span data-l="va">Si \(b=0\), \(z=a\) és un <strong>nombre real</strong>: els reals són complexos amb part imaginària nul·la, \(\ \mathbb R\subset\mathbb C\).</span><span data-l="es">Si \(b=0\), \(z=a\) es un <strong>número real</strong>: los reales son complejos con parte imaginaria nula, \(\ \mathbb R\subset\mathbb C\).</span><span data-l="en">If \(b=0\), \(z=a\) is a <strong>real number</strong>: the reals are complex numbers with zero imaginary part, \(\ \mathbb R\subset\mathbb C\).</span></li>
+        <li><span data-l="va">Si \(a=0\) i \(b\ne0\), \(z=bi\) és un <strong>imaginari pur</strong>.</span><span data-l="es">Si \(a=0\) y \(b\ne0\), \(z=bi\) es un <strong>imaginario puro</strong>.</span><span data-l="en">If \(a=0\) and \(b\ne0\), \(z=bi\) is <strong>pure imaginary</strong>.</span></li>
+      </ul>
+      <p><span data-l="va"><strong>Igualtat</strong>: dos complexos són iguals si tenen iguals la part real i la part imaginària:</span><span data-l="es"><strong>Igualdad</strong>: dos complejos son iguales si tienen iguales la parte real y la parte imaginaria:</span><span data-l="en"><strong>Equality</strong>: two complex numbers are equal when their real parts and their imaginary parts are equal:</span></p>
+      <span data-l="va">\[a+bi=c+di\iff a=c\ \text{ i }\ b=d\]</span><span data-l="es">\[a+bi=c+di\iff a=c\ \text{ y }\ b=d\]</span><span data-l="en">\[a+bi=c+di\iff a=c\ \text{ and }\ b=d\]</span>
+    </div>
+  </div>
+
+  <div class="box def">
+    <div class="bh"><span data-l="va">Oposat, conjugat i representació en el pla</span><span data-l="es">Opuesto, conjugado y representación en el plano</span><span data-l="en">Opposite, conjugate and the complex plane</span></div>
+    <div class="bb">
+      <div class="two">
+        <div>
+          <p><span data-l="va">Per a \(z=a+bi\):</span><span data-l="es">Para \(z=a+bi\):</span><span data-l="en">For \(z=a+bi\):</span></p>
+          <ul>
+            <li><span data-l="va">L'<strong>oposat</strong> és \(\ -z=-a-bi\).</span><span data-l="es">El <strong>opuesto</strong> es \(\ -z=-a-bi\).</span><span data-l="en">The <strong>opposite</strong> is \(\ -z=-a-bi\).</span></li>
+            <li><span data-l="va">El <strong>conjugat</strong> és \(\ \overline z=a-bi\) (canvia el signe de la part imaginària).</span><span data-l="es">El <strong>conjugado</strong> es \(\ \overline z=a-bi\) (cambia el signo de la parte imaginaria).</span><span data-l="en">The <strong>conjugate</strong> is \(\ \overline z=a-bi\) (the sign of the imaginary part changes).</span></li>
+          </ul>
+          <p><span data-l="va">Cada complex \(z=a+bi\) es representa en el <strong>pla complex</strong> (o pla de Gauss) pel punt \((a,b)\), anomenat <strong>afix</strong> de \(z\), o pel vector que va de l'origen a aquest punt. L'eix horitzontal és l'<strong>eix real</strong> i el vertical, l'<strong>eix imaginari</strong>.</span><span data-l="es">Cada complejo \(z=a+bi\) se representa en el <strong>plano complejo</strong> (o plano de Gauss) por el punto \((a,b)\), llamado <strong>afijo</strong> de \(z\), o por el vector que va del origen a ese punto. El eje horizontal es el <strong>eje real</strong> y el vertical, el <strong>eje imaginario</strong>.</span><span data-l="en">Each complex number \(z=a+bi\) is drawn in the <strong>complex plane</strong> (or Argand diagram) as the point \((a,b)\), or as the vector from the origin to that point. The horizontal axis is the <strong>real axis</strong> and the vertical one is the <strong>imaginary axis</strong>.</span></p>
+          <p><span data-l="va">El conjugat és el simètric respecte de l'eix real i l'oposat, el simètric respecte de l'origen.</span><span data-l="es">El conjugado es el simétrico respecto del eje real y el opuesto, el simétrico respecto del origen.</span><span data-l="en">The conjugate is the reflection in the real axis and the opposite is the reflection through the origin.</span></p>
+        </div>
+        <figure class="tfig">
+          <svg class="tg-svg" viewBox="0 0 280 250" role="img" aria-label="z">
+            <line class="g" x1="36" y1="213.4" x2="36" y2="36.6"/>
+            <line class="g" x1="62" y1="213.4" x2="62" y2="36.6"/>
+            <line class="g" x1="88" y1="213.4" x2="88" y2="36.6"/>
+            <line class="g" x1="114" y1="213.4" x2="114" y2="36.6"/>
+            <line class="g" x1="166" y1="213.4" x2="166" y2="36.6"/>
+            <line class="g" x1="192" y1="213.4" x2="192" y2="36.6"/>
+            <line class="g" x1="218" y1="213.4" x2="218" y2="36.6"/>
+            <line class="g" x1="244" y1="213.4" x2="244" y2="36.6"/>
+            <line class="g" x1="25.6" y1="203" x2="254.4" y2="203"/>
+            <line class="g" x1="25.6" y1="177" x2="254.4" y2="177"/>
+            <line class="g" x1="25.6" y1="151" x2="254.4" y2="151"/>
+            <line class="g" x1="25.6" y1="99" x2="254.4" y2="99"/>
+            <line class="g" x1="25.6" y1="73" x2="254.4" y2="73"/>
+            <line class="g" x1="25.6" y1="47" x2="254.4" y2="47"/>
+            <line class="ax" x1="20.4" y1="125" x2="259.6" y2="125"/>
+            <path d="M261.6 125 l-7 -4 v8 z" style="fill:var(--muted)"/>
+            <line class="ax" x1="140" y1="218.6" x2="140" y2="31.4"/>
+            <path d="M140 29.4 l-4 7 h8 z" style="fill:var(--muted)"/>
+            <text x="245.6" y="119">Re</text>
+            <text x="146" y="40.4">Im</text>
+            <text x="36" y="138" text-anchor="middle">−4</text>
+            <text x="62" y="138" text-anchor="middle">−3</text>
+            <text x="88" y="138" text-anchor="middle">−2</text>
+            <text x="114" y="138" text-anchor="middle">−1</text>
+            <text x="166" y="138" text-anchor="middle">1</text>
+            <text x="192" y="138" text-anchor="middle">2</text>
+            <text x="218" y="138" text-anchor="middle">3</text>
+            <text x="244" y="138" text-anchor="middle">4</text>
+            <text x="135" y="207" text-anchor="end">−3i</text>
+            <text x="135" y="181" text-anchor="end">−2i</text>
+            <text x="135" y="155" text-anchor="end">−i</text>
+            <text x="135" y="103" text-anchor="end">i</text>
+            <text x="135" y="77" text-anchor="end">2i</text>
+            <text x="135" y="51" text-anchor="end">3i</text>
+            <line class="gd" x1="218" y1="73" x2="218" y2="125"/>
+            <line class="gd" x1="218" y1="73" x2="140" y2="73"/>
+            <line class="gd" style="stroke:#3b82f6" x1="218" y1="177" x2="218" y2="73"/>
+            <line class="ln" style="stroke:#3b82f6;stroke-width:2.4" x1="140" y1="125" x2="211.3" y2="77.4"/>
+            <path d="M218 73 L212.2 82.3 L207.2 74.8 Z" style="fill:#3b82f6"/>
+            <line class="ln" style="stroke:#f97316;stroke-width:2.4" x1="140" y1="125" x2="211.3" y2="172.6"/>
+            <path d="M218 177 L207.2 175.2 L212.2 167.7 Z" style="fill:#f97316"/>
+            <line class="ln" style="stroke:#7c3aed;stroke-width:2.4" x1="140" y1="125" x2="68.7" y2="172.6"/>
+            <path d="M62 177 L67.8 167.7 L72.8 175.2 Z" style="fill:#7c3aed"/>
+            <circle class="pt" cx="218" cy="73" r="4.5" style="fill:#3b82f6"/>
+            <circle class="pt" cx="218" cy="177" r="4.5" style="fill:#f97316"/>
+            <circle class="pt" cx="62" cy="177" r="4.5" style="fill:#7c3aed"/>
+            <text class="lb" x="188" y="63" style="fill:#3b82f6">z = 3 + 2i</text>
+            <text class="lb it" x="182" y="197" style="fill:#f97316">z</text>
+            <line x1="183" y1="184" x2="190.5" y2="184" style="stroke:#f97316;stroke-width:1.5"/>
+            <text class="lb" x="194" y="197" style="fill:#f97316">= 3 − 2i</text>
+            <text class="lb" x="32" y="197" style="fill:#7c3aed">−z = −3 − 2i</text>
+          </svg>
+          <figcaption><span data-l="va">Un complex, el seu conjugat i el seu oposat.</span><span data-l="es">Un complejo, su conjugado y su opuesto.</span><span data-l="en">A complex number, its conjugate and its opposite.</span></figcaption>
+        </figure>
+      </div>
+      <div class="widget" id="w-plane">
+        <div class="wt">◉ <span data-l="va">Arrossega el punt \(z\) pel pla (o tria'n un) i observa'n les parts, el conjugat i l'oposat</span><span data-l="es">Arrastra el punto \(z\) por el plano (o elige uno) y observa sus partes, el conjugado y el opuesto</span><span data-l="en">Drag the point \(z\) around the plane (or pick one) and look at its parts, its conjugate and its opposite</span></div>
+        <div class="ops-btns" data-role="pre"></div>
+        <div class="lw-wrap">
+          <div><svg class="tg-svg" viewBox="0 0 300 300" role="img" aria-label="z"></svg></div>
+          <div class="info" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ex">
+    <div class="bh">✎ <span data-l="va">Exemple resolt</span><span data-l="es">Ejemplo resuelto</span><span data-l="en">Worked example</span></div>
+    <div class="bb">
+      <ol class="ex-list">
+        <li><span data-l="va">Troba \(x\) i \(y\) reals perquè \((2x-1)+(y+3)\,i=5-i\).</span><span data-l="es">Halla \(x\) e \(y\) reales para que \((2x-1)+(y+3)\,i=5-i\).</span><span data-l="en">Find real \(x\) and \(y\) such that \((2x-1)+(y+3)\,i=5-i\).</span>
+          <div class="steps">
+            <div class="step"><p><span data-l="va">Igualem les parts reals i les parts imaginàries:</span><span data-l="es">Igualamos las partes reales y las partes imaginarias:</span><span data-l="en">Equate the real parts and the imaginary parts:</span> \(\ 2x-1=5\ \) <span data-l="va">i</span><span data-l="es">y</span><span data-l="en">and</span> \(\ y+3=-1\).</p></div>
+            <div class="step"><p>\(x=3,\quad y=-4\)</p></div>
+          </div></li>
+        <li><span data-l="va">Per a quin valor de \(k\) el complex \(z=(k-3)+(k+1)\,i\) és real? I imaginari pur?</span><span data-l="es">¿Para qué valor de \(k\) el complejo \(z=(k-3)+(k+1)\,i\) es real? ¿E imaginario puro?</span><span data-l="en">For which value of \(k\) is \(z=(k-3)+(k+1)\,i\) real? And pure imaginary?</span>
+          <div class="steps">
+            <div class="step"><p><span data-l="va">Real: la part imaginària ha de ser 0:</span><span data-l="es">Real: la parte imaginaria tiene que ser 0:</span><span data-l="en">Real: the imaginary part must be 0:</span> \(\ k+1=0\Rightarrow k=-1\)<span data-l="va">, i aleshores \(z=-4\).</span><span data-l="es">, y entonces \(z=-4\).</span><span data-l="en">, and then \(z=-4\).</span></p></div>
+            <div class="step"><p><span data-l="va">Imaginari pur: part real 0 i part imaginària no nul·la:</span><span data-l="es">Imaginario puro: parte real 0 y parte imaginaria no nula:</span><span data-l="en">Pure imaginary: real part 0 and non-zero imaginary part:</span> \(\ k-3=0\Rightarrow k=3\)<span data-l="va">, i aleshores \(z=4i\).</span><span data-l="es">, y entonces \(z=4i\).</span><span data-l="en">, and then \(z=4i\).</span></p></div>
+          </div></li>
+        <li><span data-l="va">Per a \(z=-2+3i\), escriu \(\overline z\), \(-z\) i \(-\overline z\).</span><span data-l="es">Para \(z=-2+3i\), escribe \(\overline z\), \(-z\) y \(-\overline z\).</span><span data-l="en">For \(z=-2+3i\), write \(\overline z\), \(-z\) and \(-\overline z\).</span>
+          <div class="steps">
+            <div class="step"><p>\(\overline z=-2-3i,\qquad -z=2-3i,\qquad -\overline z=2+3i\)<span data-l="va"> (el simètric de \(z\) respecte de l'eix imaginari).</span><span data-l="es"> (el simétrico de \(z\) respecto del eje imaginario).</span><span data-l="en"> (the reflection of \(z\) in the imaginary axis).</span></p></div>
+          </div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box pr">
+    <div class="bh">✍ <span data-l="va">Practica</span><span data-l="es">Practica</span><span data-l="en">Practice</span></div>
+    <div class="bb">
+      <ol class="alpha">
+        <li><span data-l="va">Representa en el pla complex \(2+3i\), \(-1+2i\), \(-3\), \(-2i\) i \(4-i\), i també els seus conjugats.</span><span data-l="es">Representa en el plano complejo \(2+3i\), \(-1+2i\), \(-3\), \(-2i\) y \(4-i\), y también sus conjugados.</span><span data-l="en">Plot \(2+3i\), \(-1+2i\), \(-3\), \(-2i\) and \(4-i\) in the complex plane, together with their conjugates.</span></li>
+        <li><span data-l="va">Troba \(a\) i \(b\) perquè \((a+2)+(3-b)\,i=-1+5i\).</span><span data-l="es">Halla \(a\) y \(b\) para que \((a+2)+(3-b)\,i=-1+5i\).</span><span data-l="en">Find \(a\) and \(b\) such that \((a+2)+(3-b)\,i=-1+5i\).</span></li>
+        <li><span data-l="va">Per a quin valor de \(m\) el complex \(z=(2m-4)+(m+5)\,i\) és imaginari pur? I real?</span><span data-l="es">¿Para qué valor de \(m\) el complejo \(z=(2m-4)+(m+5)\,i\) es imaginario puro? ¿Y real?</span><span data-l="en">For which value of \(m\) is \(z=(2m-4)+(m+5)\,i\) pure imaginary? And real?</span></li>
+      </ol>
+      <details class="sol"><summary><span data-l="va">Mostra les solucions</span><span data-l="es">Mostrar las soluciones</span><span data-l="en">Show the solutions</span></summary><div>
+        <ol class="alpha">
+          <li><span data-l="va">Conjugats: \(2-3i\), \(-1-2i\), \(-3\), \(2i\), \(4+i\). Comprova-ho amb el giny.</span><span data-l="es">Conjugados: \(2-3i\), \(-1-2i\), \(-3\), \(2i\), \(4+i\). Compruébalo con la herramienta.</span><span data-l="en">Conjugates: \(2-3i\), \(-1-2i\), \(-3\), \(2i\), \(4+i\). Check them with the tool.</span></li>
+          <li>\(a=-3,\quad b=-2\)</li>
+          <li><span data-l="va">Imaginari pur: \(m=2\) (\(z=7i\)). Real: \(m=-5\) (\(z=-14\)).</span><span data-l="es">Imaginario puro: \(m=2\) (\(z=7i\)). Real: \(m=-5\) (\(z=-14\)).</span><span data-l="en">Pure imaginary: \(m=2\) (\(z=7i\)). Real: \(m=-5\) (\(z=-14\)).</span></li>
+        </ol>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 3 ======================= -->
+<section class="unit" id="s3">
+  <div class="sec-head"><span class="num">3</span><h2><span data-l="va">Operacions en forma binòmica</span><span data-l="es">Operaciones en forma binómica</span><span data-l="en">Operations in binomial form</span></h2></div>
+
+  <p><span data-l="va">Operem amb els complexos com amb polinomis en \(i\), tenint en compte que \(i^2=-1\).</span><span data-l="es">Operamos con los complejos como con polinomios en \(i\), teniendo en cuenta que \(i^2=-1\).</span><span data-l="en">We operate with complex numbers as with polynomials in \(i\), remembering that \(i^2=-1\).</span></p>
+
+  <div class="box prop">
+    <div class="bh"><span data-l="va">Suma, resta i producte</span><span data-l="es">Suma, resta y producto</span><span data-l="en">Sum, difference and product</span></div>
+    <div class="bb">
+      <div class="two">
+        <div>
+          <p><span data-l="va"><strong>Suma i resta</strong>: se sumen (o resten) les parts reals i les parts imaginàries.</span><span data-l="es"><strong>Suma y resta</strong>: se suman (o restan) las partes reales y las partes imaginarias.</span><span data-l="en"><strong>Sum and difference</strong>: add (or subtract) the real parts and the imaginary parts.</span></p>
+          \[(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i\]
+          <p><span data-l="va">Gràficament, la suma és la diagonal del paral·lelogram que formen els dos vectors.</span><span data-l="es">Gráficamente, la suma es la diagonal del paralelogramo que forman los dos vectores.</span><span data-l="en">Graphically, the sum is the diagonal of the parallelogram formed by the two vectors.</span></p>
+          <p><span data-l="va"><strong>Producte</strong>: es multiplica terme a terme i se substitueix \(i^2=-1\).</span><span data-l="es"><strong>Producto</strong>: se multiplica término a término y se sustituye \(i^2=-1\).</span><span data-l="en"><strong>Product</strong>: multiply term by term and replace \(i^2=-1\).</span></p>
+          \[(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i\]
+        </div>
+        <figure class="tfig">
+          <svg class="tg-svg" viewBox="0 0 280 255" role="img" aria-label="z1 + z2">
+            <line class="g" x1="24" y1="246.8" x2="24" y2="29.2"/>
+            <line class="g" x1="88" y1="246.8" x2="88" y2="29.2"/>
+            <line class="g" x1="120" y1="246.8" x2="120" y2="29.2"/>
+            <line class="g" x1="152" y1="246.8" x2="152" y2="29.2"/>
+            <line class="g" x1="184" y1="246.8" x2="184" y2="29.2"/>
+            <line class="g" x1="216" y1="246.8" x2="216" y2="29.2"/>
+            <line class="g" x1="248" y1="246.8" x2="248" y2="29.2"/>
+            <line class="g" x1="11.2" y1="234" x2="260.8" y2="234"/>
+            <line class="g" x1="11.2" y1="170" x2="260.8" y2="170"/>
+            <line class="g" x1="11.2" y1="138" x2="260.8" y2="138"/>
+            <line class="g" x1="11.2" y1="106" x2="260.8" y2="106"/>
+            <line class="g" x1="11.2" y1="74" x2="260.8" y2="74"/>
+            <line class="g" x1="11.2" y1="42" x2="260.8" y2="42"/>
+            <line class="ax" x1="4.8" y1="202" x2="267.2" y2="202"/>
+            <path d="M269.2 202 l-7 -4 v8 z" style="fill:var(--muted)"/>
+            <line class="ax" x1="56" y1="253.2" x2="56" y2="22.8"/>
+            <path d="M56 20.8 l-4 7 h8 z" style="fill:var(--muted)"/>
+            <text x="253.2" y="196">Re</text>
+            <text x="62" y="31.8">Im</text>
+            <text x="24" y="215" text-anchor="middle">−1</text>
+            <text x="88" y="215" text-anchor="middle">1</text>
+            <text x="120" y="215" text-anchor="middle">2</text>
+            <text x="152" y="215" text-anchor="middle">3</text>
+            <text x="184" y="215" text-anchor="middle">4</text>
+            <text x="216" y="215" text-anchor="middle">5</text>
+            <text x="248" y="215" text-anchor="middle">6</text>
+            <text x="51" y="238" text-anchor="end">−i</text>
+            <text x="51" y="174" text-anchor="end">i</text>
+            <text x="51" y="142" text-anchor="end">2i</text>
+            <text x="51" y="110" text-anchor="end">3i</text>
+            <text x="51" y="78" text-anchor="end">4i</text>
+            <text x="51" y="46" text-anchor="end">5i</text>
+            <line class="gd" style="stroke:#16a34a" x1="152" y1="170" x2="184" y2="106"/>
+            <line class="gd" style="stroke:#16a34a" x1="88" y1="138" x2="184" y2="106"/>
+            <line class="ln" style="stroke:#3b82f6;stroke-width:2.4" x1="56" y1="202" x2="144.4" y2="172.5"/>
+            <path d="M152 170 L143.9 177.4 L141.1 168.9 Z" style="fill:#3b82f6"/>
+            <line class="ln" style="stroke:#f97316;stroke-width:2.4" x1="56" y1="202" x2="84.4" y2="145.2"/>
+            <path d="M88 138 L87.6 149 L79.5 144.9 Z" style="fill:#f97316"/>
+            <line class="ln" style="stroke:#16a34a;stroke-width:2.8" x1="56" y1="202" x2="177.6" y2="110.8"/>
+            <path d="M184 106 L178.7 115.6 L173.3 108.4 Z" style="fill:#16a34a"/>
+            <circle class="pt" cx="152" cy="170" r="4.5" style="fill:#3b82f6"/>
+            <circle class="pt" cx="88" cy="138" r="4.5" style="fill:#f97316"/>
+            <circle class="pt" cx="184" cy="106" r="4.5" style="fill:#16a34a"/>
+            <text class="lb" x="158" y="184" style="fill:#3b82f6">z<tspan dy="4" style="font-size:9.5px">1</tspan><tspan dy="-4">​</tspan> = 3 + i</text>
+            <text class="lb" x="86" y="126" text-anchor="end" style="fill:#f97316">z<tspan dy="4" style="font-size:9.5px">2</tspan><tspan dy="-4">​</tspan> = 1 + 2i</text>
+            <text class="lb" x="178" y="93" text-anchor="middle" style="fill:#16a34a">z<tspan dy="4" style="font-size:9.5px">1</tspan><tspan dy="-4">​</tspan> + z<tspan dy="4" style="font-size:9.5px">2</tspan><tspan dy="-4">​</tspan> = 4 + 3i</text>
+          </svg>
+          <figcaption><span data-l="va">La suma de complexos és la suma de vectors.</span><span data-l="es">La suma de complejos es la suma de vectores.</span><span data-l="en">Adding complex numbers is adding vectors.</span></figcaption>
+        </figure>
+      </div>
+      <p><span data-l="va">Un complex per el seu conjugat dona sempre un nombre <strong>real</strong> i positiu (si \(z\ne0\)):</span><span data-l="es">Un complejo por su conjugado da siempre un número <strong>real</strong> y positivo (si \(z\ne0\)):</span><span data-l="en">A complex number times its conjugate is always a positive <strong>real</strong> number (if \(z\ne0\)):</span></p>
+      \[z\cdot\overline z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2\]
+    </div>
+  </div>
+
+  <div class="box prop">
+    <div class="bh"><span data-l="va">Quocient</span><span data-l="es">Cociente</span><span data-l="en">Quotient</span></div>
+    <div class="bb">
+      <p><span data-l="va">Per a dividir, multipliquem el numerador i el denominador pel <strong>conjugat del denominador</strong>: així el denominador es converteix en un nombre real.</span><span data-l="es">Para dividir, multiplicamos el numerador y el denominador por el <strong>conjugado del denominador</strong>: así el denominador se convierte en un número real.</span><span data-l="en">To divide, multiply the numerator and the denominator by the <strong>conjugate of the denominator</strong>: the denominator then becomes a real number.</span></p>
+      \[\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{(c+di)(c-di)}=\frac{(ac+bd)+(bc-ad)\,i}{c^2+d^2}\]
+      <div class="widget" id="w-ops">
+        <div class="wt">◉ <span data-l="va">Escriu dos complexos en forma binòmica (per exemple <code>3-2i</code>, <code>-i</code>, <code>4</code>), tria l'operació i mira'n els passos</span><span data-l="es">Escribe dos complejos en forma binómica (por ejemplo <code>3-2i</code>, <code>-i</code>, <code>4</code>), elige la operación y mira los pasos</span><span data-l="en">Type two complex numbers in binomial form (for example <code>3-2i</code>, <code>-i</code>, <code>4</code>), choose the operation and see the steps</span></div>
+        <div class="wctl">
+          <label><span class="tag-c" style="background:#3b82f6"></span>\(z_1=\) <input class="tin" data-role="a" value="2+3i" autocomplete="off" spellcheck="false" style="width:7.5em"></label>
+          <label><span class="tag-c" style="background:#f97316"></span>\(z_2=\) <input class="tin" data-role="b" value="1-i" autocomplete="off" spellcheck="false" style="width:7.5em"></label>
+        </div>
+        <div class="ops-btns" data-role="ops"></div>
+        <div class="lw-wrap">
+          <div class="info" aria-live="polite"></div>
+          <div><svg class="tg-svg" viewBox="0 0 300 300" role="img" aria-label="z1, z2"></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ex">
+    <div class="bh">✎ <span data-l="va">Exemple resolt: operacions</span><span data-l="es">Ejemplo resuelto: operaciones</span><span data-l="en">Worked example: operations</span></div>
+    <div class="bb">
+      <ol class="ex-list">
+        <li><span data-l="va">Calcula \((3+2i)+(1-5i)\), \((3+2i)-(1-5i)\) i \((3+2i)(1-5i)\).</span><span data-l="es">Calcula \((3+2i)+(1-5i)\), \((3+2i)-(1-5i)\) y \((3+2i)(1-5i)\).</span><span data-l="en">Work out \((3+2i)+(1-5i)\), \((3+2i)-(1-5i)\) and \((3+2i)(1-5i)\).</span>
+          <div class="steps">
+            <div class="step"><p>\((3+2i)+(1-5i)=4-3i,\qquad (3+2i)-(1-5i)=2+7i\)</p></div>
+            <div class="step"><p>\((3+2i)(1-5i)=3-15i+2i-10i^2=3-13i+10=13-13i\)</p></div>
+          </div></li>
+        <li><span data-l="va">Calcula \((2-3i)^2\) i \((4+3i)(4-3i)\).</span><span data-l="es">Calcula \((2-3i)^2\) y \((4+3i)(4-3i)\).</span><span data-l="en">Work out \((2-3i)^2\) and \((4+3i)(4-3i)\).</span>
+          <div class="steps">
+            <div class="step"><p><span data-l="va">Amb la identitat notable:</span><span data-l="es">Con la identidad notable:</span><span data-l="en">Using the square of a difference:</span> \(\ (2-3i)^2=4-12i+9i^2=4-12i-9=-5-12i\)</p></div>
+            <div class="step"><p>\((4+3i)(4-3i)=4^2+3^2=25\)<span data-l="va"> (un complex pel seu conjugat).</span><span data-l="es"> (un complejo por su conjugado).</span><span data-l="en"> (a number times its conjugate).</span></p></div>
+          </div></li>
+        <li><span data-l="va">Calcula \(\dfrac{2+3i}{1-i}\) i \(\dfrac{5}{i}\).</span><span data-l="es">Calcula \(\dfrac{2+3i}{1-i}\) y \(\dfrac{5}{i}\).</span><span data-l="en">Work out \(\dfrac{2+3i}{1-i}\) and \(\dfrac{5}{i}\).</span>
+          <div class="steps">
+            <div class="step"><p>\(\dfrac{2+3i}{1-i}=\dfrac{(2+3i)(1+i)}{(1-i)(1+i)}=\dfrac{2+2i+3i+3i^2}{1+1}=\dfrac{-1+5i}{2}=-\dfrac12+\dfrac52\,i\)</p></div>
+            <div class="step"><p>\(\dfrac5i=\dfrac{5\cdot(-i)}{i\cdot(-i)}=\dfrac{-5i}{1}=-5i\)</p></div>
+          </div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box prop">
+    <div class="bh"><span data-l="va">Equacions de segon grau</span><span data-l="es">Ecuaciones de segundo grado</span><span data-l="en">Quadratic equations</span></div>
+    <div class="bb">
+      <p><span data-l="va">Si el discriminant \(\Delta=b^2-4ac\) d'una equació \(ax^2+bx+c=0\) és negatiu, l'equació no té solucions reals, però sí dues solucions complexes <strong>conjugades</strong>:</span><span data-l="es">Si el discriminante \(\Delta=b^2-4ac\) de una ecuación \(ax^2+bx+c=0\) es negativo, la ecuación no tiene soluciones reales, pero sí dos soluciones complejas <strong>conjugadas</strong>:</span><span data-l="en">If the discriminant \(\Delta=b^2-4ac\) of an equation \(ax^2+bx+c=0\) is negative, it has no real solutions, but it does have two <strong>conjugate</strong> complex solutions:</span></p>
+      \[x=\frac{-b\pm\sqrt{\Delta}}{2a}=\frac{-b\pm\sqrt{-\Delta}\;i}{2a}\]
+      <p><span data-l="va">En general, si un polinomi té coeficients reals i \(z\) n'és una arrel, \(\overline z\) també ho és. En \(\mathbb C\), tot polinomi de grau \(n\) té exactament \(n\) arrels (comptant-ne la multiplicitat): és el <strong>teorema fonamental de l'àlgebra</strong>.</span><span data-l="es">En general, si un polinomio tiene coeficientes reales y \(z\) es una raíz, \(\overline z\) también lo es. En \(\mathbb C\), todo polinomio de grado \(n\) tiene exactamente \(n\) raíces (contando su multiplicidad): es el <strong>teorema fundamental del álgebra</strong>.</span><span data-l="en">In general, if a polynomial has real coefficients and \(z\) is a root, so is \(\overline z\). In \(\mathbb C\), every polynomial of degree \(n\) has exactly \(n\) roots (counted with multiplicity): this is the <strong>fundamental theorem of algebra</strong>.</span></p>
+      <div class="widget" id="w-eq2">
+        <div class="wt">◉ <span data-l="va">Escriu els coeficients de \(ax^2+bx+c=0\) i obtín les solucions (reals o complexes)</span><span data-l="es">Escribe los coeficientes de \(ax^2+bx+c=0\) y obtén las soluciones (reales o complejas)</span><span data-l="en">Type the coefficients of \(ax^2+bx+c=0\) and get its solutions (real or complex)</span></div>
+        <div class="wctl">
+          <label>\(a=\) <input class="tin s" data-role="a" value="1" autocomplete="off" spellcheck="false"></label>
+          <label>\(b=\) <input class="tin s" data-role="b" value="-4" autocomplete="off" spellcheck="false"></label>
+          <label>\(c=\) <input class="tin s" data-role="c" value="13" autocomplete="off" spellcheck="false"></label>
+        </div>
+        <div class="lw-wrap">
+          <div class="info" aria-live="polite"></div>
+          <div><svg class="tg-svg" viewBox="0 0 300 300" role="img" aria-label="x1, x2"></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ex">
+    <div class="bh">✎ <span data-l="va">Exemple resolt: equacions</span><span data-l="es">Ejemplo resuelto: ecuaciones</span><span data-l="en">Worked example: equations</span></div>
+    <div class="bb">
+      <ol class="ex-list">
+        <li><span data-l="va">Resol \(x^2-4x+13=0\).</span><span data-l="es">Resuelve \(x^2-4x+13=0\).</span><span data-l="en">Solve \(x^2-4x+13=0\).</span>
+          <div class="steps">
+            <div class="step"><p>\(x=\dfrac{4\pm\sqrt{16-52}}{2}=\dfrac{4\pm\sqrt{-36}}{2}=\dfrac{4\pm6i}{2}=2\pm3i\)</p></div>
+            <div class="step"><p><span data-l="va">Comprovació: la suma de les arrels és \(4=-\frac ba\) i el producte, \((2+3i)(2-3i)=13=\frac ca\).</span><span data-l="es">Comprobación: la suma de las raíces es \(4=-\frac ba\) y el producto, \((2+3i)(2-3i)=13=\frac ca\).</span><span data-l="en">Check: the roots add up to \(4=-\frac ba\) and multiply to \((2+3i)(2-3i)=13=\frac ca\).</span></p></div>
+          </div></li>
+        <li><span data-l="va">Escriu una equació de segon grau amb coeficients reals que tinga per solució \(1+2i\).</span><span data-l="es">Escribe una ecuación de segundo grado con coeficientes reales que tenga por solución \(1+2i\).</span><span data-l="en">Write a quadratic equation with real coefficients that has \(1+2i\) as a solution.</span>
+          <div class="steps">
+            <div class="step"><p><span data-l="va">L'altra solució és la conjugada, \(1-2i\). Suma: \(S=2\); producte: \(P=1+4=5\).</span><span data-l="es">La otra solución es la conjugada, \(1-2i\). Suma: \(S=2\); producto: \(P=1+4=5\).</span><span data-l="en">The other solution is the conjugate, \(1-2i\). Sum: \(S=2\); product: \(P=1+4=5\).</span></p></div>
+            <div class="step"><p>\(x^2-Sx+P=0\ \Rightarrow\ x^2-2x+5=0\)</p></div>
+          </div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box pr">
+    <div class="bh">✍ <span data-l="va">Practica</span><span data-l="es">Practica</span><span data-l="en">Practice</span></div>
+    <div class="bb">
+      <ol class="alpha">
+        <li><span data-l="va">Per a \(z_1=5-2i\) i \(z_2=-3+4i\), calcula \(z_1+z_2\), \(z_1-z_2\) i \(z_1\cdot z_2\).</span><span data-l="es">Para \(z_1=5-2i\) y \(z_2=-3+4i\), calcula \(z_1+z_2\), \(z_1-z_2\) y \(z_1\cdot z_2\).</span><span data-l="en">For \(z_1=5-2i\) and \(z_2=-3+4i\), work out \(z_1+z_2\), \(z_1-z_2\) and \(z_1\cdot z_2\).</span></li>
+        <li><span data-l="va">Calcula \(\dfrac{3+i}{2-i}\) i \(\dfrac{4-2i}{i}\).</span><span data-l="es">Calcula \(\dfrac{3+i}{2-i}\) y \(\dfrac{4-2i}{i}\).</span><span data-l="en">Work out \(\dfrac{3+i}{2-i}\) and \(\dfrac{4-2i}{i}\).</span></li>
+        <li><span data-l="va">Resol \(x^2+2x+10=0\).</span><span data-l="es">Resuelve \(x^2+2x+10=0\).</span><span data-l="en">Solve \(x^2+2x+10=0\).</span></li>
+        <li><span data-l="va">Escriu una equació de segon grau que tinga per solucions \(3\pm i\).</span><span data-l="es">Escribe una ecuación de segundo grado que tenga por soluciones \(3\pm i\).</span><span data-l="en">Write a quadratic equation whose solutions are \(3\pm i\).</span></li>
+      </ol>
+      <details class="sol"><summary><span data-l="va">Mostra les solucions</span><span data-l="es">Mostrar las soluciones</span><span data-l="en">Show the solutions</span></summary><div>
+        <ol class="alpha">
+          <li>\(2+2i;\quad 8-6i;\quad -7+26i\)</li>
+          <li>\(\dfrac{(3+i)(2+i)}{5}=\dfrac{5+5i}{5}=1+i;\qquad \dfrac{(4-2i)(-i)}{1}=-2-4i\)</li>
+          <li>\(x=\dfrac{-2\pm6i}{2}=-1\pm3i\)</li>
+          <li>\(x^2-6x+10=0\)</li>
+        </ol>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4 ======================= -->
+<section class="unit" id="s4">
+  <div class="sec-head"><span class="num">4</span><h2><span data-l="va">Forma polar i forma trigonomètrica</span><span data-l="es">Forma polar y forma trigonométrica</span><span data-l="en">Polar and trigonometric form</span></h2></div>
+
+  <p><span data-l="va">Un punt del pla també queda determinat per la distància a l'origen i l'angle que forma amb l'eix real positiu. Aquesta manera de descriure els complexos fa molt fàcils el producte, les potències i les arrels.</span><span data-l="es">Un punto del plano también queda determinado por la distancia al origen y el ángulo que forma con el eje real positivo. Esta manera de describir los complejos hace muy fáciles el producto, las potencias y las raíces.</span><span data-l="en">A point of the plane is also fixed by its distance from the origin and the angle it makes with the positive real axis. Describing complex numbers this way makes products, powers and roots very easy.</span></p>
+
+  <div class="box def">
+    <div class="bh"><span data-l="va">Definició: mòdul i argument</span><span data-l="es">Definición: módulo y argumento</span><span data-l="en">Definition: modulus and argument</span></div>
+    <div class="bb">
+      <div class="two">
+        <div>
+          <p><span data-l="va">Per a \(z=a+bi\ne0\):</span><span data-l="es">Para \(z=a+bi\ne0\):</span><span data-l="en">For \(z=a+bi\ne0\):</span></p>
+          <ul>
+            <li><span data-l="va">El <strong>mòdul</strong> és la longitud del vector:</span><span data-l="es">El <strong>módulo</strong> es la longitud del vector:</span><span data-l="en">The <strong>modulus</strong> is the length of the vector:</span> \(\ r=|z|=\sqrt{a^2+b^2}\).</li>
+            <li><span data-l="va">L'<strong>argument</strong> és l'angle \(\alpha=\arg(z)\) que forma el vector amb l'eix real positiu:</span><span data-l="es">El <strong>argumento</strong> es el ángulo \(\alpha=\arg(z)\) que forma el vector con el eje real positivo:</span><span data-l="en">The <strong>argument</strong> is the angle \(\alpha=\arg(z)\) between the vector and the positive real axis:</span> \(\ \text{tg}\,\alpha=\dfrac ba\), <span data-l="va">amb \(\alpha\) en el quadrant del punt \((a,b)\).</span><span data-l="es">con \(\alpha\) en el cuadrante del punto \((a,b)\).</span><span data-l="en">with \(\alpha\) in the quadrant of the point \((a,b)\).</span></li>
+          </ul>
+          <p><span data-l="va">La <strong>forma polar</strong> és \(z=r_\alpha\). Com que \(a=r\cos\alpha\) i \(b=r\sin\alpha\), també es pot escriure en <strong>forma trigonomètrica</strong>:</span><span data-l="es">La <strong>forma polar</strong> es \(z=r_\alpha\). Como \(a=r\cos\alpha\) y \(b=r\sin\alpha\), también se puede escribir en <strong>forma trigonométrica</strong>:</span><span data-l="en">The <strong>polar form</strong> is \(z=r_\alpha\). Since \(a=r\cos\alpha\) and \(b=r\sin\alpha\), it can also be written in <strong>trigonometric form</strong>:</span></p>
+          \[z=r_\alpha=r\,(\cos\alpha+i\sin\alpha)\]
+        </div>
+        <figure class="tfig">
+          <svg class="tg-svg" viewBox="0 0 280 240" role="img" aria-label="r, α">
+            <line class="g" x1="24" y1="230.4" x2="24" y2="57.6"/>
+            <line class="g" x1="96" y1="230.4" x2="96" y2="57.6"/>
+            <line class="g" x1="132" y1="230.4" x2="132" y2="57.6"/>
+            <line class="g" x1="168" y1="230.4" x2="168" y2="57.6"/>
+            <line class="g" x1="204" y1="230.4" x2="204" y2="57.6"/>
+            <line class="g" x1="240" y1="230.4" x2="240" y2="57.6"/>
+            <line class="g" x1="9.6" y1="216" x2="254.4" y2="216"/>
+            <line class="g" x1="9.6" y1="144" x2="254.4" y2="144"/>
+            <line class="g" x1="9.6" y1="108" x2="254.4" y2="108"/>
+            <line class="g" x1="9.6" y1="72" x2="254.4" y2="72"/>
+            <line class="ax" x1="2.4" y1="180" x2="261.6" y2="180"/>
+            <path d="M263.6 180 l-7 -4 v8 z" style="fill:var(--muted)"/>
+            <line class="ax" x1="60" y1="237.6" x2="60" y2="50.4"/>
+            <path d="M60 48.4 l-4 7 h8 z" style="fill:var(--muted)"/>
+            <text x="247.6" y="174">Re</text>
+            <text x="66" y="59.4">Im</text>
+            <path class="sect" style="fill:#e11d48" d="M60 180 L90 180 A30 30 0 0 0 85.2 163.7 Z"/>
+            <path class="arc" style="stroke:#e11d48" d="M90 180 A30 30 0 0 0 85.2 163.7"/>
+            <line class="gd" x1="204" y1="86.4" x2="204" y2="180"/>
+            <line class="gd" x1="204" y1="86.4" x2="60" y2="86.4"/>
+            <line class="ln" style="stroke:#3b82f6;stroke-width:2.8" x1="60" y1="180" x2="197.3" y2="90.8"/>
+            <path d="M204 86.4 L198.1 95.6 L193.2 88.1 Z" style="fill:#3b82f6"/>
+            <circle class="pt" cx="204" cy="86.4" r="4.5" style="fill:#3b82f6"/>
+            <text class="lb" x="158" y="74.4" style="fill:#3b82f6">z = a + bi = r<tspan dy="4" style="font-size:9.5px">α</tspan><tspan dy="-4">​</tspan></text>
+            <text class="lb it" x="118" y="127.2" style="fill:#3b82f6">r</text>
+            <text class="lb it" x="97.8" y="169.9" style="fill:#e11d48">α</text>
+            <text class="lb it" x="204" y="197" text-anchor="middle">a</text>
+            <text class="lb it" x="54" y="91.4" text-anchor="end">b</text>
+          </svg>
+          <figcaption><span data-l="va">El mòdul és la distància a l'origen; l'argument, l'angle.</span><span data-l="es">El módulo es la distancia al origen; el argumento, el ángulo.</span><span data-l="en">The modulus is the distance to the origin; the argument is the angle.</span></figcaption>
+        </figure>
+      </div>
+      <p><span data-l="va">L'argument es dona normalment en \([0^\circ,360^\circ)\). Si li sumem o restem voltes senceres obtenim el mateix complex: \(r_\alpha=r_{\alpha+360^\circ k}\). El complex \(0\) té mòdul 0 i no té argument.</span><span data-l="es">El argumento se da normalmente en \([0^\circ,360^\circ)\). Si le sumamos o restamos vueltas enteras obtenemos el mismo complejo: \(r_\alpha=r_{\alpha+360^\circ k}\). El complejo \(0\) tiene módulo 0 y no tiene argumento.</span><span data-l="en">The argument is usually given in \([0^\circ,360^\circ)\). Adding or subtracting whole turns gives the same number: \(r_\alpha=r_{\alpha+360^\circ k}\). The number \(0\) has modulus 0 and no argument.</span></p>
+    </div>
+  </div>
+
+  <div class="box prop">
+    <div class="bh"><span data-l="va">Pas d'una forma a l'altra</span><span data-l="es">Paso de una forma a otra</span><span data-l="en">Converting between forms</span></div>
+    <div class="bb">
+      <div class="two">
+        <div>
+          <p><strong><span data-l="va">De binòmica a polar</span><span data-l="es">De binómica a polar</span><span data-l="en">Binomial to polar</span></strong></p>
+          \[r=\sqrt{a^2+b^2},\qquad \text{tg}\,\alpha=\frac ba\]
+          <p><span data-l="va">i triem \(\alpha\) en el quadrant on és el punt.</span><span data-l="es">y elegimos \(\alpha\) en el cuadrante donde está el punto.</span><span data-l="en">and choose \(\alpha\) in the quadrant where the point is.</span></p>
+        </div>
+        <div>
+          <p><strong><span data-l="va">De polar a binòmica</span><span data-l="es">De polar a binómica</span><span data-l="en">Polar to binomial</span></strong></p>
+          \[a=r\cos\alpha,\qquad b=r\sin\alpha\]
+        </div>
+      </div>
+      <p class="note"><span data-l="va"><span class="u-line">Compte amb el quadrant</span>: la calculadora dona per a \(\text{arctg}\) un angle entre \(-90^\circ\) i \(90^\circ\). Si \(a\lt0\) (segon o tercer quadrant) cal sumar-li \(180^\circ\); si \(a\gt0\) i \(b\lt0\) (quart quadrant), \(360^\circ\). Fes sempre un dibuix ràpid per a saber on és el punt.</span><span data-l="es"><span class="u-line">Cuidado con el cuadrante</span>: la calculadora da para \(\text{arctg}\) un ángulo entre \(-90^\circ\) y \(90^\circ\). Si \(a\lt0\) (segundo o tercer cuadrante) hay que sumarle \(180^\circ\); si \(a\gt0\) y \(b\lt0\) (cuarto cuadrante), \(360^\circ\). Haz siempre un dibujo rápido para saber dónde está el punto.</span><span data-l="en"><span class="u-line">Watch the quadrant</span>: the calculator's \(\arctan\) gives an angle between \(-90^\circ\) and \(90^\circ\). If \(a\lt0\) (second or third quadrant) add \(180^\circ\); if \(a\gt0\) and \(b\lt0\) (fourth quadrant), add \(360^\circ\). Always make a quick sketch to see where the point is.</span></p>
+      <div class="tbl-wrap"><table class="data">
+        <tr><th><span data-l="va">Complex</span><span data-l="es">Complejo</span><span data-l="en">Number</span></th><th><span data-l="va">Real positiu</span><span data-l="es">Real positivo</span><span data-l="en">Positive real</span></th><th><span data-l="va">Imaginari pur positiu</span><span data-l="es">Imaginario puro positivo</span><span data-l="en">Positive imaginary</span></th><th><span data-l="va">Real negatiu</span><span data-l="es">Real negativo</span><span data-l="en">Negative real</span></th><th><span data-l="va">Imaginari pur negatiu</span><span data-l="es">Imaginario puro negativo</span><span data-l="en">Negative imaginary</span></th></tr>
+        <tr><td><span data-l="va">Exemple</span><span data-l="es">Ejemplo</span><span data-l="en">Example</span></td><td>\(5=5_{0^\circ}\)</td><td>\(5i=5_{90^\circ}\)</td><td>\(-5=5_{180^\circ}\)</td><td>\(-5i=5_{270^\circ}\)</td></tr>
+      </table></div>
+      <p><span data-l="va">Si \(z=r_\alpha\), aleshores el conjugat és \(\overline z=r_{-\alpha}=r_{360^\circ-\alpha}\) i l'oposat, \(-z=r_{\alpha+180^\circ}\).</span><span data-l="es">Si \(z=r_\alpha\), entonces el conjugado es \(\overline z=r_{-\alpha}=r_{360^\circ-\alpha}\) y el opuesto, \(-z=r_{\alpha+180^\circ}\).</span><span data-l="en">If \(z=r_\alpha\), its conjugate is \(\overline z=r_{-\alpha}=r_{360^\circ-\alpha}\) and its opposite is \(-z=r_{\alpha+180^\circ}\).</span></p>
+      <div class="widget" id="w-polar">
+        <div class="wt">◉ <span data-l="va">Arrossega \(z\) o escriu-lo en forma binòmica (<code>-2+2i</code>) o polar (<code>4_150</code>, mòdul i argument en graus) i mira'n la conversió</span><span data-l="es">Arrastra \(z\) o escríbelo en forma binómica (<code>-2+2i</code>) o polar (<code>4_150</code>, módulo y argumento en grados) y mira la conversión</span><span data-l="en">Drag \(z\) or type it in binomial form (<code>-2+2i</code>) or polar form (<code>4_150</code>, modulus and argument in degrees) and see the conversion</span></div>
+        <div class="wctl"><label>\(z=\) <input class="tin" data-role="in" value="-2+2i" autocomplete="off" spellcheck="false" style="width:8em"></label></div>
+        <div class="lw-wrap">
+          <div><svg class="tg-svg" viewBox="0 0 300 300" role="img" aria-label="r, α"></svg></div>
+          <div class="info" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ex">
+    <div class="bh">✎ <span data-l="va">Exemple resolt: canvis de forma</span><span data-l="es">Ejemplo resuelto: cambios de forma</span><span data-l="en">Worked example: changing form</span></div>
+    <div class="bb">
+      <ol class="ex-list">
+        <li><span data-l="va">Passa a forma polar \(z=-2+2i\).</span><span data-l="es">Pasa a forma polar \(z=-2+2i\).</span><span data-l="en">Write \(z=-2+2i\) in polar form.</span>
+          <div class="steps">
+            <div class="step"><p>\(r=\sqrt{(-2)^2+2^2}=\sqrt8=2\sqrt2\)</p></div>
+            <div class="step"><p>\(\text{tg}\,\alpha=\dfrac{2}{-2}=-1\)<span data-l="va">. El punt \((-2,2)\) és del segon quadrant:</span><span data-l="es">. El punto \((-2,2)\) es del segundo cuadrante:</span><span data-l="en">. The point \((-2,2)\) is in the second quadrant:</span> \(\ \alpha=-45^\circ+180^\circ=135^\circ\).</p></div>
+            <div class="step"><p>\(z={2\sqrt2}_{\,135^\circ}=2\sqrt2\,(\cos135^\circ+i\sin135^\circ)\)</p></div>
+          </div></li>
+        <li><span data-l="va">Passa a forma polar \(z=1-\sqrt3\,i\).</span><span data-l="es">Pasa a forma polar \(z=1-\sqrt3\,i\).</span><span data-l="en">Write \(z=1-\sqrt3\,i\) in polar form.</span>
+          <div class="steps">
+            <div class="step"><p>\(r=\sqrt{1+3}=2,\qquad \text{tg}\,\alpha=-\sqrt3\)<span data-l="va">, quart quadrant:</span><span data-l="es">, cuarto cuadrante:</span><span data-l="en">, fourth quadrant:</span> \(\ \alpha=-60^\circ+360^\circ=300^\circ\).</p></div>
+            <div class="step"><p>\(z=2_{300^\circ}\)</p></div>
+          </div></li>
+        <li><span data-l="va">Passa a forma binòmica \(4_{150^\circ}\) i \(6_{270^\circ}\).</span><span data-l="es">Pasa a forma binómica \(4_{150^\circ}\) y \(6_{270^\circ}\).</span><span data-l="en">Write \(4_{150^\circ}\) and \(6_{270^\circ}\) in binomial form.</span>
+          <div class="steps">
+            <div class="step"><p>\(4_{150^\circ}=4\cos150^\circ+4i\sin150^\circ=4\left(-\dfrac{\sqrt3}{2}\right)+4\cdot\dfrac12\,i=-2\sqrt3+2i\)</p></div>
+            <div class="step"><p><span data-l="va">\(6_{270^\circ}\) està sobre la part negativa de l'eix imaginari:</span><span data-l="es">\(6_{270^\circ}\) está sobre la parte negativa del eje imaginario:</span><span data-l="en">\(6_{270^\circ}\) lies on the negative imaginary axis:</span> \(\ 6_{270^\circ}=-6i\).</p></div>
+          </div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box pr">
+    <div class="bh">✍ <span data-l="va">Practica</span><span data-l="es">Practica</span><span data-l="en">Practice</span></div>
+    <div class="bb">
+      <ol class="alpha">
+        <li><span data-l="va">Passa a forma polar: \(3+3i\), \(-\sqrt3+i\), \(-4-4\sqrt3\,i\), \(-7i\), \(2-i\).</span><span data-l="es">Pasa a forma polar: \(3+3i\), \(-\sqrt3+i\), \(-4-4\sqrt3\,i\), \(-7i\), \(2-i\).</span><span data-l="en">Write in polar form: \(3+3i\), \(-\sqrt3+i\), \(-4-4\sqrt3\,i\), \(-7i\), \(2-i\).</span></li>
+        <li><span data-l="va">Passa a forma binòmica: \(2_{60^\circ}\), \(\sqrt2_{\,225^\circ}\), \(5_{180^\circ}\), \(10_{330^\circ}\).</span><span data-l="es">Pasa a forma binómica: \(2_{60^\circ}\), \(\sqrt2_{\,225^\circ}\), \(5_{180^\circ}\), \(10_{330^\circ}\).</span><span data-l="en">Write in binomial form: \(2_{60^\circ}\), \(\sqrt2_{\,225^\circ}\), \(5_{180^\circ}\), \(10_{330^\circ}\).</span></li>
+        <li><span data-l="va">Escriu el conjugat i l'oposat de \(3_{40^\circ}\) en forma polar.</span><span data-l="es">Escribe el conjugado y el opuesto de \(3_{40^\circ}\) en forma polar.</span><span data-l="en">Write the conjugate and the opposite of \(3_{40^\circ}\) in polar form.</span></li>
+      </ol>
+      <details class="sol"><summary><span data-l="va">Mostra les solucions</span><span data-l="es">Mostrar las soluciones</span><span data-l="en">Show the solutions</span></summary><div>
+        <ol class="alpha">
+          <li>\({3\sqrt2}_{\,45^\circ};\ \ 2_{150^\circ};\ \ 8_{240^\circ};\ \ 7_{270^\circ};\ \ \sqrt5_{\,333^\circ26'6''}\)</li>
+          <li>\(1+\sqrt3\,i;\ \ -1-i;\ \ -5;\ \ 5\sqrt3-5i\)</li>
+          <li>\(\overline z=3_{320^\circ};\ \ -z=3_{220^\circ}\)</li>
+        </ol>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5 ======================= -->
+<section class="unit" id="s5">
+  <div class="sec-head"><span class="num">5</span><h2><span data-l="va">Producte, quocient i potències en forma polar</span><span data-l="es">Producto, cociente y potencias en forma polar</span><span data-l="en">Products, quotients and powers in polar form</span></h2></div>
+
+  <div class="box prop">
+    <div class="bh"><span data-l="va">Producte i quocient</span><span data-l="es">Producto y cociente</span><span data-l="en">Product and quotient</span></div>
+    <div class="bb">
+      <div class="two">
+        <div>
+          <p><span data-l="va">Per a <strong>multiplicar</strong>, es multipliquen els mòduls i se sumen els arguments; per a <strong>dividir</strong>, es divideixen els mòduls i es resten els arguments:</span><span data-l="es">Para <strong>multiplicar</strong>, se multiplican los módulos y se suman los argumentos; para <strong>dividir</strong>, se dividen los módulos y se restan los argumentos:</span><span data-l="en">To <strong>multiply</strong>, multiply the moduli and add the arguments; to <strong>divide</strong>, divide the moduli and subtract the arguments:</span></p>
+          \[r_\alpha\cdot s_\beta=(r\cdot s)_{\alpha+\beta},\qquad \frac{r_\alpha}{s_\beta}=\left(\frac rs\right)_{\alpha-\beta}\]
+          <p><span data-l="va">En particular, \(\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}\).</span><span data-l="es">En particular, \(\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}\).</span><span data-l="en">In particular, \(\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}\).</span></p>
+          <p><span data-l="va"><strong>Interpretació geomètrica</strong>: multiplicar per \(s_\beta\) és <strong>girar</strong> el vector un angle \(\beta\) (en sentit antihorari) i <strong>dilatar-lo</strong> \(s\) vegades. Multiplicar per \(i=1_{90^\circ}\) és girar \(90^\circ\).</span><span data-l="es"><strong>Interpretación geométrica</strong>: multiplicar por \(s_\beta\) es <strong>girar</strong> el vector un ángulo \(\beta\) (en sentido antihorario) y <strong>dilatarlo</strong> \(s\) veces. Multiplicar por \(i=1_{90^\circ}\) es girar \(90^\circ\).</span><span data-l="en"><strong>Geometric meaning</strong>: multiplying by \(s_\beta\) <strong>rotates</strong> the vector through \(\beta\) (anticlockwise) and <strong>stretches</strong> it by a factor \(s\). Multiplying by \(i=1_{90^\circ}\) is a \(90^\circ\) rotation.</span></p>
+        </div>
+        <figure class="tfig">
+          <svg class="tg-svg" viewBox="0 0 270 270" role="img" aria-label="z1 · z2">
+            <line class="g" x1="30" y1="261" x2="30" y2="29"/>
+            <line class="g" x1="110" y1="261" x2="110" y2="29"/>
+            <line class="g" x1="150" y1="261" x2="150" y2="29"/>
+            <line class="g" x1="190" y1="261" x2="190" y2="29"/>
+            <line class="g" x1="230" y1="261" x2="230" y2="29"/>
+            <line class="g" x1="14" y1="245" x2="246" y2="245"/>
+            <line class="g" x1="14" y1="165" x2="246" y2="165"/>
+            <line class="g" x1="14" y1="125" x2="246" y2="125"/>
+            <line class="g" x1="14" y1="85" x2="246" y2="85"/>
+            <line class="g" x1="14" y1="45" x2="246" y2="45"/>
+            <line class="ax" x1="6" y1="205" x2="254" y2="205"/>
+            <path d="M256 205 l-7 -4 v8 z" style="fill:var(--muted)"/>
+            <line class="ax" x1="70" y1="269" x2="70" y2="21"/>
+            <path d="M70 19 l-4 7 h8 z" style="fill:var(--muted)"/>
+            <text x="240" y="199">Re</text>
+            <text x="76" y="30">Im</text>
+            <text x="30" y="218" text-anchor="middle">−1</text>
+            <text x="110" y="218" text-anchor="middle">1</text>
+            <text x="150" y="218" text-anchor="middle">2</text>
+            <text x="190" y="218" text-anchor="middle">3</text>
+            <text x="230" y="218" text-anchor="middle">4</text>
+            <text x="65" y="249" text-anchor="end">−i</text>
+            <text x="65" y="169" text-anchor="end">i</text>
+            <text x="65" y="129" text-anchor="end">2i</text>
+            <text x="65" y="89" text-anchor="end">3i</text>
+            <text x="65" y="49" text-anchor="end">4i</text>
+            <path class="arc" style="stroke:#3b82f6" d="M96 205 A26 26 0 0 0 94.4 196.1"/>
+            <path class="arc" style="stroke:#f97316" d="M106 205 A36 36 0 0 0 93.1 177.4"/>
+            <path class="arc" style="stroke:#16a34a" d="M117 187.9 A50 50 0 0 0 87.1 158"/>
+            <line class="ln" style="stroke:#3b82f6;stroke-width:2.4" x1="70" y1="205" x2="137.7" y2="180.4"/>
+            <path d="M145.2 177.6 L137.3 185.3 L134.2 176.8 Z" style="fill:#3b82f6"/>
+            <line class="ln" style="stroke:#f97316;stroke-width:2.4" x1="70" y1="205" x2="116.3" y2="149.8"/>
+            <path d="M121.4 143.7 L118.4 154.3 L111.5 148.5 Z" style="fill:#f97316"/>
+            <line class="ln" style="stroke:#16a34a;stroke-width:2.8" x1="70" y1="205" x2="122" y2="62.2"/>
+            <path d="M124.7 54.6 L125.5 65.6 L117.1 62.5 Z" style="fill:#16a34a"/>
+            <circle class="pt" cx="145.2" cy="177.6" r="4.5" style="fill:#3b82f6"/>
+            <circle class="pt" cx="121.4" cy="143.7" r="4.5" style="fill:#f97316"/>
+            <circle class="pt" cx="124.7" cy="54.6" r="4.5" style="fill:#16a34a"/>
+            <text class="lb" x="151.2" y="189.6" style="fill:#3b82f6">z<tspan dy="4" style="font-size:9.5px">1</tspan><tspan dy="-4">​</tspan> = 2<tspan dy="4" style="font-size:9.5px">20°</tspan><tspan dy="-4">​</tspan></text>
+            <text class="lb" x="127.4" y="147.7" style="fill:#f97316">z<tspan dy="4" style="font-size:9.5px">2</tspan><tspan dy="-4">​</tspan> = 2<tspan dy="4" style="font-size:9.5px">50°</tspan><tspan dy="-4">​</tspan></text>
+            <text class="lb" x="132.7" y="58.6" style="fill:#16a34a">z<tspan dy="4" style="font-size:9.5px">1</tspan><tspan dy="-4">​</tspan>·z<tspan dy="4" style="font-size:9.5px">2</tspan><tspan dy="-4">​</tspan> = 4<tspan dy="4" style="font-size:9.5px">70°</tspan><tspan dy="-4">​</tspan></text>
+          </svg>
+          <figcaption><span data-l="va">El producte gira \(z_1\) l'angle de \(z_2\) i en multiplica la longitud.</span><span data-l="es">El producto gira \(z_1\) el ángulo de \(z_2\) y multiplica su longitud.</span><span data-l="en">The product rotates \(z_1\) by the angle of \(z_2\) and multiplies its length.</span></figcaption>
+        </figure>
+      </div>
+      <p><em><span data-l="va">Demostració</span><span data-l="es">Demostración</span><span data-l="en">Proof</span></em>. <span data-l="va">Amb les fórmules del sinus i el cosinus de la suma:</span><span data-l="es">Con las fórmulas del seno y el coseno de la suma:</span><span data-l="en">Using the addition formulas for sine and cosine:</span></p>
+      \[r(\cos\alpha+i\sin\alpha)\cdot s(\cos\beta+i\sin\beta)=\]
+      \[=rs\big[(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i\,(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\big]=\]
+      \[=rs\big[\cos(\alpha+\beta)+i\sin(\alpha+\beta)\big]\]
+      <div class="widget" id="w-mul">
+        <div class="wt">◉ <span data-l="va">Canvia el mòdul i l'argument de cada factor i observa el producte (o el quocient): els angles se sumen (o es resten)</span><span data-l="es">Cambia el módulo y el argumento de cada factor y observa el producto (o el cociente): los ángulos se suman (o se restan)</span><span data-l="en">Change the modulus and the argument of each factor and watch the product (or quotient): the angles add (or subtract)</span></div>
+        <div class="wctl">
+          <label><span class="tag-c" style="background:#3b82f6"></span>\(r_1\) <input type="range" data-role="r1" min="0.5" max="3" step="0.25" value="2"></label>
+          <label>\(\alpha_1\) <input type="range" data-role="a1" min="0" max="360" step="5" value="20"></label>
+        </div>
+        <div class="wctl">
+          <label><span class="tag-c" style="background:#f97316"></span>\(r_2\) <input type="range" data-role="r2" min="0.5" max="3" step="0.25" value="1.5"></label>
+          <label>\(\alpha_2\) <input type="range" data-role="a2" min="0" max="360" step="5" value="50"></label>
+        </div>
+        <div class="ops-btns" data-role="ops"></div>
+        <div class="lw-wrap">
+          <div class="info" aria-live="polite"></div>
+          <div><svg class="tg-svg" viewBox="0 0 300 300" role="img" aria-label="z1 · z2"></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box prop">
+    <div class="bh"><span data-l="va">Potències. Fórmula de De Moivre</span><span data-l="es">Potencias. Fórmula de De Moivre</span><span data-l="en">Powers. De Moivre's formula</span></div>
+    <div class="bb">
+      <p><span data-l="va">Una potència és un producte de factors iguals: s'eleva el mòdul i es multiplica l'argument per l'exponent.</span><span data-l="es">Una potencia es un producto de factores iguales: se eleva el módulo y se multiplica el argumento por el exponente.</span><span data-l="en">A power is a product of equal factors: raise the modulus to the power and multiply the argument by the exponent.</span></p>
+      \[(r_\alpha)^n=(r^n)_{n\alpha}\]
+      <p><span data-l="va">Si \(r=1\) s'obté la <strong>fórmula de De Moivre</strong>:</span><span data-l="es">Si \(r=1\) se obtiene la <strong>fórmula de De Moivre</strong>:</span><span data-l="en">With \(r=1\) we get <strong>De Moivre's formula</strong>:</span></p>
+      \[(\cos\alpha+i\sin\alpha)^n=\cos n\alpha+i\sin n\alpha\]
+      <div class="widget" id="w-pow">
+        <div class="wt">◉ <span data-l="va">Tria \(z\) i l'exponent \(n\): les potències \(z,\ z^2,\ \dots,\ z^n\) giren sempre el mateix angle</span><span data-l="es">Elige \(z\) y el exponente \(n\): las potencias \(z,\ z^2,\ \dots,\ z^n\) giran siempre el mismo ángulo</span><span data-l="en">Choose \(z\) and the exponent \(n\): the powers \(z,\ z^2,\ \dots,\ z^n\) always turn by the same angle</span></div>
+        <div class="wctl">
+          <label>\(r\) <input type="range" data-role="r" min="0.7" max="1.3" step="0.05" value="1.1"></label>
+          <label>\(\alpha\) <input type="range" data-role="a" min="5" max="180" step="5" value="30"></label>
+          <label>\(n\) <input type="range" data-role="n" min="1" max="12" step="1" value="6"></label>
+        </div>
+        <div class="lw-wrap">
+          <div class="info" aria-live="polite"></div>
+          <div><svg class="tg-svg" viewBox="0 0 300 300" role="img" aria-label="z^n"></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ex">
+    <div class="bh">✎ <span data-l="va">Exemple resolt</span><span data-l="es">Ejemplo resuelto</span><span data-l="en">Worked example</span></div>
+    <div class="bb">
+      <ol class="ex-list">
+        <li><span data-l="va">Calcula \(2_{40^\circ}\cdot3_{110^\circ}\) i \(\dfrac{8_{70^\circ}}{2_{250^\circ}}\).</span><span data-l="es">Calcula \(2_{40^\circ}\cdot3_{110^\circ}\) y \(\dfrac{8_{70^\circ}}{2_{250^\circ}}\).</span><span data-l="en">Work out \(2_{40^\circ}\cdot3_{110^\circ}\) and \(\dfrac{8_{70^\circ}}{2_{250^\circ}}\).</span>
+          <div class="steps">
+            <div class="step"><p>\(2_{40^\circ}\cdot3_{110^\circ}=6_{150^\circ}\)</p></div>
+            <div class="step"><p>\(\dfrac{8_{70^\circ}}{2_{250^\circ}}=4_{-180^\circ}=4_{180^\circ}=-4\)</p></div>
+          </div></li>
+        <li><span data-l="va">Calcula \((1+i)^{10}\).</span><span data-l="es">Calcula \((1+i)^{10}\).</span><span data-l="en">Work out \((1+i)^{10}\).</span>
+          <div class="steps">
+            <div class="step"><p><span data-l="va">Primer, en forma polar:</span><span data-l="es">Primero, en forma polar:</span><span data-l="en">First, in polar form:</span> \(\ 1+i=\sqrt2_{\,45^\circ}\).</p></div>
+            <div class="step"><p>\((\sqrt2_{\,45^\circ})^{10}=(\sqrt2^{\,10})_{450^\circ}=32_{90^\circ}=32i\)</p></div>
+          </div></li>
+        <li><span data-l="va">Calcula \((-1+\sqrt3\,i)^6\).</span><span data-l="es">Calcula \((-1+\sqrt3\,i)^6\).</span><span data-l="en">Work out \((-1+\sqrt3\,i)^6\).</span>
+          <div class="steps">
+            <div class="step"><p>\(r=2\)<span data-l="va">; segon quadrant,</span><span data-l="es">; segundo cuadrante,</span><span data-l="en">; second quadrant,</span> \(\ \alpha=180^\circ-60^\circ=120^\circ\): \(\ -1+\sqrt3\,i=2_{120^\circ}\).</p></div>
+            <div class="step"><p>\((2_{120^\circ})^6=64_{720^\circ}=64_{0^\circ}=64\)</p></div>
+          </div></li>
+        <li><span data-l="va">Els vèrtexs d'un triangle equilàter són \(O\), \(A=4\) i \(B\) (en el primer quadrant). Troba \(B\).</span><span data-l="es">Los vértices de un triángulo equilátero son \(O\), \(A=4\) y \(B\) (en el primer cuadrante). Halla \(B\).</span><span data-l="en">The vertices of an equilateral triangle are \(O\), \(A=4\) and \(B\) (in the first quadrant). Find \(B\).</span>
+          <div class="steps">
+            <div class="step"><p><span data-l="va">\(B\) s'obté girant \(A\) \(60^\circ\) al voltant de l'origen, és a dir, multiplicant per \(1_{60^\circ}\):</span><span data-l="es">\(B\) se obtiene girando \(A\) \(60^\circ\) alrededor del origen, es decir, multiplicando por \(1_{60^\circ}\):</span><span data-l="en">\(B\) is \(A\) rotated \(60^\circ\) about the origin, that is, multiplied by \(1_{60^\circ}\):</span></p></div>
+            <div class="step"><p>\(B=4_{0^\circ}\cdot1_{60^\circ}=4_{60^\circ}=4\cos60^\circ+4i\sin60^\circ=2+2\sqrt3\,i\)</p></div>
+          </div></li>
+        <li><span data-l="va">Fes servir la fórmula de De Moivre per a obtenir \(\cos2\alpha\) i \(\sin2\alpha\).</span><span data-l="es">Usa la fórmula de De Moivre para obtener \(\cos2\alpha\) y \(\sin2\alpha\).</span><span data-l="en">Use De Moivre's formula to obtain \(\cos2\alpha\) and \(\sin2\alpha\).</span>
+          <div class="steps">
+            <div class="step"><p>\(\cos2\alpha+i\sin2\alpha=(\cos\alpha+i\sin\alpha)^2=\cos^2\alpha-\sin^2\alpha+2i\sin\alpha\cos\alpha\)</p></div>
+            <div class="step"><p><span data-l="va">Igualant les parts reals i les imaginàries:</span><span data-l="es">Igualando las partes reales y las imaginarias:</span><span data-l="en">Equating real and imaginary parts:</span> \(\ \cos2\alpha=\cos^2\alpha-\sin^2\alpha,\ \ \sin2\alpha=2\sin\alpha\cos\alpha\).</p></div>
+          </div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box pr">
+    <div class="bh">✍ <span data-l="va">Practica</span><span data-l="es">Practica</span><span data-l="en">Practice</span></div>
+    <div class="bb">
+      <ol class="alpha">
+        <li><span data-l="va">Calcula i dona el resultat en forma binòmica: \(3_{20^\circ}\cdot2_{25^\circ}\) i \(\dfrac{12_{200^\circ}}{4_{80^\circ}}\).</span><span data-l="es">Calcula y da el resultado en forma binómica: \(3_{20^\circ}\cdot2_{25^\circ}\) y \(\dfrac{12_{200^\circ}}{4_{80^\circ}}\).</span><span data-l="en">Work out and give the result in binomial form: \(3_{20^\circ}\cdot2_{25^\circ}\) and \(\dfrac{12_{200^\circ}}{4_{80^\circ}}\).</span></li>
+        <li><span data-l="va">Calcula \((\sqrt3+i)^6\) i \((1-i)^8\).</span><span data-l="es">Calcula \((\sqrt3+i)^6\) y \((1-i)^8\).</span><span data-l="en">Work out \((\sqrt3+i)^6\) and \((1-i)^8\).</span></li>
+        <li><span data-l="va">Quin punt s'obté en girar \(90^\circ\) el punt \((2,5)\) al voltant de l'origen? I en girar-lo \(180^\circ\)?</span><span data-l="es">¿Qué punto se obtiene al girar \(90^\circ\) el punto \((2,5)\) alrededor del origen? ¿Y al girarlo \(180^\circ\)?</span><span data-l="en">Which point do you get by rotating \((2,5)\) through \(90^\circ\) about the origin? And through \(180^\circ\)?</span></li>
+      </ol>
+      <details class="sol"><summary><span data-l="va">Mostra les solucions</span><span data-l="es">Mostrar las soluciones</span><span data-l="en">Show the solutions</span></summary><div>
+        <ol class="alpha">
+          <li>\(6_{45^\circ}=3\sqrt2+3\sqrt2\,i;\qquad 3_{120^\circ}=-\dfrac32+\dfrac{3\sqrt3}{2}\,i\)</li>
+          <li>\((2_{30^\circ})^6=64_{180^\circ}=-64;\qquad (\sqrt2_{\,315^\circ})^8=16_{2520^\circ}=16_{0^\circ}=16\)</li>
+          <li>\((2+5i)\cdot i=-5+2i\to(-5,2);\qquad (2+5i)\cdot(-1)\to(-2,-5)\)</li>
+        </ol>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6 ======================= -->
+<section class="unit" id="s6">
+  <div class="sec-head"><span class="num">6</span><h2><span data-l="va">Arrels de nombres complexos</span><span data-l="es">Raíces de números complejos</span><span data-l="en">Roots of complex numbers</span></h2></div>
+
+  <div class="box def">
+    <div class="bh"><span data-l="va">Arrels \(n\)-èsimes</span><span data-l="es">Raíces \(n\)-ésimas</span><span data-l="en">\(n\)th roots</span></div>
+    <div class="bb">
+      <div class="two">
+        <div>
+          <p><span data-l="va">Un complex \(w\) és una <strong>arrel \(n\)-èsima</strong> de \(z\) si \(w^n=z\). Si \(w=s_\beta\) i \(z=r_\alpha\), ha de ser \(s^n=r\) i \(n\beta=\alpha+360^\circ k\). Per tant, tot complex \(z\ne0\) té exactament \(n\) arrels \(n\)-èsimes:</span><span data-l="es">Un complejo \(w\) es una <strong>raíz \(n\)-ésima</strong> de \(z\) si \(w^n=z\). Si \(w=s_\beta\) y \(z=r_\alpha\), tiene que ser \(s^n=r\) y \(n\beta=\alpha+360^\circ k\). Por tanto, todo complejo \(z\ne0\) tiene exactamente \(n\) raíces \(n\)-ésimas:</span><span data-l="en">A complex number \(w\) is an <strong>\(n\)th root</strong> of \(z\) if \(w^n=z\). If \(w=s_\beta\) and \(z=r_\alpha\), we need \(s^n=r\) and \(n\beta=\alpha+360^\circ k\). So every complex number \(z\ne0\) has exactly \(n\) \(n\)th roots:</span></p>
+          \[\sqrt[n]{r_\alpha}=\left(\sqrt[n]{r}\right)_{\frac{\alpha+360^\circ k}{n}}\]
+          <span data-l="va">\[\text{amb}\ \ k=0,1,\dots,n-1\]</span><span data-l="es">\[\text{con}\ \ k=0,1,\dots,n-1\]</span><span data-l="en">\[\text{with}\ \ k=0,1,\dots,n-1\]</span>
+          <p><span data-l="va">Totes tenen el mateix mòdul, \(\sqrt[n]r\) (l'arrel real positiva), i els arguments van de \(\frac{360^\circ}{n}\) en \(\frac{360^\circ}{n}\): els afixos són els <strong>vèrtexs d'un polígon regular de \(n\) costats</strong> centrat en l'origen.</span><span data-l="es">Todas tienen el mismo módulo, \(\sqrt[n]r\) (la raíz real positiva), y los argumentos van de \(\frac{360^\circ}{n}\) en \(\frac{360^\circ}{n}\): los afijos son los <strong>vértices de un polígono regular de \(n\) lados</strong> centrado en el origen.</span><span data-l="en">They all have the same modulus, \(\sqrt[n]r\) (the positive real root), and their arguments are \(\frac{360^\circ}{n}\) apart: the points are the <strong>vertices of a regular polygon with \(n\) sides</strong> centred at the origin.</span></p>
+        </div>
+        <figure class="tfig">
+          <svg class="tg-svg" viewBox="0 0 260 250" role="img" aria-label="∛−8">
+            <line class="g" x1="50" y1="221" x2="50" y2="29"/>
+            <line class="g" x1="90" y1="221" x2="90" y2="29"/>
+            <line class="g" x1="170" y1="221" x2="170" y2="29"/>
+            <line class="g" x1="210" y1="221" x2="210" y2="29"/>
+            <line class="g" x1="34" y1="205" x2="226" y2="205"/>
+            <line class="g" x1="34" y1="165" x2="226" y2="165"/>
+            <line class="g" x1="34" y1="85" x2="226" y2="85"/>
+            <line class="g" x1="34" y1="45" x2="226" y2="45"/>
+            <line class="ax" x1="26" y1="125" x2="234" y2="125"/>
+            <path d="M236 125 l-7 -4 v8 z" style="fill:var(--muted)"/>
+            <line class="ax" x1="130" y1="229" x2="130" y2="21"/>
+            <path d="M130 19 l-4 7 h8 z" style="fill:var(--muted)"/>
+            <text x="220" y="119">Re</text>
+            <text x="136" y="30">Im</text>
+            <text x="50" y="138" text-anchor="middle">−2</text>
+            <text x="90" y="138" text-anchor="middle">−1</text>
+            <text x="170" y="138" text-anchor="middle">1</text>
+            <text x="210" y="138" text-anchor="middle">2</text>
+            <text x="125" y="209" text-anchor="end">−2i</text>
+            <text x="125" y="169" text-anchor="end">−i</text>
+            <text x="125" y="89" text-anchor="end">i</text>
+            <text x="125" y="49" text-anchor="end">2i</text>
+            <circle class="cir" cx="130" cy="125" r="80" style="stroke-dasharray:4 5"/>
+            <polygon class="tri" points="170,55.7 50,125 170,194.3"/>
+            <line class="ln" style="stroke:#3b82f6;stroke-width:2.4" x1="130" y1="125" x2="166" y2="62.6"/>
+            <path d="M170 55.7 L168.9 66.6 L161.1 62.1 Z" style="fill:#3b82f6"/>
+            <circle class="pt" cx="170" cy="55.7" r="4.5" style="fill:#3b82f6"/>
+            <line class="ln" style="stroke:#16a34a;stroke-width:2.4" x1="130" y1="125" x2="58" y2="125"/>
+            <path d="M50 125 L60 120.5 L60 129.5 Z" style="fill:#16a34a"/>
+            <circle class="pt" cx="50" cy="125" r="4.5" style="fill:#16a34a"/>
+            <line class="ln" style="stroke:#7c3aed;stroke-width:2.4" x1="130" y1="125" x2="166" y2="187.4"/>
+            <path d="M170 194.3 L161.1 187.9 L168.9 183.4 Z" style="fill:#7c3aed"/>
+            <circle class="pt" cx="170" cy="194.3" r="4.5" style="fill:#7c3aed"/>
+            <path class="arc" style="stroke:#e11d48" d="M152 125 A22 22 0 0 0 141 105.9"/>
+            <text class="lb" x="154" y="118" style="fill:#e11d48">60°</text>
+            <text class="lb" x="178" y="53.7" style="fill:#3b82f6">w<tspan dy="4" style="font-size:9.5px">0</tspan><tspan dy="-4">​</tspan> = 2<tspan dy="4" style="font-size:9.5px">60°</tspan><tspan dy="-4">​</tspan></text>
+            <text class="lb" x="54" y="113" style="fill:#16a34a">w<tspan dy="4" style="font-size:9.5px">1</tspan><tspan dy="-4">​</tspan> = 2<tspan dy="4" style="font-size:9.5px">180°</tspan><tspan dy="-4">​</tspan></text>
+            <text class="lb" x="178" y="204.3" style="fill:#7c3aed">w<tspan dy="4" style="font-size:9.5px">2</tspan><tspan dy="-4">​</tspan> = 2<tspan dy="4" style="font-size:9.5px">300°</tspan><tspan dy="-4">​</tspan></text>
+          </svg>
+          <figcaption><span data-l="va">Les tres arrels cúbiques de \(-8=8_{180^\circ}\) formen un triangle equilàter.</span><span data-l="es">Las tres raíces cúbicas de \(-8=8_{180^\circ}\) forman un triángulo equilátero.</span><span data-l="en">The three cube roots of \(-8=8_{180^\circ}\) form an equilateral triangle.</span></figcaption>
+        </figure>
+      </div>
+      <div class="widget" id="w-roots">
+        <div class="wt">◉ <span data-l="va">Escriu \(z\) en forma binòmica o polar (<code>-8</code>, <code>16_180</code>…) i tria \(n\): veuràs les \(n\) arrels i el polígon</span><span data-l="es">Escribe \(z\) en forma binómica o polar (<code>-8</code>, <code>16_180</code>…) y elige \(n\): verás las \(n\) raíces y el polígono</span><span data-l="en">Type \(z\) in binomial or polar form (<code>-8</code>, <code>16_180</code>…) and choose \(n\): you'll see the \(n\) roots and the polygon</span></div>
+        <div class="wctl">
+          <label>\(z=\) <input class="tin" data-role="in" value="-8" autocomplete="off" spellcheck="false" style="width:7em"></label>
+          <label>\(n\) <input type="range" data-role="n" min="2" max="8" step="1" value="3"> <b data-role="nv"></b></label>
+        </div>
+        <div class="lw-wrap">
+          <div><svg class="tg-svg" viewBox="0 0 300 300" role="img" aria-label="w"></svg></div>
+          <div class="info" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box ex">
+    <div class="bh">✎ <span data-l="va">Exemple resolt</span><span data-l="es">Ejemplo resuelto</span><span data-l="en">Worked example</span></div>
+    <div class="bb">
+      <ol class="ex-list">
+        <li><span data-l="va">Calcula les arrels cúbiques de \(-8\).</span><span data-l="es">Calcula las raíces cúbicas de \(-8\).</span><span data-l="en">Find the cube roots of \(-8\).</span>
+          <div class="steps">
+            <div class="step"><p>\(-8=8_{180^\circ}\ \Rightarrow\ \sqrt[3]{8_{180^\circ}}=2_{\frac{180^\circ+360^\circ k}{3}}=2_{60^\circ+120^\circ k}\)</p></div>
+            <div class="step"><p>\(k=0:\ 2_{60^\circ}=1+\sqrt3\,i;\quad k=1:\ 2_{180^\circ}=-2;\quad k=2:\ 2_{300^\circ}=1-\sqrt3\,i\)</p></div>
+            <div class="step"><p><span data-l="va">Amb \(k=3\) tornaríem a \(2_{420^\circ}=2_{60^\circ}\): ja no n'hi ha més. Una de les arrels és la real, \(-2\), i les altres dues són conjugades.</span><span data-l="es">Con \(k=3\) volveríamos a \(2_{420^\circ}=2_{60^\circ}\): ya no hay más. Una de las raíces es la real, \(-2\), y las otras dos son conjugadas.</span><span data-l="en">With \(k=3\) we'd be back at \(2_{420^\circ}=2_{60^\circ}\): there are no more. One root is the real one, \(-2\), and the other two are conjugates.</span></p></div>
+          </div></li>
+        <li><span data-l="va">Resol l'equació \(x^4+16=0\).</span><span data-l="es">Resuelve la ecuación \(x^4+16=0\).</span><span data-l="en">Solve the equation \(x^4+16=0\).</span>
+          <div class="steps">
+            <div class="step"><p>\(x=\sqrt[4]{-16}=\sqrt[4]{16_{180^\circ}}=2_{\frac{180^\circ+360^\circ k}{4}}=2_{45^\circ+90^\circ k}\)</p></div>
+            <div class="step"><p>\(2_{45^\circ}=\sqrt2+\sqrt2\,i,\quad 2_{135^\circ}=-\sqrt2+\sqrt2\,i,\quad 2_{225^\circ}=-\sqrt2-\sqrt2\,i,\quad 2_{315^\circ}=\sqrt2-\sqrt2\,i\)</p></div>
+          </div></li>
+        <li><span data-l="va">Calcula les arrels quadrades de \(-5+12i\) en forma binòmica.</span><span data-l="es">Calcula las raíces cuadradas de \(-5+12i\) en forma binómica.</span><span data-l="en">Find the square roots of \(-5+12i\) in binomial form.</span>
+          <div class="steps">
+            <div class="step"><p><span data-l="va">Busquem \(x+yi\) amb \((x+yi)^2=-5+12i\):</span><span data-l="es">Buscamos \(x+yi\) con \((x+yi)^2=-5+12i\):</span><span data-l="en">We look for \(x+yi\) with \((x+yi)^2=-5+12i\):</span> \(\ x^2-y^2+2xyi=-5+12i\ \Rightarrow\ \left\{\begin{array}{l}x^2-y^2=-5\\2xy=12\end{array}\right.\)</p></div>
+            <div class="step"><p>\(y=\dfrac6x\ \Rightarrow\ x^2-\dfrac{36}{x^2}=-5\ \Rightarrow\ x^4+5x^2-36=0\ \Rightarrow\ x^2=4\)<span data-l="va"> (l'altra solució, \(x^2=-9\), no val perquè \(x\) és real).</span><span data-l="es"> (la otra solución, \(x^2=-9\), no vale porque \(x\) es real).</span><span data-l="en"> (the other solution, \(x^2=-9\), is not valid because \(x\) is real).</span></p></div>
+            <div class="step"><p>\(x=2,\ y=3\ \) <span data-l="va">o</span><span data-l="es">o</span><span data-l="en">or</span> \(\ x=-2,\ y=-3\): <span data-l="va">les arrels són</span><span data-l="es">las raíces son</span><span data-l="en">the roots are</span> \(\ \pm(2+3i)\).</p></div>
+          </div></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="box pr">
+    <div class="bh">✍ <span data-l="va">Practica</span><span data-l="es">Practica</span><span data-l="en">Practice</span></div>
+    <div class="bb">
+      <ol class="alpha">
+        <li><span data-l="va">Calcula les arrels quadrades de \(i\).</span><span data-l="es">Calcula las raíces cuadradas de \(i\).</span><span data-l="en">Find the square roots of \(i\).</span></li>
+        <li><span data-l="va">Calcula les arrels cúbiques de \(27i\) i representa-les.</span><span data-l="es">Calcula las raíces cúbicas de \(27i\) y represéntalas.</span><span data-l="en">Find the cube roots of \(27i\) and plot them.</span></li>
+        <li><span data-l="va">Resol l'equació \(x^3+1=0\).</span><span data-l="es">Resuelve la ecuación \(x^3+1=0\).</span><span data-l="en">Solve the equation \(x^3+1=0\).</span></li>
+        <li><span data-l="va">Calcula les arrels quadrades de \(3-4i\) en forma binòmica.</span><span data-l="es">Calcula las raíces cuadradas de \(3-4i\) en forma binómica.</span><span data-l="en">Find the square roots of \(3-4i\) in binomial form.</span></li>
+      </ol>
+      <details class="sol"><summary><span data-l="va">Mostra les solucions</span><span data-l="es">Mostrar las soluciones</span><span data-l="en">Show the solutions</span></summary><div>
+        <ol class="alpha">
+          <li>\(1_{45^\circ}=\dfrac{\sqrt2}{2}+\dfrac{\sqrt2}{2}\,i;\qquad 1_{225^\circ}=-\dfrac{\sqrt2}{2}-\dfrac{\sqrt2}{2}\,i\)</li>
+          <li>\(3_{30^\circ}=\dfrac{3\sqrt3}{2}+\dfrac32\,i;\quad 3_{150^\circ}=-\dfrac{3\sqrt3}{2}+\dfrac32\,i;\quad 3_{270^\circ}=-3i\)</li>
+          <li>\(x=1_{60^\circ}=\dfrac12+\dfrac{\sqrt3}{2}\,i;\quad x=1_{180^\circ}=-1;\quad x=1_{300^\circ}=\dfrac12-\dfrac{\sqrt3}{2}\,i\)</li>
+          <li>\(\pm(2-i)\)</li>
+        </ol>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="unit quiz-sec" id="quiz">
+  <div class="sec-head"><span class="num">?</span><h2><span data-l="va">Autoavaluació</span><span data-l="es">Autoevaluación</span><span data-l="en">Self-check</span></h2></div>
+  <p><span data-l="va">Respon i comprova a l'instant si ho has entés.</span><span data-l="es">Responde y comprueba al instante si lo has entendido.</span><span data-l="en">Answer and instantly check whether you've understood.</span></p>
+  <div class="quiz" id="quiz-box"></div>
+  <div class="score" id="quiz-score"></div>
+  <button class="btn" type="button" id="quiz-reset">↺ <span data-l="va">Torna a començar</span><span data-l="es">Volver a empezar</span><span data-l="en">Start again</span></button>
+</section>
+
+</article>
+</div>
+
+<footer class="foot">
+  <p><span data-l="va">Apunts de teoria · Nombres complexos · 1r Batxillerat · Matemàtiques I</span><span data-l="es">Apuntes de teoría · Números complejos · 1º Bachillerato · Matemáticas I</span><span data-l="en">Theory notes · Complex numbers · 1st Baccalaureate · Mathematics I</span></p>
+  <p><a href="../../index.html">FentMates</a> · <span data-l="va">Fet amb ♥ per a l'alumnat</span><span data-l="es">Hecho con ♥ para el alumnado</span><span data-l="en">Made with ♥ for students</span></p>
+</footer>
+<button class="icon-btn to-top" type="button" id="to-top" aria-label="↑">↑</button>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var LANGS = ["va", "es", "en"];
+  var HTML_LANG = { va: "ca-ES-valencia", es: "es", en: "en" };
+  var UNIT_KEY = "fm-1batx-mi-complexos-done";
+  var NSEC = 6;
+
+  /* ---------- textos de la interfície ---------- */
+  var UI = {
+    va: { next: "Següent pas", all: "Mostra-ho tot", reset: "Amaga els passos", step: "Pas", of: "de", studied: "Estudiat", mark: "Marca com a estudiat",
+      score: "Encerts", right: "Correcte!", wrong: "No és correcte.", theme: "Canvia entre mode clar i fosc", top: "Torna amunt" },
+    es: { next: "Siguiente paso", all: "Mostrarlo todo", reset: "Ocultar los pasos", step: "Paso", of: "de", studied: "Estudiado", mark: "Marcar como estudiado",
+      score: "Aciertos", right: "¡Correcto!", wrong: "No es correcto.", theme: "Cambiar entre modo claro y oscuro", top: "Volver arriba" },
+    en: { next: "Next step", all: "Show all", reset: "Hide the steps", step: "Step", of: "of", studied: "Studied", mark: "Mark as studied",
+      score: "Correct", right: "Correct!", wrong: "Not quite.", theme: "Switch between light and dark mode", top: "Back to top" }
+  };
+  var lang = root.getAttribute("data-lang") || "va";
+  function u(k) { return (UI[lang] || UI.va)[k]; }
+  function t3(va, es, en) { return lang === "es" ? es : lang === "en" ? en : va; }
+  var refreshers = [];
+  function onLang(fn) { refreshers.push(fn); fn(); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function tex(s, display) { try { return window.katex.renderToString(s, { throwOnError: false, displayMode: !!display }); } catch (e) { return s; } }
+  function $(w, r) { return w.querySelector('[data-role="' + r + '"]'); }
+  function byId(id) { return document.getElementById(id); }
+  function rt(s) { return s.replace(/\$([^$]+)\$/g, function (_, m) { return tex(m); }); }
+  function presetBtns(box, labels, onPick, first) {
+    var bs = [];
+    labels().forEach(function (_, i) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn";
+      b.addEventListener("click", function () { bs.forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); onPick(i); });
+      box.appendChild(b); bs.push(b);
+    });
+    if (first != null && bs[first]) bs[first].classList.add("on");
+    onLang(function () { var L = labels(); bs.forEach(function (b, i) { b.innerHTML = L[i]; }); });
+    return bs;
+  }
+  function clearOn(bs) { bs.forEach(function (x) { x.classList.remove("on"); }); }
+  function h4(s) { return "<h4>" + s + "</h4>"; }
+  var COL = { a: "#3b82f6", b: "#f97316", r: "#16a34a", v: "#7c3aed", k: "#e11d48" };
+  function cdot(c) { return '<i class="tag-c" style="background:' + c + '"></i>'; }
+
+  /* ---------- nombres ---------- */
+  var EPS = 1e-9;
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function isInt(x) { return Math.abs(x - Math.round(x)) < 1e-9; }
+  function decS(x, k) { var s = String(+x.toFixed(k == null ? 2 : k)); if (s === "-0") s = "0"; return lang === "en" ? s : s.replace(".", ","); }
+  function dT(x, k) { return decS(x, k).replace(",", "{,}"); }
+  // nombre real "bonic": enter, fracció senzilla, a√b, (a√b)/c o decimal
+  var LASTEX = true;
+  function numT(x) { LASTEX = true; var s = numT0(x); return s; }
+  function numT0(x) {
+    if (Math.abs(x) < 1e-10) return "0";
+    if (isInt(x)) return String(Math.round(x));
+    var s = x < 0 ? "-" : "", v = Math.abs(x), d, b, q;
+    for (d = 2; d <= 12; d++) if (isInt(v * d)) { var n = Math.round(v * d), g = gcd(n, d); return s + "\\frac{" + n / g + "}{" + d / g + "}"; }
+    for (b = 2; b <= 30; b++) {
+      if (isInt(Math.sqrt(b))) continue;
+      var sq = false; for (var k = 2; k * k <= b; k++) if (b % (k * k) === 0) sq = true;
+      if (sq) continue;
+      for (d = 1; d <= 6; d++) {
+        q = v * d / Math.sqrt(b);
+        if (isInt(q) && Math.round(q) > 0) {
+          var a = Math.round(q), g2 = gcd(a, d), A = a / g2, D = d / g2, top = (A === 1 ? "" : A) + "\\sqrt{" + b + "}";
+          return s + (D === 1 ? top : "\\frac{" + top + "}{" + D + "}");
+        }
+      }
+    }
+    LASTEX = false;
+    return s + dT(v, 3);
+  }
+  function approxSign(x) { numT(x); return LASTEX ? "=" : "\\approx "; }
+  // complex en forma binòmica (TeX)
+  function cT(re, im) {
+    if (Math.abs(re) < 1e-10) re = 0; if (Math.abs(im) < 1e-10) im = 0;
+    if (im === 0) return numT(re);
+    var bi, ai = Math.abs(im), it = numT(ai);
+    if (Math.abs(ai - 1) < 1e-10) bi = "i";
+    else if (it.indexOf("\\frac") === 0 || it.indexOf("\\sqrt") >= 0) bi = it + "\\,i";
+    else bi = it + "i";
+    if (re === 0) return (im < 0 ? "-" : "") + bi;
+    return numT(re) + (im < 0 ? "-" : "+") + bi;
+  }
+  function pc(z) { return "(" + cT(z.re, z.im) + ")"; }
+  function wrap(z) { return (Math.abs(z.re) > 1e-10 && Math.abs(z.im) > 1e-10) || z.re < -1e-10 || z.im < -1e-10 ? pc(z) : cT(z.re, z.im); }
+  function C(re, im) { return { re: re, im: im || 0 }; }
+  function add(a, b) { return C(a.re + b.re, a.im + b.im); }
+  function sub(a, b) { return C(a.re - b.re, a.im - b.im); }
+  function mul(a, b) { return C(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re); }
+  function conj(a) { return C(a.re, -a.im); }
+  function abs2(a) { return a.re * a.re + a.im * a.im; }
+  function cdiv(a, b) { var d = abs2(b); return C((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); }
+  function modA(z) { return Math.sqrt(abs2(z)); }
+  function argD(z) { var a = Math.atan2(z.im, z.re) * 180 / Math.PI; if (a < 0) a += 360; if (Math.abs(a - 360) < 1e-7) a = 0; return a; }
+  function polar(r, a) { var t = a * Math.PI / 180; var z = C(r * Math.cos(t), r * Math.sin(t)); if (Math.abs(z.re) < 1e-12) z.re = 0; if (Math.abs(z.im) < 1e-12) z.im = 0; return z; }
+  function norm360(a) { a = a % 360; if (a < 0) a += 360; if (Math.abs(a - 360) < 1e-7 || Math.abs(a) < 1e-7) a = 0; return a; }
+  function dmsT(x) {
+    var s = Math.round(Math.abs(x) * 3600), d = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), q = s % 60;
+    return (x < 0 ? "-" : "") + d + "^\\circ" + (m || q ? m + "'" : "") + (q ? q + "''" : "");
+  }
+  function angEq(a) { return (isInt(a * 3600) ? "=" : "\\approx ") + (isInt(a) ? Math.round(a) + "^\\circ" : dmsT(a)); }
+  function angS(a) { return isInt(a) ? Math.round(a) + "^\\circ" : dmsT(a); } // per als subíndexs
+  function modT(r) { return numT(r); }
+  function decT(x) { return isInt(x) ? String(Math.round(x)) : dT(x, 2); }
+  function polD(r, a) { var m = decT(r); return (m.indexOf("{,}") >= 0 || m.indexOf(".") >= 0 ? "{" + m + "}" : m) + "_{" + angS(a) + "}"; }
+  function polT(r, a) { var m = modT(r); return (m.indexOf("\\") >= 0 || m.indexOf("{,}") >= 0 || m.indexOf(".") >= 0 ? "{" + m + "}" : m) + "_{" + angS(a) + "}"; }
+  // lectura: 3-2i, -i, 4, 2.5+i, 3i, 2_135 (polar), 2∠135
+  function parseC(s) {
+    s = String(s).replace(/\s+/g, "").replace(/−/g, "-").replace(/,/g, ".").replace(/\*/g, "").replace(/j/g, "i");
+    if (!s) return null;
+    var m = s.match(/^([+-]?(?:\d+\.?\d*|\.\d+))(?:_|∠|º|°)([+-]?(?:\d+\.?\d*|\.\d+))°?$/);
+    if (m) { var r = +m[1]; if (r < 0) return null; var z = polar(r, +m[2]); z.pol = [r, norm360(+m[2])]; return z; }
+    var re = 0, im = 0, rest = s, cnt = 0;
+    var tok = /^([+-]?)((?:\d+\.?\d*|\.\d+)?)(i?)/;
+    while (rest.length && cnt < 4) {
+      var t = rest.match(tok);
+      if (!t || !t[0]) return null;
+      if (!t[2] && !t[3]) return null;
+      var v = t[2] ? +t[2] : 1; if (t[1] === "-") v = -v;
+      if (t[3]) im += v; else re += v;
+      rest = rest.slice(t[0].length); cnt++;
+      if (rest.length && rest[0] !== "+" && rest[0] !== "-") return null;
+    }
+    if (rest.length) return null;
+    return C(re, im);
+  }
+  function parseNum(s) { s = String(s).trim().replace(",", ".").replace("−", "-"); if (!s || !/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return null; return +s; }
+  function typeTxt(z) {
+    if (Math.abs(z.im) < 1e-10) return t3("real", "real", "real");
+    if (Math.abs(z.re) < 1e-10) return t3("imaginari pur", "imaginario puro", "pure imaginary");
+    return t3("complex (no real)", "complejo (no real)", "complex (not real)");
+  }
+  function quadTxt(z) {
+    if (Math.abs(z.im) < 1e-10) return z.re > 0 ? t3("sobre l'eix real positiu", "sobre el eje real positivo", "on the positive real axis") : t3("sobre l'eix real negatiu", "sobre el eje real negativo", "on the negative real axis");
+    if (Math.abs(z.re) < 1e-10) return z.im > 0 ? t3("sobre l'eix imaginari positiu", "sobre el eje imaginario positivo", "on the positive imaginary axis") : t3("sobre l'eix imaginari negatiu", "sobre el eje imaginario negativo", "on the negative imaginary axis");
+    var q = z.re > 0 ? (z.im > 0 ? 1 : 4) : (z.im > 0 ? 2 : 3);
+    return t3(["", "primer", "segon", "tercer", "quart"][q] + " quadrant", ["", "primer", "segundo", "tercer", "cuarto"][q] + " cuadrante", ["", "first", "second", "third", "fourth"][q] + " quadrant");
+  }
+
+  /* ---------- pla complex en SVG ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, at, txt) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; return e; }
+  function Plane(svg, R) { this.svg = svg; this.setR(R); }
+  Plane.prototype.setR = function (R) { this.R = R; this.s = 128 / R; };
+  Plane.prototype.X = function (x) { return 150 + x * this.s; };
+  Plane.prototype.Y = function (y) { return 150 - y * this.s; };
+  Plane.prototype.base = function () {
+    var svg = this.svg; while (svg.firstChild) svg.removeChild(svg.firstChild);
+    var R = this.R, st = R <= 6 ? 1 : R <= 12 ? 2 : R <= 30 ? 5 : R <= 60 ? 10 : Math.pow(10, Math.floor(Math.log10(R))) ;
+    var k, n = Math.floor(R / st);
+    for (k = -n; k <= n; k++) {
+      if (!k) continue;
+      svg.appendChild(el("line", { "class": "g", x1: this.X(k * st), y1: 12, x2: this.X(k * st), y2: 288 }));
+      svg.appendChild(el("line", { "class": "g", x1: 12, y1: this.Y(k * st), x2: 288, y2: this.Y(k * st) }));
+    }
+    svg.appendChild(el("line", { "class": "ax", x1: 8, y1: 150, x2: 292, y2: 150 }));
+    svg.appendChild(el("line", { "class": "ax", x1: 150, y1: 292, x2: 150, y2: 8 }));
+    svg.appendChild(el("text", { x: 274, y: 143 }, "Re")); svg.appendChild(el("text", { x: 156, y: 18 }, "Im"));
+    for (k = -n; k <= n; k++) {
+      if (!k || (n > 6 && k % 2)) continue;
+      svg.appendChild(el("text", { x: this.X(k * st), y: 163, "text-anchor": "middle" }, String(k * st).replace("-", "−")));
+      svg.appendChild(el("text", { x: 145, y: this.Y(k * st) + 4, "text-anchor": "end" }, (k * st === 1 ? "i" : k * st === -1 ? "−i" : String(k * st) + "i").replace("-", "−")));
+    }
+  };
+  Plane.prototype.vec = function (z, col, o) {
+    o = o || {};
+    var x0 = this.X(o.from ? o.from.re : 0), y0 = this.Y(o.from ? o.from.im : 0), x1 = this.X(z.re), y1 = this.Y(z.im);
+    var L = Math.hypot(x1 - x0, y1 - y0);
+    if (L < 2) return;
+    var ux = (x1 - x0) / L, uy = (y1 - y0) / L, hl = Math.min(10, L * 0.45), bx = x1 - ux * hl, by = y1 - uy * hl;
+    this.svg.appendChild(el("line", { "class": "ln", x1: x0, y1: y0, x2: bx + ux * 2, y2: by + uy * 2, style: "stroke:" + col + ";stroke-width:" + (o.w || 2.4) + (o.dash ? ";stroke-dasharray:6 4" : "") + (o.op ? ";opacity:" + o.op : "") }));
+    this.svg.appendChild(el("path", { d: "M" + x1 + " " + y1 + " L" + (bx - uy * 4.5) + " " + (by + ux * 4.5) + " L" + (bx + uy * 4.5) + " " + (by - ux * 4.5) + " Z", style: "fill:" + col + (o.op ? ";opacity:" + o.op : "") }));
+  };
+  Plane.prototype.pt = function (z, col, r, cls) { var c = el("circle", { "class": "pt" + (cls ? " " + cls : ""), cx: this.X(z.re), cy: this.Y(z.im), r: r || 4.5, style: "fill:" + col }); this.svg.appendChild(c); return c; };
+  Plane.prototype.seg = function (a, b, col) { this.svg.appendChild(el("line", { "class": "gd", x1: this.X(a.re), y1: this.Y(a.im), x2: this.X(b.re), y2: this.Y(b.im), style: col ? "stroke:" + col : "" })); };
+  Plane.prototype.lab = function (z, s, col, dx, dy, anchor) {
+    if (dx == null) dx = 8;
+    if (!anchor) { anchor = z.re < -0.05 * this.R ? "end" : "start"; if (anchor === "end" && dx > 0) dx = -dx; }
+    var x = this.X(z.re) + dx, y = this.Y(z.im) + (dy == null ? -8 : dy);
+    x = Math.max(4, Math.min(296, x)); y = Math.max(14, Math.min(294, y));
+    var t = el("text", { "class": "lb", x: x, y: y, style: "fill:" + col, "text-anchor": anchor });
+    // subíndex: "r_a" -> r amb a menut
+    var p = s.split("_");
+    t.appendChild(document.createTextNode(p[0]));
+    if (p[1]) { var ts = el("tspan", { dy: 4, style: "font-size:9.5px" }, p[1]); t.appendChild(ts); }
+    this.svg.appendChild(t);
+  };
+  Plane.prototype.arc = function (r, a0, a1, col, fill) {
+    var d = a1 - a0; if (Math.abs(d) < 0.5) return;
+    var p0x = 150 + r * Math.cos(a0 * Math.PI / 180), p0y = 150 - r * Math.sin(a0 * Math.PI / 180);
+    var p1x = 150 + r * Math.cos(a1 * Math.PI / 180), p1y = 150 - r * Math.sin(a1 * Math.PI / 180);
+    var large = Math.abs(d) > 180 ? 1 : 0, sw = d > 0 ? 0 : 1;
+    var path = "M" + p0x + " " + p0y + " A" + r + " " + r + " 0 " + large + " " + sw + " " + p1x + " " + p1y;
+    if (fill) this.svg.appendChild(el("path", { "class": "sect", d: "M150 150 L" + path.slice(1) + " Z", style: "fill:" + col }));
+    this.svg.appendChild(el("path", { "class": "arc", d: path, style: "stroke:" + col }));
+  };
+  Plane.prototype.circle = function (r, col) { this.svg.appendChild(el("circle", { "class": "cir", cx: 150, cy: 150, r: r * this.s, style: "stroke-dasharray:4 5" + (col ? ";stroke:" + col : "") })); };
+  Plane.prototype.fromEvent = function (ev) {
+    var p = this.svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+    var q = p.matrixTransform(this.svg.getScreenCTM().inverse());
+    return C((q.x - 150) / this.s, (150 - q.y) / this.s);
+  };
+  function drag(P, onMove) {
+    var on = false, svg = P.svg;
+    svg.addEventListener("pointerdown", function (e) { on = true; svg.classList.add("dragging"); try { svg.setPointerCapture(e.pointerId); } catch (x) {} onMove(P.fromEvent(e)); e.preventDefault(); });
+    svg.addEventListener("pointermove", function (e) { if (on) { onMove(P.fromEvent(e)); e.preventDefault(); } });
+    function end() { on = false; svg.classList.remove("dragging"); }
+    svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+  }
+  function niceR(m) { var cand = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100, 150, 200, 300, 500, 1000]; for (var i = 0; i < cand.length; i++) if (m * 1.15 <= cand[i]) return cand[i]; return Math.ceil(m * 1.2); }
+
+  /* ---------- 1. potències de i ---------- */
+  function wIpow() {
+    var w = byId("w-ipow"); if (!w) return;
+    var inp = $(w, "n"), info = w.querySelector(".info"), svg = w.querySelector("svg");
+    var PRE = [27, 100, -1, 2026, 4003, -6];
+    presetBtns($(w, "pre"), function () { return PRE.map(function (n) { return tex("i^{" + n + "}"); }); }, function (i) { inp.value = PRE[i]; draw(); });
+    var VAL = ["1", "i", "-1", "-i"], CC = [COL.a, COL.r, COL.k, COL.v];
+    function draw() {
+      var n = parseNum(inp.value);
+      inp.classList.toggle("bad", n === null || !isInt(n));
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var cx = 130, cy = 115, R = 70;
+      svg.appendChild(el("line", { "class": "ax", x1: 30, y1: cy, x2: 230, y2: cy })); svg.appendChild(el("line", { "class": "ax", x1: cx, y1: 20, x2: cx, y2: 210 }));
+      svg.appendChild(el("circle", { "class": "cir", cx: cx, cy: cy, r: R, style: "stroke-dasharray:4 5" }));
+      if (n === null || !isInt(n)) { info.innerHTML = t3("Escriu un nombre enter.", "Escribe un número entero.", "Type a whole number."); return; }
+      n = Math.round(n);
+      var r = ((n % 4) + 4) % 4, q = (n - r) / 4;
+      [[R, 0], [0, -R], [-R, 0], [0, R]].forEach(function (p, k) {
+        var on = k === r;
+        svg.appendChild(el("circle", { "class": "pt", cx: cx + p[0], cy: cy + p[1], r: on ? 9 : 5, style: "fill:" + CC[k] + (on ? "" : ";opacity:.45") }));
+        var L = [[R + 12, -8, "start"], [12, -R - 8, "start"], [-R - 12, -8, "end"], [12, R + 22, "start"]][k];
+        svg.appendChild(el("text", { "class": "lb", x: cx + L[0], y: cy + L[1], "text-anchor": L[2], style: "fill:" + CC[k] + (on ? ";font-size:17px" : "") }, VAL[k].replace("-", "−")));
+      });
+      // arc recorregut des de 1 fins a la posició (r quarts de volta)
+      if (r) {
+        var a1 = r * 90, p1x = cx + 40 * Math.cos(a1 * Math.PI / 180), p1y = cy - 40 * Math.sin(a1 * Math.PI / 180);
+        svg.appendChild(el("path", { "class": "arc", d: "M" + (cx + 40) + " " + cy + " A40 40 0 " + (a1 > 180 ? 1 : 0) + " 0 " + p1x + " " + p1y, style: "stroke:" + CC[r] }));
+      }
+      var s = "<div>" + tex("n=" + n + "=4\\cdot" + (q < 0 ? "(" + q + ")" : q) + "+" + r, true) + "</div>";
+      s += "<div>" + tex("i^{" + n + "}=(i^4)^{" + q + "}\\cdot i^{" + r + "}=i^{" + r + "}=" + VAL[r], true) + "</div>";
+      s += "<small>" + t3("El residu de dividir entre 4 és " + r + ": la potència cau en el punt " + tex(VAL[r]) + " del cicle.", "El resto de dividir entre 4 es " + r + ": la potencia cae en el punto " + tex(VAL[r]) + " del ciclo.", "The remainder on dividing by 4 is " + r + ": the power lands on " + tex(VAL[r]) + " in the cycle.") + "</small>";
+      info.innerHTML = s;
+    }
+    inp.addEventListener("input", draw); onLang(draw);
+  }
+
+  /* ---------- 2. pla complex: parts, conjugat i oposat ---------- */
+  function wPlane() {
+    var w = byId("w-plane"); if (!w) return;
+    var info = w.querySelector(".info"), P = new Plane(w.querySelector("svg"), 5), z = C(3, 2);
+    var PRE = [C(3, 2), C(-2, 3), C(-4, 0), C(0, -3), C(4, -1)];
+    var bs = presetBtns($(w, "pre"), function () { return PRE.map(function (p) { return tex(cT(p.re, p.im)); }); }, function (i) { z = C(PRE[i].re, PRE[i].im); draw(); }, 0);
+    function draw() {
+      P.base();
+      var zc = conj(z), zo = C(-z.re, -z.im);
+      if (z.re || z.im) {
+        P.seg(z, C(z.re, 0)); P.seg(z, C(0, z.im));
+        if (z.im) P.seg(z, zc, COL.b);
+        P.vec(zc, COL.b, { op: .85 }); P.vec(zo, COL.v, { op: .85 }); P.vec(z, COL.a, { w: 2.8 });
+      }
+      P.pt(zc, COL.b); P.pt(zo, COL.v); P.pt(z, COL.a, 6.5);
+      P.lab(z, "z", COL.a, 8, z.im >= 0 ? -8 : 18); P.lab(zc, "z̄", COL.b, 8, zc.im >= 0 ? -8 : 18); P.lab(zo, "−z", COL.v, -8, zo.im >= 0 ? -8 : 18, "end");
+      var s = "<div class=\"kvs\">";
+      s += "<span>" + cdot(COL.a) + " z</span><span>" + tex("z=" + cT(z.re, z.im)) + "</span>";
+      s += "<span>" + t3("Part real", "Parte real", "Real part") + "</span><span>" + tex("\\text{Re}(z)=" + numT(z.re)) + "</span>";
+      s += "<span>" + t3("Part imaginària", "Parte imaginaria", "Imaginary part") + "</span><span>" + tex("\\text{Im}(z)=" + numT(z.im)) + "</span>";
+      s += "<span>" + t3("Afix", "Afijo", "Point") + "</span><span>" + tex("(" + numT(z.re) + ",\\," + numT(z.im) + ")") + "</span>";
+      s += "<span>" + t3("Tipus", "Tipo", "Type") + "</span><span>" + typeTxt(z) + "</span>";
+      s += "<span>" + cdot(COL.b) + " " + t3("Conjugat", "Conjugado", "Conjugate") + "</span><span>" + tex("\\overline z=" + cT(zc.re, zc.im)) + "</span>";
+      s += "<span>" + cdot(COL.v) + " " + t3("Oposat", "Opuesto", "Opposite") + "</span><span>" + tex("-z=" + cT(zo.re, zo.im)) + "</span>";
+      s += "</div><small>" + t3("El conjugat és el simètric respecte de l'eix real; l'oposat, respecte de l'origen.", "El conjugado es el simétrico respecto del eje real; el opuesto, respecto del origen.", "The conjugate is the reflection in the real axis; the opposite, through the origin.") + "</small>";
+      info.innerHTML = s;
+    }
+    drag(P, function (p) { clearOn(bs); z = C(Math.max(-5, Math.min(5, Math.round(p.re))), Math.max(-5, Math.min(5, Math.round(p.im)))); draw(); });
+    onLang(draw);
+  }
+
+  /* ---------- 3. operacions en forma binòmica ---------- */
+  function wOps() {
+    var w = byId("w-ops"); if (!w) return;
+    var ia = $(w, "a"), ib = $(w, "b"), info = w.querySelector(".info"), P = new Plane(w.querySelector("svg"), 5), op = 3;
+    var OPS = ["+", "-", "\\cdot", ":"];
+    presetBtns($(w, "ops"), function () { return [t3("Suma", "Suma", "Sum"), t3("Resta", "Resta", "Difference"), t3("Producte", "Producto", "Product"), t3("Quocient", "Cociente", "Quotient")]; }, function (i) { op = i; draw(); }, 3);
+    function draw() {
+      var a = parseC(ia.value), b = parseC(ib.value);
+      ia.classList.toggle("bad", !a); ib.classList.toggle("bad", !b);
+      if (!a || !b) { P.base(); info.innerHTML = t3("Escriu els dos complexos en forma binòmica, per exemple <code>3-2i</code>.", "Escribe los dos complejos en forma binómica, por ejemplo <code>3-2i</code>.", "Type both numbers in binomial form, for example <code>3-2i</code>."); return; }
+      a = C(a.re, a.im); b = C(b.re, b.im);
+      var r, s = "", A = cT(a.re, a.im), B = cT(b.re, b.im);
+      if (op === 0) {
+        r = add(a, b);
+        s += tex("z_1+z_2=" + pc(a) + "+" + pc(b), true);
+        s += tex("=(" + numT(a.re) + (b.re < 0 ? "" : "+") + numT(b.re) + ")+(" + numT(a.im) + (b.im < 0 ? "" : "+") + numT(b.im) + ")\\,i=" + cT(r.re, r.im), true);
+        s += "<small>" + t3("Gràficament: la diagonal del paral·lelogram.", "Gráficamente: la diagonal del paralelogramo.", "Graphically: the diagonal of the parallelogram.") + "</small>";
+      } else if (op === 1) {
+        r = sub(a, b);
+        s += tex("z_1-z_2=" + pc(a) + "-" + pc(b), true);
+        s += tex("=(" + numT(a.re) + (b.re < 0 ? "+" + numT(-b.re) : "-" + numT(b.re)) + ")+(" + numT(a.im) + (b.im < 0 ? "+" + numT(-b.im) : "-" + numT(b.im)) + ")\\,i=" + cT(r.re, r.im), true);
+        s += "<small>" + t3("Restar és sumar l'oposat: " + tex("z_1+(-z_2)") + ".", "Restar es sumar el opuesto: " + tex("z_1+(-z_2)") + ".", "Subtracting is adding the opposite: " + tex("z_1+(-z_2)") + ".") + "</small>";
+      } else if (op === 2) {
+        r = mul(a, b);
+        var ac = a.re * b.re, adi = a.re * b.im, bci = a.im * b.re, bd = a.im * b.im;
+        s += tex("z_1\\cdot z_2=" + pc(a) + pc(b), true);
+        s += tex("=" + numT(ac) + sgn(adi) + "i" + sgn(bci) + "i" + sgn(bd) + "i^2", true);
+        s += tex("=" + numT(ac) + sgn(-bd) + sgn(adi + bci) + "i=" + cT(r.re, r.im), true);
+        s += "<small>" + t3("Es multiplica terme a terme i " + tex("i^2=-1") + ".", "Se multiplica término a término e " + tex("i^2=-1") + ".", "Multiply term by term, with " + tex("i^2=-1") + ".") + "</small>";
+      } else {
+        if (abs2(b) < 1e-12) { P.base(); info.innerHTML = t3("No es pot dividir entre 0.", "No se puede dividir entre 0.", "You can't divide by 0."); return; }
+        r = cdiv(a, b);
+        var bb = conj(b), num = mul(a, bb), den = abs2(b);
+        s += tex("\\frac{z_1}{z_2}=\\frac{" + A + "}{" + B + "}=\\frac{" + pc(a) + pc(bb) + "}{" + pc(b) + pc(bb) + "}", true);
+        s += tex("=\\frac{" + cT(num.re, num.im) + "}{" + numT(den) + "}=" + cT(r.re, r.im), true);
+        s += "<small>" + t3("Es multiplica dalt i baix pel conjugat del denominador, " + tex("\\overline{z_2}=" + cT(bb.re, bb.im)) + ".", "Se multiplica arriba y abajo por el conjugado del denominador, " + tex("\\overline{z_2}=" + cT(bb.re, bb.im)) + ".", "Multiply top and bottom by the conjugate of the denominator, " + tex("\\overline{z_2}=" + cT(bb.re, bb.im)) + ".") + "</small>";
+      }
+      info.innerHTML = s;
+      P.setR(niceR(Math.max(Math.abs(a.re), Math.abs(a.im), Math.abs(b.re), Math.abs(b.im), Math.abs(r.re), Math.abs(r.im), 1)));
+      P.base();
+      if (op === 0) { P.seg(a, r, COL.r); P.seg(b, r, COL.r); }
+      if (op === 1) { P.vec(C(-b.re, -b.im), COL.b, { dash: true, op: .6 }); P.seg(a, r, COL.r); }
+      P.vec(a, COL.a); P.vec(b, COL.b); P.vec(r, COL.r, { w: 2.8 });
+      P.pt(a, COL.a); P.pt(b, COL.b); P.pt(r, COL.r, 5.5);
+      P.lab(a, "z_1", COL.a); P.lab(b, "z_2", COL.b); P.lab(r, ["z₁+z₂", "z₁−z₂", "z₁·z₂", "z₁/z₂"][op], COL.r, 8, r.im >= 0 ? -8 : 18);
+    }
+    function sgn(x) { return (x < 0 || Object.is(x, -0) ? "-" : "+") + numT(Math.abs(x)); }
+    ia.addEventListener("input", draw); ib.addEventListener("input", draw); onLang(draw);
+  }
+
+  /* ---------- 4. equació de segon grau ---------- */
+  function wEq2() {
+    var w = byId("w-eq2"); if (!w) return;
+    var ia = $(w, "a"), ib = $(w, "b"), ic = $(w, "c"), info = w.querySelector(".info"), P = new Plane(w.querySelector("svg"), 5);
+    function draw() {
+      var a = parseNum(ia.value), b = parseNum(ib.value), c = parseNum(ic.value);
+      [[ia, a], [ib, b], [ic, c]].forEach(function (p) { p[0].classList.toggle("bad", p[1] === null); });
+      if (a === null || b === null || c === null || a === 0) { P.base(); info.innerHTML = t3("Escriu tres nombres (amb " + tex("a\\ne0") + ").", "Escribe tres números (con " + tex("a\\ne0") + ").", "Type three numbers (with " + tex("a\\ne0") + ")."); return; }
+      var D = b * b - 4 * a * c, x1, x2, s = "";
+      var eq = (a === 1 ? "" : a === -1 ? "-" : numT(a)) + "x^2" + (b ? (b < 0 ? "-" : "+") + (Math.abs(b) === 1 ? "" : numT(Math.abs(b))) + "x" : "") + (c ? (c < 0 ? "-" : "+") + numT(Math.abs(c)) : "") + "=0";
+      s += h4(t3("Equació", "Ecuación", "Equation")) + tex(eq, true);
+      s += h4(t3("Discriminant", "Discriminante", "Discriminant")) + tex("\\Delta=b^2-4ac=" + numT(D), true);
+      if (D >= 0) {
+        var sq = Math.sqrt(D); x1 = C((-b + sq) / (2 * a)); x2 = C((-b - sq) / (2 * a));
+        s += h4(t3("Solucions reals", "Soluciones reales", "Real solutions")) + tex("x=\\frac{" + numT(-b) + "\\pm" + (isInt(sq) ? numT(sq) : "\\sqrt{" + numT(D) + "}") + "}{" + numT(2 * a) + "}", true) + tex(D === 0 ? "x=" + numT(x1.re) + "\\ (\\text{" + t3("doble", "doble", "double") + "})" : "x_1=" + numT(x1.re) + ",\\quad x_2=" + numT(x2.re), true);
+      } else {
+        var sq2 = Math.sqrt(-D), re = -b / (2 * a), im = Math.abs(sq2 / (2 * a));
+        x1 = C(re, im); x2 = C(re, -im);
+        s += h4(t3("Solucions complexes conjugades", "Soluciones complejas conjugadas", "Conjugate complex solutions"));
+        s += tex("x=\\frac{" + numT(-b) + "\\pm\\sqrt{" + numT(D) + "}}{" + numT(2 * a) + "}=\\frac{" + numT(-b) + "\\pm" + (isInt(sq2) ? numT(sq2) : "\\sqrt{" + numT(-D) + "}") + "\\,i}{" + numT(2 * a) + "}", true);
+        s += tex("x_1=" + cT(x1.re, x1.im) + ",\\quad x_2=" + cT(x2.re, x2.im), true);
+      }
+      info.innerHTML = s;
+      P.setR(niceR(Math.max(Math.abs(x1.re), Math.abs(x1.im), Math.abs(x2.re), Math.abs(x2.im), 1.5)));
+      P.base();
+      if (Math.abs(x1.im) > 1e-12) P.seg(x1, x2, COL.k);
+      P.pt(x1, COL.a, 6); P.pt(x2, COL.b, 6);
+      P.lab(x1, "x_1", COL.a, 8, -8); P.lab(x2, "x_2", COL.b, 8, 18);
+    }
+    [ia, ib, ic].forEach(function (x) { x.addEventListener("input", draw); }); onLang(draw);
+  }
+
+  /* ---------- 5. binòmica ↔ polar ---------- */
+  function wPolar() {
+    var w = byId("w-polar"); if (!w) return;
+    var inp = $(w, "in"), info = w.querySelector(".info"), P = new Plane(w.querySelector("svg"), 5);
+    function draw() {
+      var z = parseC(inp.value);
+      inp.classList.toggle("bad", !z);
+      if (!z) { P.base(); info.innerHTML = t3("Escriu <code>a+bi</code> o bé <code>r_α</code> (per exemple <code>4_150</code>).", "Escribe <code>a+bi</code> o bien <code>r_α</code> (por ejemplo <code>4_150</code>).", "Type <code>a+bi</code> or <code>r_α</code> (for example <code>4_150</code>)."); return; }
+      var r = modA(z), a = argD(z), s = "";
+      P.setR(niceR(Math.max(Math.abs(z.re), Math.abs(z.im), 2)));
+      P.base();
+      if (r > 1e-12) {
+        P.seg(z, C(z.re, 0)); P.seg(z, C(0, z.im));
+        P.arc(26, 0, a, COL.k, true);
+        P.vec(z, COL.a, { w: 2.8 });
+      }
+      P.pt(z, COL.a, 6.5); P.lab(z, "z", COL.a, 8, z.im >= 0 ? -8 : 18);
+      if (r < 1e-12) { info.innerHTML = t3("El complex 0 té mòdul 0 i no té argument.", "El complejo 0 tiene módulo 0 y no tiene argumento.", "0 has modulus 0 and no argument."); return; }
+      if (z.pol) {
+        s += h4(t3("De polar a binòmica", "De polar a binómica", "Polar to binomial"));
+        s += tex("a=" + numT(z.pol[0]) + "\\cos " + angS(z.pol[1]) + approxSign(z.re) + numT(z.re), true);
+        s += tex("b=" + numT(z.pol[0]) + "\\sin " + angS(z.pol[1]) + approxSign(z.im) + numT(z.im), true);
+        s += tex(polT(z.pol[0], z.pol[1]) + (approxSign(z.re) === "=" && approxSign(z.im) === "=" ? "=" : "\\approx ") + cT(z.re, z.im), true);
+      } else {
+        s += h4(t3("De binòmica a polar", "De binómica a polar", "Binomial to polar"));
+        s += tex("r=\\sqrt{" + wrapN(z.re) + "^2+" + wrapN(z.im) + "^2}=\\sqrt{" + numT(abs2(z)) + "}" + (numT(r) === "\\sqrt{" + numT(abs2(z)) + "}" ? "" : approxSign(r) + numT(r)), true);
+        var where = quadTxt(z);
+        if (Math.abs(z.re) > 1e-10 && Math.abs(z.im) > 1e-10) {
+          var at = Math.atan(z.im / z.re) * 180 / Math.PI, add = z.re < 0 ? 180 : (z.im < 0 ? 360 : 0);
+          s += tex("\\text{tg}\\,\\alpha=\\frac{" + numT(z.im) + "}{" + numT(z.re) + "}" + (approxSign(z.im / z.re) === "=" ? "=" : "\\approx ") + numT(z.im / z.re), true);
+          s += "<small>" + t3("Calculadora: ", "Calculadora: ", "Calculator: ") + tex("\\text{arctg}" + angEq(at)) + "; " + where + (add ? t3(": sumem ", ": sumamos ", ": add ") + tex(add + "^\\circ") : "") + ".</small>";
+        } else s += "<small>" + where + ".</small>";
+        s += tex("\\alpha" + angEq(a), true);
+        s += tex("z=" + cT(z.re, z.im) + (approxSign(r) === "=" && isInt(a * 3600) ? "=" : "\\approx ") + polT(r, a), true);
+      }
+      s += "<small>" + t3("Forma trigonomètrica: ", "Forma trigonométrica: ", "Trigonometric form: ") + tex(numT(r) + "\\,(\\cos " + angS(a) + "+i\\sin " + angS(a) + ")") + "</small>";
+      info.innerHTML = s;
+    }
+    function wrapN(x) { return x < 0 ? "(" + numT(x) + ")" : numT(x); }
+    drag(P, function (p) {
+      var st = P.R <= 6 ? 0.5 : 1, x = Math.round(p.re / st) * st, y = Math.round(p.im / st) * st;
+      x = Math.max(-P.R, Math.min(P.R, x)); y = Math.max(-P.R, Math.min(P.R, y));
+      inp.value = cT(x, y).replace(/\\,/g, "").replace(/\{,\}/g, ","); draw();
+    });
+    inp.addEventListener("input", draw); onLang(draw);
+  }
+
+  /* ---------- 6. producte i quocient en polar ---------- */
+  function wMul() {
+    var w = byId("w-mul"); if (!w) return;
+    var R1 = $(w, "r1"), A1 = $(w, "a1"), R2 = $(w, "r2"), A2 = $(w, "a2"), info = w.querySelector(".info"), P = new Plane(w.querySelector("svg"), 5), op = 0;
+    presetBtns($(w, "ops"), function () { return [t3("Producte", "Producto", "Product") + " " + tex("z_1\\cdot z_2"), t3("Quocient", "Cociente", "Quotient") + " " + tex("z_1/z_2")]; }, function (i) { op = i; draw(); }, 0);
+    function draw() {
+      var r1 = +R1.value, a1 = +A1.value, r2 = +R2.value, a2 = +A2.value;
+      var rr = op ? r1 / r2 : r1 * r2, ar = op ? a1 - a2 : a1 + a2, z1 = polar(r1, a1), z2 = polar(r2, a2), zr = polar(rr, ar);
+      P.setR(niceR(Math.max(r1, r2, rr, 2)) > 9 ? 10 : niceR(Math.max(r1, r2, rr, 2)));
+      P.base();
+      P.arc(20, 0, a1, COL.a); P.arc(30, 0, a2, COL.b);
+      P.arc(44, a1, ar, COL.r);
+      P.vec(z1, COL.a); P.vec(z2, COL.b); P.vec(zr, COL.r, { w: 2.8 });
+      P.pt(z1, COL.a); P.pt(z2, COL.b); P.pt(zr, COL.r, 5.5);
+      P.lab(z1, "z_1", COL.a); P.lab(z2, "z_2", COL.b); P.lab(zr, op ? "z₁/z₂" : "z₁·z₂", COL.r, 8, zr.im >= 0 ? -8 : 18);
+      var s = "<div>" + cdot(COL.a) + " " + tex("z_1=" + polD(r1, a1)) + " &nbsp; " + cdot(COL.b) + " " + tex("z_2=" + polD(r2, a2)) + "</div>";
+      if (!op) {
+        s += tex("z_1\\cdot z_2=(" + decT(r1) + "\\cdot" + decT(r2) + ")_{" + a1 + "^\\circ+" + a2 + "^\\circ}=" + polD(rr, ar) + (norm360(ar) !== ar ? "=" + polD(rr, norm360(ar)) : ""), true);
+        s += "<small>" + t3("Es multipliquen els mòduls i se sumen els arguments: " + tex("z_1") + " gira " + tex(a2 + "^\\circ") + " i s'allarga " + decT(r2).replace(/\{,\}/, ",") + " vegades.", "Se multiplican los módulos y se suman los argumentos: " + tex("z_1") + " gira " + tex(a2 + "^\\circ") + " y se alarga " + decT(r2).replace(/\{,\}/, ",") + " veces.", "Multiply the moduli and add the arguments: " + tex("z_1") + " turns " + tex(a2 + "^\\circ") + " and is stretched " + tex(decT(r2)) + " times.") + "</small>";
+      } else {
+        s += tex("\\frac{z_1}{z_2}=\\left(\\frac{" + decT(r1) + "}{" + decT(r2) + "}\\right)_{" + a1 + "^\\circ-" + a2 + "^\\circ}=" + polD(rr, ar) + (norm360(ar) !== ar ? "=" + polD(rr, norm360(ar)) : ""), true);
+        s += "<small>" + t3("Es divideixen els mòduls i es resten els arguments.", "Se dividen los módulos y se restan los argumentos.", "Divide the moduli and subtract the arguments.") + "</small>";
+      }
+      s += "<div>" + tex("\\approx " + cT(+zr.re.toFixed(2), +zr.im.toFixed(2))) + "</div>";
+      info.innerHTML = s;
+    }
+    [R1, A1, R2, A2].forEach(function (x) { x.addEventListener("input", draw); }); onLang(draw);
+  }
+
+  /* ---------- 7. potències (De Moivre) ---------- */
+  function wPow() {
+    var w = byId("w-pow"); if (!w) return;
+    var Ri = $(w, "r"), Ai = $(w, "a"), Ni = $(w, "n"), info = w.querySelector(".info"), P = new Plane(w.querySelector("svg"), 4);
+    function draw() {
+      var r = +Ri.value, a = +Ai.value, n = +Ni.value, k, maxr = 1;
+      for (k = 1; k <= n; k++) maxr = Math.max(maxr, Math.pow(r, k));
+      P.setR(niceR(maxr) > 6 ? Math.ceil(maxr * 1.1) : niceR(maxr));
+      P.base();
+      P.circle(1, "var(--border)");
+      var prev = null;
+      for (k = 1; k <= n; k++) {
+        var z = polar(Math.pow(r, k), k * a);
+        if (prev) P.seg(prev, z, COL.v);
+        P.vec(z, k === n ? COL.r : COL.a, { op: k === n ? 1 : 0.35 + 0.5 * k / n, w: k === n ? 2.8 : 1.8 });
+        P.pt(z, k === n ? COL.r : COL.a, k === n ? 5.5 : 3.5);
+        prev = z;
+      }
+      P.lab(polar(r, a), "z", COL.a); if (n > 1) P.lab(polar(Math.pow(r, n), n * a), "z" + String(n).split("").map(function (d) { return "⁰¹²³⁴⁵⁶⁷⁸⁹"[+d]; }).join(""), COL.r, 8, polar(1, n * a).im >= 0 ? -8 : 18);
+      var rn = Math.pow(r, n), an = n * a;
+      var s = tex("z=" + polD(r, a), true) + tex("z^{" + n + "}=(" + decT(r) + "^{" + n + "})_{" + n + "\\cdot" + a + "^\\circ}" + (isInt(rn * 1000) ? "=" : "\\approx ") + polD(+rn.toFixed(3), an) + (norm360(an) !== an ? "=" + polD(+rn.toFixed(3), norm360(an)) : ""), true);
+      s += "<small>" + (r > 1 ? t3("Com que " + tex("r\\gt1") + ", les potències s'allunyen de l'origen (espiral cap a fora).", "Como " + tex("r\\gt1") + ", las potencias se alejan del origen (espiral hacia fuera).", "Since " + tex("r\\gt1") + ", the powers move away from the origin (outward spiral).") :
+        r < 1 ? t3("Com que " + tex("r\\lt1") + ", les potències s'acosten a l'origen.", "Como " + tex("r\\lt1") + ", las potencias se acercan al origen.", "Since " + tex("r\\lt1") + ", the powers approach the origin.") :
+        t3("Amb " + tex("r=1") + " totes les potències són sobre la circumferència unitat (De Moivre).", "Con " + tex("r=1") + " todas las potencias están sobre la circunferencia unidad (De Moivre).", "With " + tex("r=1") + " all the powers lie on the unit circle (De Moivre).")) + "</small>";
+      info.innerHTML = s;
+    }
+    [Ri, Ai, Ni].forEach(function (x) { x.addEventListener("input", draw); }); onLang(draw);
+  }
+
+  /* ---------- 8. arrels n-èsimes ---------- */
+  function wRoots() {
+    var w = byId("w-roots"); if (!w) return;
+    var inp = $(w, "in"), Ni = $(w, "n"), nv = $(w, "nv"), info = w.querySelector(".info"), P = new Plane(w.querySelector("svg"), 3);
+    var CC = ["#3b82f6", "#16a34a", "#7c3aed", "#f97316", "#e11d48", "#0891b2", "#a16207", "#db2777"];
+    function draw() {
+      var z = parseC(inp.value), n = +Ni.value; nv.textContent = n;
+      inp.classList.toggle("bad", !z);
+      if (!z || modA(z) < 1e-12) { P.base(); info.innerHTML = t3("Escriu un complex no nul: <code>-8</code>, <code>27i</code>, <code>16_180</code>…", "Escribe un complejo no nulo: <code>-8</code>, <code>27i</code>, <code>16_180</code>…", "Type a non-zero number: <code>-8</code>, <code>27i</code>, <code>16_180</code>…"); return; }
+      var r = z.pol ? z.pol[0] : modA(z), a = z.pol ? z.pol[1] : argD(z), s = Math.pow(r, 1 / n), k, ws = [];
+      for (k = 0; k < n; k++) ws.push(polar(s, (a + 360 * k) / n));
+      P.setR(Math.max(1.5, Math.ceil(s * 1.25 * 2) / 2)); P.base();
+      P.circle(s);
+      if (n > 2) P.svg.appendChild(el("polygon", { "class": "tri", points: ws.map(function (q) { return P.X(q.re) + "," + P.Y(q.im); }).join(" ") }));
+      else P.seg(ws[0], ws[1], COL.k);
+      ws.forEach(function (q, k) { P.vec(q, CC[k], { w: 2 }); P.pt(q, CC[k], 5); P.lab(q, "w_" + k, CC[k], q.re >= -1e-9 ? 7 : -7, q.im >= -1e-9 ? -7 : 16, q.re >= -1e-9 ? "start" : "end"); });
+      var root = "\\sqrt[" + n + "]{" + polT(r, a) + "}", modn = isInt(s * 1000) ? numT(+s.toFixed(3)) : "\\sqrt[" + n + "]{" + numT(r) + "}";
+      var o = tex("z=" + (z.pol ? "" : cT(z.re, z.im) + "=") + polT(r, a), true);
+      o += tex(root + "=\\left(" + modn + "\\right)_{\\frac{" + angS(a) + "+360^\\circ k}{" + n + "}}", true);
+      o += "<div class=\"kvs\">" + ws.map(function (q, k) {
+        var ang = (a + 360 * k) / n, bin = cT(q.re, q.im), ex = !/\{,\}|\d\.\d/.test(bin);
+        return "<span>" + cdot(CC[k]) + " " + tex("k=" + k) + "</span><span>" + tex("w_" + k + "=" + polT(+s.toFixed(3), ang) + (ex ? "=" : "\\approx ") + (ex ? bin : cT(+q.re.toFixed(2), +q.im.toFixed(2)))) + "</span>";
+      }).join("") + "</div>";
+      o += "<small>" + t3("Les " + n + " arrels formen un " + (n === 2 ? "segment centrat en l'origen" : "polígon regular de " + n + " costats") + "; els arguments van de " + tex(numT(360 / n) + "^\\circ") + " en " + tex(numT(360 / n) + "^\\circ") + ".",
+        "Las " + n + " raíces forman un " + (n === 2 ? "segmento centrado en el origen" : "polígono regular de " + n + " lados") + "; los argumentos van de " + tex(numT(360 / n) + "^\\circ") + " en " + tex(numT(360 / n) + "^\\circ") + ".",
+        "The " + n + " roots form " + (n === 2 ? "a segment centred at the origin" : "a regular polygon with " + n + " sides") + "; consecutive arguments differ by " + tex(numT(360 / n) + "^\\circ") + ".") + "</small>";
+      info.innerHTML = o;
+    }
+    inp.addEventListener("input", draw); Ni.addEventListener("input", draw); onLang(draw);
+  }
+
+  /* ---------- autoavaluació ---------- */
+  function q3(va, es, en) { return { va: va, es: es == null ? va : es, en: en == null ? (es == null ? va : es) : en }; }
+  var QUIZ = [
+    { q: q3("$i^{35}$ val…", "$i^{35}$ vale…", "$i^{35}$ equals…"), o: [q3("$i$"), q3("$-1$"), q3("$-i$")], a: 2,
+      e: q3("$35=4\\cdot8+3$, així que $i^{35}=i^3=-i$.", "$35=4\\cdot8+3$, así que $i^{35}=i^3=-i$.", "$35=4\\cdot8+3$, so $i^{35}=i^3=-i$.") },
+    { q: q3("$\\sqrt{-49}$ és…", "$\\sqrt{-49}$ es…", "$\\sqrt{-49}$ is…"), o: [q3("$-7$"), q3("$7i$"), q3("$49i$")], a: 1, e: q3("$\\sqrt{-49}=\\sqrt{49}\\cdot\\sqrt{-1}=7i$.") },
+    { q: q3("El conjugat de $-3+4i$ és…", "El conjugado de $-3+4i$ es…", "The conjugate of $-3+4i$ is…"), o: [q3("$3-4i$"), q3("$-3-4i$"), q3("$3+4i$")], a: 1,
+      e: q3("Només canvia el signe de la part imaginària.", "Solo cambia el signo de la parte imaginaria.", "Only the sign of the imaginary part changes.") },
+    { q: q3("$(2+i)(2-i)$ val…", "$(2+i)(2-i)$ vale…", "$(2+i)(2-i)$ equals…"), o: [q3("$3$"), q3("$4-i$"), q3("$5$")], a: 2, e: q3("$z\\cdot\\overline z=a^2+b^2=4+1=5$.") },
+    { q: q3("$\\dfrac{1+i}{1-i}$ és igual a…", "$\\dfrac{1+i}{1-i}$ es igual a…", "$\\dfrac{1+i}{1-i}$ equals…"), o: [q3("$i$"), q3("$1$"), q3("$-i$")], a: 0, e: q3("$\\frac{(1+i)^2}{(1-i)(1+i)}=\\frac{2i}{2}=i$.") },
+    { q: q3("El mòdul de $6-8i$ és…", "El módulo de $6-8i$ es…", "The modulus of $6-8i$ is…"), o: [q3("$10$"), q3("$14$"), q3("$-2$")], a: 0, e: q3("$\\sqrt{36+64}=\\sqrt{100}=10$.") },
+    { q: q3("L'argument de $-1-i$ és…", "El argumento de $-1-i$ es…", "The argument of $-1-i$ is…"), o: [q3("$45^\\circ$"), q3("$135^\\circ$"), q3("$225^\\circ$")], a: 2,
+      e: q3("$\\text{tg}\\,\\alpha=1$ i el punt és del tercer quadrant: $45^\\circ+180^\\circ=225^\\circ$.", "$\\text{tg}\\,\\alpha=1$ y el punto es del tercer cuadrante: $45^\\circ+180^\\circ=225^\\circ$.", "$\\tan\\alpha=1$ and the point is in the third quadrant: $45^\\circ+180^\\circ=225^\\circ$.") },
+    { q: q3("$2_{90^\\circ}$ en forma binòmica és…", "$2_{90^\\circ}$ en forma binómica es…", "$2_{90^\\circ}$ in binomial form is…"), o: [q3("$2$"), q3("$2i$"), q3("$-2i$")], a: 1, e: q3("$2\\cos90^\\circ+2i\\sin90^\\circ=2i$.") },
+    { q: q3("$3_{50^\\circ}\\cdot2_{40^\\circ}$ és…", "$3_{50^\\circ}\\cdot2_{40^\\circ}$ es…", "$3_{50^\\circ}\\cdot2_{40^\\circ}$ is…"), o: [q3("$5_{90^\\circ}$"), q3("$6_{2000^\\circ}$"), q3("$6i$")], a: 2,
+      e: q3("Es multipliquen els mòduls i se sumen els arguments: $6_{90^\\circ}=6i$.", "Se multiplican los módulos y se suman los argumentos: $6_{90^\\circ}=6i$.", "Multiply the moduli and add the arguments: $6_{90^\\circ}=6i$.") },
+    { q: q3("$(1+i)^4$ val…", "$(1+i)^4$ vale…", "$(1+i)^4$ equals…"), o: [q3("$4$"), q3("$-4$"), q3("$4i$")], a: 1, e: q3("$(\\sqrt2_{\\,45^\\circ})^4=4_{180^\\circ}=-4$.") },
+    { q: q3("Multiplicar un complex per $i$ equival a…", "Multiplicar un complejo por $i$ equivale a…", "Multiplying a complex number by $i$ amounts to…"),
+      o: [q3("girar-lo $90^\\circ$ en sentit antihorari", "girarlo $90^\\circ$ en sentido antihorario", "rotating it $90^\\circ$ anticlockwise"), q3("fer-ne el conjugat", "hallar su conjugado", "taking its conjugate"), q3("duplicar-ne el mòdul", "duplicar su módulo", "doubling its modulus")], a: 0,
+      e: q3("$i=1_{90^\\circ}$: el mòdul no canvia i l'argument augmenta $90^\\circ$.", "$i=1_{90^\\circ}$: el módulo no cambia y el argumento aumenta $90^\\circ$.", "$i=1_{90^\\circ}$: the modulus stays the same and the argument increases by $90^\\circ$.") },
+    { q: q3("Quantes arrels cinquenes té un complex no nul?", "¿Cuántas raíces quintas tiene un complejo no nulo?", "How many fifth roots does a non-zero complex number have?"), o: [q3("1"), q3("2"), q3("5")], a: 2,
+      e: q3("Té exactament 5, que formen un pentàgon regular.", "Tiene exactamente 5, que forman un pentágono regular.", "Exactly 5, forming a regular pentagon.") },
+    { q: q3("Les solucions de $x^2+2x+5=0$ són…", "Las soluciones de $x^2+2x+5=0$ son…", "The solutions of $x^2+2x+5=0$ are…"), o: [q3("$-1\\pm2i$"), q3("$1\\pm2i$"), q3("$-2\\pm i$")], a: 0, e: q3("$x=\\frac{-2\\pm\\sqrt{-16}}{2}=\\frac{-2\\pm4i}{2}=-1\\pm2i$.") }
+  ];
+  var answers = {};
+  function wQuiz() {
+    var box = byId("quiz-box"), score = byId("quiz-score");
+    if (!box) return;
+    function render() {
+      box.innerHTML = ""; var ok = 0, done = 0;
+      QUIZ.forEach(function (q, i) {
+        var d = document.createElement("div"); d.className = "q";
+        d.innerHTML = '<p class="qt">' + (i + 1) + ". " + rt(q.q[lang]) + '</p><div class="opts"></div><div class="fb"></div>';
+        var opts = d.querySelector(".opts"), fb = d.querySelector(".fb");
+        q.o.forEach(function (o, j) {
+          var b = document.createElement("button"); b.type = "button"; b.innerHTML = rt(o[lang]);
+          if (answers[i] != null) { b.disabled = true; if (j === q.a) b.classList.add("right"); else if (j === answers[i]) b.classList.add("wrong"); }
+          b.addEventListener("click", function () { answers[i] = j; render(); });
+          opts.appendChild(b);
+        });
+        if (answers[i] != null) { done++; if (answers[i] === q.a) ok++; fb.innerHTML = "<strong>" + (answers[i] === q.a ? "✓ " + u("right") : "✗ " + u("wrong")) + "</strong> " + rt(q.e[lang]); }
+        box.appendChild(d);
+      });
+      score.textContent = done ? u("score") + ": " + ok + " / " + QUIZ.length : "";
+    }
+    byId("quiz-reset").addEventListener("click", function () { answers = {}; render(); });
+    onLang(render);
+  }
+
+  /* ---------- passos ---------- */
+  function wSteps() {
+    document.querySelectorAll(".steps").forEach(function (s) {
+      var steps = [].slice.call(s.children).filter(function (c) { return c.classList.contains("step"); });
+      if (steps.length < 2) return;
+      s.classList.add("js");
+      var shown = 1, ctl = document.createElement("div"); ctl.className = "steps-ctl";
+      var bn = document.createElement("button"), ba = document.createElement("button"), cnt = document.createElement("span");
+      bn.type = ba.type = "button"; bn.className = "btn primary"; ba.className = "btn"; cnt.className = "step-count";
+      ctl.appendChild(bn); ctl.appendChild(ba); ctl.appendChild(cnt); s.after(ctl);
+      function upd() {
+        steps.forEach(function (st, i) { st.classList.toggle("hidden", i >= shown); });
+        bn.textContent = u("next") + " →"; bn.disabled = shown >= steps.length;
+        ba.textContent = shown >= steps.length ? u("reset") : u("all");
+        cnt.textContent = u("step") + " " + shown + " " + u("of") + " " + steps.length;
+      }
+      bn.addEventListener("click", function () { if (shown < steps.length) { shown++; upd(); steps[shown - 1].scrollIntoView({ block: "nearest", behavior: "smooth" }); } });
+      ba.addEventListener("click", function () { shown = shown >= steps.length ? 1 : steps.length; upd(); });
+      onLang(upd);
+    });
+  }
+
+  /* ---------- índex, progrés i seccions estudiades ---------- */
+  function wNav() {
+    var links = [].slice.call(document.querySelectorAll("#toc-list a")), secs = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    var bar = byId("progress"), top = byId("to-top");
+    function onScroll() {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? h.scrollTop / max * 100 : 0) + "%";
+      top.classList.toggle("show", h.scrollTop > 800);
+      var y = window.scrollY + 140, idx = 0;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) idx = i; });
+      links.forEach(function (a, i) { a.classList.toggle("active", i === idx); });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+    var done = {}; try { done = JSON.parse(store(UNIT_KEY) || "{}") || {}; } catch (e) {}
+    document.querySelectorAll("section.unit[id^='s'] .sec-head").forEach(function (hd) {
+      var id = hd.parentNode.id, b = document.createElement("button"); b.type = "button"; b.className = "done-btn";
+      function upd() { b.setAttribute("aria-pressed", String(!!done[id])); b.textContent = (done[id] ? "✓ " + u("studied") : "○ " + u("mark")); }
+      b.addEventListener("click", function () { done[id] = !done[id]; store(UNIT_KEY, JSON.stringify(done)); upd(); meter(); });
+      hd.appendChild(b); onLang(upd);
+    });
+    function meter() {
+      var n = 0; links.forEach(function (a) { var id = a.getAttribute("href").slice(1); a.classList.toggle("done", !!done[id]); if (done[id]) n++; });
+      byId("meter").style.width = (n / NSEC * 100) + "%"; byId("meter-n").textContent = n;
+    }
+    meter();
+    var d = byId("toc-d"), mq = window.matchMedia("(max-width: 960px)");
+    d.open = !mq.matches;
+    if (mq.addEventListener) mq.addEventListener("change", function () { d.open = !mq.matches; });
+    links.forEach(function (a) { a.addEventListener("click", function () { if (window.matchMedia("(max-width: 960px)").matches) d.open = false; }); });
+  }
+
+  /* ---------- idioma i tema ---------- */
+  var ICON = {
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+  };
+  function curTheme() { var t = root.getAttribute("data-theme"); return t || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  function wChrome() {
+    var tb = byId("theme-btn");
+    function paintTheme() { tb.innerHTML = curTheme() === "dark" ? ICON.sun : ICON.moon; tb.setAttribute("aria-label", u("theme")); }
+    tb.addEventListener("click", function () { var n = curTheme() === "dark" ? "light" : "dark"; root.setAttribute("data-theme", n); store("theme", n); paintTheme(); });
+    var btns = document.querySelectorAll("[data-setlang]");
+    function paintLang() { btns.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.setlang === lang)); }); }
+    btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.setlang); }); });
+    onLang(function () { paintTheme(); paintLang(); });
+  }
+  var TITLES = { va: "Nombres complexos · FentMates", es: "Números complejos · FentMates", en: "Complex numbers · FentMates" };
+  function setLang(l) {
+    if (LANGS.indexOf(l) < 0) return;
+    lang = l; root.setAttribute("data-lang", l); root.lang = HTML_LANG[l]; document.title = TITLES[l]; store("lang", l);
+    try { var url = new URL(location.href); if (url.searchParams.has("lang")) { url.searchParams.set("lang", l); history.replaceState(null, "", url); } } catch (e) {}
+    refreshers.forEach(function (fn) { fn(); });
+  }
+
+  function init() {
+    document.title = TITLES[lang];
+    var Dl = [{ left: "\\[", right: "\\]", display: true }, { left: "\\(", right: "\\)", display: false }];
+    if (window.renderMathInElement) {
+      window.renderMathInElement(document.body, { delimiters: Dl, ignoredClasses: ["widget"], throwOnError: false });
+      document.querySelectorAll(".widget .wt, .widget label").forEach(function (e) { window.renderMathInElement(e, { delimiters: Dl, throwOnError: false }); });
+    }
+    [wChrome, wSteps, wNav, wIpow, wPlane, wOps, wEq2, wPolar, wMul, wPow, wRoots, wQuiz].forEach(function (fn) { try { fn(); } catch (e) { if (window.console) console.error(fn.name, e); } });
+    window.FMC = { parseC: parseC, cT: cT, numT: numT, polT: polT };
+  }
+  if (document.readyState === "complete") init(); else window.addEventListener("load", init);
+})();
+</script>
+</body>
+</html>

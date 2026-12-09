@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-minimal,es-noshorthands]{babel}
+\usepackage{lmodern}
+\linespread{1.22}
+\usepackage[a4paper,top=2.4cm,bottom=2.2cm,left=1.5cm,right=1.5cm,headheight=1.1cm,headsep=0.5cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb,cancel}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\usepackage{fontawesome5}
+\usepackage{ccicons}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Apuntes de teoría. Números complejos. 1.º de Bachillerato MI},pdfsubject={Matemáticas I},pdfkeywords={números complejos, unidad imaginaria, forma binómica, conjugado, plano complejo, módulo, argumento, forma polar, forma trigonométrica, fórmula de De Moivre, raíces}}
+
+% colors de la web (FentMates, bloque de Aritmética: amarillo; es manté el nom fmgreen dels apunts de les altres unitats)
+\definecolor{fmnavy}{HTML}{1B2748}
+\definecolor{fmgreen}{HTML}{C99A2E}
+\definecolor{fmgreenl}{HTML}{E6B84A}
+\definecolor{fmyellow}{HTML}{FFC94D}
+\definecolor{fmgold}{HTML}{E9A919}
+\definecolor{fmaccent}{HTML}{FF7A50}
+\definecolor{fmteal}{HTML}{2BB3A3}
+\definecolor{fmdef}{HTML}{1D4F73}\definecolor{fmdefbg}{HTML}{EEF4F9}
+\definecolor{fmprop}{HTML}{3B4252}\definecolor{fmpropbg}{HTML}{F3F4F7}
+\definecolor{fmex}{HTML}{A3203A}\definecolor{fmexbg}{HTML}{FBF0F2}
+\definecolor{fmmuted}{HTML}{5D6685}\definecolor{fmball0}{HTML}{E2483D}\definecolor{fmball1}{HTML}{2F6FD6}
+\definecolor{fmsurface}{HTML}{EEF1F8}
+\definecolor{fmA}{HTML}{3B82F6}\definecolor{fmB}{HTML}{F97316}\definecolor{fmR}{HTML}{E11D48}\definecolor{fmK}{HTML}{16A34A}\definecolor{fmV}{HTML}{7C3AED}
+
+% blocs que no es poden partir: es mesuren i es reserva exactament el seu espai (amb el títol o la capçalera del requadre)
+\newsavebox{\fmkb}
+\newcommand{\fmmeasure}[2]{\setbox\fmkb=\vbox{\hsize=\dimexpr\linewidth-#1\relax\linewidth=\hsize #2}}
+\newcommand{\fmblock}[1]{\fmmeasure{0pt}{#1}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb\relax}#1}
+\newcommand{\fmheadblock}[2]{\fmmeasure{0pt}{#2}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb+2.2cm\relax}#1#2}
+\newcommand{\fmboxneed}[1]{\fmmeasure{9mm}{#1}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb+1.6cm\relax}}
+\newif\iffmstack\newif\iffmfit
+\newcommand{\fmfits}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\ht\fmkb+\dp\fmkb+#1\relax\global\fmfitfalse\else\global\fmfittrue\fi}
+\newcommand{\fmtwo}[2]{\fmmeasure{0pt}{#1}\fmfits{0pt}\iffmfit #1\else #2\fi}
+\newcommand{\fmheadtwo}[3]{\fmmeasure{0pt}{#2}\fmfits{2.2cm}\iffmfit #1#2\else\Needspace{\dimexpr1.6cm+7\baselineskip\relax}#1#3\fi}
+\newcommand{\fmtwoin}[2]{\iffmstack #2\else #1\fi}
+\newcommand{\fmboxneedalt}[1]{\fmmeasure{9mm}{#1}\fmfits{1.6cm}\iffmfit\global\fmstackfalse\else\global\fmstacktrue\Needspace{8\baselineskip}\fi}
+\newcommand{\fmheadboxalt}[2]{\fmmeasure{9mm}{#2}\fmfits{3.4cm}\iffmfit\global\fmstackfalse\else\global\fmstacktrue\Needspace{\dimexpr2.6cm+6\baselineskip\relax}\fi#1}
+\newcommand{\fmheadbox}[2]{\fmmeasure{9mm}{#2}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb+3.4cm\relax}#1}
+\newcommand{\lt}{<}\newcommand{\gt}{>}
+% fórmula en línia que no es parteix mai; si no cap en una línia, es posa centrada
+% fórmula en línia; si ocupa més del 80 % de la línia, va centrada (amb la puntuació que la segueix)
+\makeatletter
+\newcommand{\fmm}[1]{\setbox0=\hbox{$#1$}\ifdim\wd0>0.8\linewidth\def\fmmnext{\fmmdisp{#1}}\else\def\fmmnext{\mbox{\box0}}\fi\fmmnext}
+\def\fmmdisp#1{\@ifnextchar.{\fmmdispp{#1}}{\@ifnextchar,{\fmmdispc{#1}}{\@ifnextchar;{\fmmdisps{#1}}{\fmdisp{#1}}}}}
+\def\fmmdispp#1.{\fmdisp{#1\,.}}\def\fmmdispc#1,{\fmdisp{#1\,,}}\def\fmmdisps#1;{\fmdisp{#1\,;}}
+\makeatother
+% fórmula centrada; si és més ampla que la línia, s'encongeix fins que hi cap
+\newcommand{\fmdisp}[1]{\[\setbox2=\hbox{$\displaystyle #1$}\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\box2}\else\box2\fi\]}
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{2225}{\ensuremath{\parallel}}\DeclareUnicodeCharacter{22A5}{\ensuremath{\perp}}\DeclareUnicodeCharacter{2226}{\ensuremath{\nparallel}}
+\DeclareUnicodeCharacter{207A}{\ensuremath{^{+}}}\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt}
+\setlength{\lineskip}{5pt}\setlength{\lineskiplimit}{5pt}  % més aire al voltant de les fraccions en línia
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=4pt,topsep=4pt}
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}{\color{fmnavy}\Large\bfseries}{\colorbox{fmdef}{\color{white}\strut\ \thesection\ }}{0.6em}{}[{\color{fmdef}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat*{\subsection}{\color{fmgreen}\large\bfseries}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{0pt}
+\allowdisplaybreaks
+
+% dibuix de la targeta de la unitat a la web (illustrations.js), en blanc
+\newcommand{\fmcard}{\begin{tikzpicture}[x=0.062cm,y=-0.062cm,white,line width=3.2pt,line cap=round]
+  \begin{scope}[transparency group,opacity=0.15]
+  \draw (14,84)--(214,84) (204,77)--(215,84)--(204,91);
+  \draw (70,114)--(70,8) (63,18)--(70,7)--(77,18);
+  \draw[line width=2.4pt,dash pattern=on 6pt off 6pt] (166,24)--(166,84) (70,24)--(166,24);
+  \draw[line width=3.6pt] (70,84)--(166,24);
+  \fill (166,24) circle (6.5);
+  \draw[line width=2.4pt] (106,84) arc[start angle=0,end angle=32,radius=36];
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{22}{22}\selectfont] at (176,30) {$z$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{17}{17}\selectfont] at (112,78) {$\alpha$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{20}{20}\selectfont] at (122,112) {$a+bi$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{18}{18}\selectfont] at (78,22) {$i$};
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\fmbrand}{\raisebox{-0.25\height}{\includegraphics[height=0.5cm]{logo-fentmates.pdf}}}
+
+% capçalera i peu
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\fmbrand}
+\fancyhead[R]{\small\color{fmmuted}1.º Bachillerato MI · Números complejos}
+\fancyfoot[L]{\scriptsize\color{fmmuted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ FentMates · fentmates.org · CC BY-NC-SA 4.0}
+\fancyfoot[R]{\small\color{fmmuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\color{fmmuted!40}\hrule height \headrulewidth}
+\fancypagestyle{primera}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\scriptsize\color{fmmuted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ FentMates · fentmates.org · CC BY-NC-SA 4.0}
+  \fancyfoot[R]{\small\color{fmmuted}\thepage}}
+
+% caixes (mateixos colors que la web)
+% quan una caixa es parteix entre dues pàgines, la vora del tall és discontínua
+\tcbset{fmbase/.style={enhanced,breakable,arc=3mm,boxrule=1pt,left=3.5mm,right=3.5mm,top=2mm,bottom=2.5mm,before skip=10pt,after skip=10pt,fonttitle=\bfseries,
+  frame style={fill=tcbcolframe},
+  overlay first={\fill[tcbcolback] ([xshift=1pt]frame.south west) rectangle ([xshift=-1pt,yshift=1.2pt]frame.south east);
+    \draw[tcbcolframe,line width=1pt,dash pattern=on 5pt off 3pt] (frame.south west)--(frame.south east);},
+  overlay middle={\fill[tcbcolback] ([xshift=1pt]frame.south west) rectangle ([xshift=-1pt,yshift=1.2pt]frame.south east);
+    \fill[tcbcolback] ([xshift=1pt]frame.north west) rectangle ([xshift=-1pt,yshift=-1.2pt]frame.north east);
+    \draw[tcbcolframe,line width=1pt,dash pattern=on 5pt off 3pt] (frame.south west)--(frame.south east) (frame.north west)--(frame.north east);},
+  overlay last={\fill[tcbcolback] ([xshift=1pt]frame.north west) rectangle ([xshift=-1pt,yshift=-1.2pt]frame.north east);
+    \draw[tcbcolframe,line width=1pt,dash pattern=on 5pt off 3pt] (frame.north west)--(frame.north east);}}}
+\newtcolorbox{fmdef}[1]{fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={#1}}
+\newtcolorbox{fmprop}[1]{fmbase,colback=fmpropbg,colframe=fmprop,coltitle=white,title={#1},halign title=center}
+\newtcolorbox{fmex}[1]{fmbase,before upper=\raggedright,colback=fmexbg,colframe=fmex,colbacktitle=fmexbg,coltitle=fmex,title={\faPencil*\ #1},
+  titlerule=0.4pt,titlerule style={fmex!40,dashed}}
+\newtcolorbox{fmwarn}[1]{fmbase,colback=fmsf!6,colframe=fmsf,coltitle=white,title={#1}}
+\newtcolorbox{fmnote}[1][]{enhanced,breakable,colback=white,colframe=white,borderline west={3pt}{0pt}{fmaccent},arc=0pt,left=3mm,right=2mm,top=1mm,bottom=1mm,before skip=6pt,after skip=6pt,before upper=\raggedright,#1}
+\newcommand{\fmkey}[1]{\colorbox{fmyellow!45}{\strut #1}}
+\newcommand{\fmuline}[1]{\textbf{\color{fmaccent}#1}}
+\definecolor{fmok}{HTML}{15803D}\definecolor{fmev}{HTML}{2563EB}\definecolor{fmsf}{HTML}{C2410C}\definecolor{fmsi}{HTML}{7C3AED}\definecolor{fmas}{HTML}{A3203A}
+\newcommand{\fmbadge}[2]{\tcbox[on line,colback=#1,colframe=#1,arc=2mm,boxsep=0pt,left=4pt,right=4pt,top=1.5pt,bottom=1.5pt]{\color{white}\footnotesize\bfseries #2}}
+\newcommand{\fmchip}[1]{\tcbox[on line,colback=fmsf!10,colframe=fmsf!50,arc=2mm,boxsep=1pt,left=4pt,right=4pt]{#1}}
+\newcommand{\fmlevel}[2]{\tcbox[on line,colback=white,colframe=fmmuted!40,arc=2mm,boxsep=2pt,halign=center]{\begin{tabular}{c}{\scriptsize\color{fmmuted}\MakeUppercase{#1}}\\#2\end{tabular}}}
+% gràfiques
+\pgfplotsset{fmaxis/.style={axis lines=middle,grid=major,grid style={fmmuted!15},axis line style={fmmuted,-latex},
+  tick label style={font=\scriptsize,color=fmmuted},clip=true,unbounded coords=jump,restrict y to domain=-200:200,
+  every axis plot/.append style={line join=round}},
+  fmcurve/.style={fmaccent,line width=1.6pt,smooth}}
+\tikzset{fmasy/.style={fmmuted,dashed,line width=0.9pt},fmguide/.style={fmaccent,dotted,line width=0.8pt},
+  fmdot/.style={circle,fill=fmaccent,inner sep=0pt,minimum size=5pt},fmopen/.style={circle,draw=fmaccent,fill=white,line width=1pt,inner sep=0pt,minimum size=5pt}}
+\newcommand{\fmpau}[1]{\tcbox[on line,colback=fmnavy,colframe=fmnavy,arc=2mm,boxsep=0pt,left=4pt,right=4pt,top=1.5pt,bottom=1.5pt]{\color{white}\scriptsize\bfseries\MakeUppercase{#1}}\ }
+
+\begin{document}
+\thispagestyle{primera}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[fmgreen] (current page.north west) rectangle ([yshift=-10.1cm]current page.north east);
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-10.1cm]current page.north east);
+    \node[anchor=north west,inner sep=0pt] at ([xshift=6.6cm,yshift=-1.3cm]current page.north west) {\fmcard};
+  \end{scope}
+  \node[anchor=north west,inner sep=0pt] at ([xshift=1.5cm,yshift=-1.1cm]current page.north west) {\tcbox[colback=white,colframe=white,arc=2.5mm,boxsep=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt]{\includegraphics[height=0.75cm]{logo-fentmates.pdf}}};
+\end{tikzpicture}
+\vspace*{0.55cm}
+\tcbox[colback=white!15!fmgreen,colframe=white!15!fmgreen,arc=2.5mm,boxsep=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt]{\color{white}\small\bfseries Apuntes de teoría · 1.º Bachillerato · Matemáticas I}
+
+\vspace{4pt}
+{\raggedright\color{white}\fontsize{25}{30}\selectfont\bfseries Números complejos\par}
+\vspace{6pt}
+\begin{minipage}{\linewidth}\color{white!88!fmgreen}\small Teoría y ejemplos resueltos paso a paso: la unidad imaginaria y sus potencias, la forma binómica, el conjugado y la representación en el plano complejo, las operaciones en forma binómica y las ecuaciones de segundo grado con soluciones complejas, el módulo y el argumento (forma polar y trigonométrica), el producto, el cociente y las potencias en forma polar (fórmula de De Moivre) y las raíces \fmm{n}-ésimas.\end{minipage}\par
+% l'índex comença sempre a la mateixa altura, per davall de la franja (com en les unitats 5-10)
+\vspace*{\dimexpr 8.6cm-\pagetotal\relax}
+
+\begin{tcolorbox}[colback=fmsurface,colframe=fmsurface,arc=3mm,left=4mm,right=4mm,top=2mm,bottom=2mm]
+\small\textbf{Índice}\par\smallskip
+\begin{minipage}[t]{0.49\linewidth}\small \mbox{\hyperlink{sec1}{\textbf{\color{fmgreen}1}\ \ La unidad imaginaria}}\\[3pt]
+\hyperlink{sec2}{\textbf{\color{fmgreen}2}\ \ Forma binómica y representación gráfica}\\[3pt]
+\mbox{\hyperlink{sec3}{\textbf{\color{fmgreen}3}\ \ Operaciones en forma binómica}}\\[3pt]\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\small \mbox{\hyperlink{sec4}{\textbf{\color{fmgreen}4}\ \ Forma polar y forma trigonométrica}}\\[3pt]
+\hyperlink{sec5}{\textbf{\color{fmgreen}5}\ \ Producto, cociente y potencias en forma polar}\\[3pt]
+\mbox{\hyperlink{sec6}{\textbf{\color{fmgreen}6}\ \ Raíces de números complejos}}\\[3pt]\end{minipage}
+\end{tcolorbox}
+
+\Needspace{8\baselineskip}
+\section{La unidad imaginaria}\hypertarget{sec1}{}
+
+La ecuación \fmm{x^2+1=0} no tiene solución real: el cuadrado de un número real nunca es negativo. Igual que en su momento pasamos de los naturales a los enteros (para poder restar) o de los racionales a los reales (para calcular \fmm{\sqrt2}), ahora ampliamos los números reales con un número nuevo que permite calcular raíces cuadradas de números negativos.
+
+\Needspace{5\baselineskip}
+\begin{fmdef}{Definición: unidad imaginaria}
+La \textbf{unidad imaginaria} es el número \fmm{i} que cumple
+
+\fmdisp{i^2=-1\qquad\Longleftrightarrow\qquad i=\sqrt{-1}}
+
+Con \fmm{i} ya podemos escribir la raíz cuadrada de cualquier número negativo: si \fmm{a\gt0}, \fmm{\ \sqrt{-a}=\sqrt{a}\cdot\sqrt{-1}=\sqrt a\, i}. Por ejemplo, \fmm{\sqrt{-9}=3i} y \fmm{\sqrt{-5}=\sqrt5\,i}. Los números de la forma \fmm{bi} (con \fmm{b} real y \fmm{b\ne0}) se llaman \textbf{imaginarios puros}.
+\end{fmdef}
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Las potencias de \fmm{i} se repiten cada cuatro:
+
+\fmdisp{i^0=1,\qquad i^1=i,\qquad i^2=-1}
+
+\fmdisp{i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1}
+
+Para calcular \fmm{i^n}, dividimos \fmm{n} entre 4: si \fmm{n=4q+r} (con \fmm{0\le r\le3}), entonces
+
+\fmdisp{i^n=(i^4)^q\cdot i^r=i^r}
+
+Solo cuenta el \textbf{resto} de dividir el exponente entre 4.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/e1a1971a00ff.pdf}\par}\par\smallskip{\centering\footnotesize Cada vez que multiplicamos por \fmm{i} avanzamos un cuarto de vuelta.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmprop}{Potencias de $i$}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Las potencias de \fmm{i} se repiten cada cuatro:
+
+\fmdisp{i^0=1,\qquad i^1=i,\qquad i^2=-1}
+
+\fmdisp{i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1}
+
+Para calcular \fmm{i^n}, dividimos \fmm{n} entre 4: si \fmm{n=4q+r} (con \fmm{0\le r\le3}), entonces
+
+\fmdisp{i^n=(i^4)^q\cdot i^r=i^r}
+
+Solo cuenta el \textbf{resto} de dividir el exponente entre 4.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/e1a1971a00ff.pdf}\par}\par\smallskip{\centering\footnotesize Cada vez que multiplicamos por \fmm{i} avanzamos un cuarto de vuelta.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Las potencias de \fmm{i} se repiten cada cuatro:
+
+\fmdisp{i^0=1,\qquad i^1=i,\qquad i^2=-1,\qquad i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1}
+
+Para calcular \fmm{i^n}, dividimos \fmm{n} entre 4: si \fmm{n=4q+r} (con \fmm{0\le r\le3}), entonces
+
+\fmdisp{i^n=(i^4)^q\cdot i^r=i^r}
+
+Solo cuenta el \textbf{resto} de dividir el exponente entre 4.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/e1a1971a00ff.pdf}\par}\par\smallskip{\centering\footnotesize Cada vez que multiplicamos por \fmm{i} avanzamos un cuarto de vuelta.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+\end{fmprop}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Ejemplo resuelto}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Resuelve la ecuación \fmm{x^2+9=0}.
+
+\fmm{x^2=-9\ \Rightarrow\ x=\pm\sqrt{-9}=\pm\sqrt9\cdot\sqrt{-1}=\pm3i}
+
+Comprobación: \fmm{\ (3i)^2+9=9i^2+9=-9+9=0} y también \fmm{(-3i)^2+9=0}.
+\item Calcula \fmm{i^{27}}, \fmm{i^{100}} e \fmm{i^{-1}}.
+
+\fmm{27=4\cdot6+3\ \Rightarrow\ i^{27}=i^3=-i}
+
+\fmm{100=4\cdot25+0\ \Rightarrow\ i^{100}=i^0=1}
+
+\fmm{i^{-1}=\dfrac1i=\dfrac{i}{i\cdot i}=\dfrac{i}{-1}=-i}. También con la regla: \fmm{-1=4\cdot(-1)+3}, e \fmm{i^3=-i}.
+\end{enumerate}
+
+\begin{fmnote}\fmuline{Cuidado}: la propiedad \fmm{\sqrt a\cdot\sqrt b=\sqrt{ab}} solo vale si \fmm{a,b\ge0}. Por ejemplo, \fmm{\sqrt{-4}\cdot\sqrt{-9}=2i\cdot3i=6i^2=-6}, y no \fmm{\sqrt{36}=6}. Antes de operar, escribe siempre las raíces de números negativos con \fmm{i}.\end{fmnote}
+\end{fmex}
+
+\Needspace{5.7cm}
+\section{Forma binómica y representación gráfica}\hypertarget{sec2}{}
+\begin{fmdef}{Definición: número complejo}
+Un \textbf{número complejo} es una expresión de la forma
+
+\fmdisp{z=a+bi\qquad(a,\,b\in\mathbb R)}
+
+Esta es la \textbf{forma binómica}. El número \fmm{a=\text{Re}(z)} es la \textbf{parte real} y \fmm{b=\text{Im}(z)} es la \textbf{parte imaginaria} (sin la \fmm{i}). El conjunto de todos los números complejos se escribe \fmm{\mathbb C}.
+
+\begin{itemize}
+\item Si \fmm{b=0}, \fmm{z=a} es un \textbf{número real}: los reales son complejos con parte imaginaria nula, \fmm{\ \mathbb R\subset\mathbb C}.
+\item Si \fmm{a=0} y \fmm{b\ne0}, \fmm{z=bi} es un \textbf{imaginario puro}.
+\end{itemize}
+
+\textbf{Igualdad}: dos complejos son iguales si tienen iguales la parte real y la parte imaginaria:
+
+\fmdisp{a+bi=c+di\iff a=c\ \text{ y }\ b=d}
+
+\end{fmdef}
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Para \fmm{z=a+bi}:
+
+\begin{itemize}
+\item El \textbf{opuesto} es \fmm{\ -z=-a-bi}.
+\item El \textbf{conjugado} es \fmm{\ \overline z=a-bi} (cambia el signo de la parte imaginaria).
+\end{itemize}
+
+Cada complejo \fmm{z=a+bi} se representa en el \textbf{plano complejo} (o plano de Gauss) por el punto \fmm{(a,b)}, llamado \textbf{afijo} de \fmm{z}, o por el vector que va del origen a ese punto. El eje horizontal es el \textbf{eje real} y el vertical, el \textbf{eje imaginario}.
+
+El conjugado es el simétrico respecto del eje real y el opuesto, el simétrico respecto del origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ad5e11ad943b.pdf}\par}\par\smallskip{\centering\footnotesize Un complejo, su conjugado y su opuesto.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmdef}{Opuesto, conjugado y representación en el plano}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Para \fmm{z=a+bi}:
+
+\begin{itemize}
+\item El \textbf{opuesto} es \fmm{\ -z=-a-bi}.
+\item El \textbf{conjugado} es \fmm{\ \overline z=a-bi} (cambia el signo de la parte imaginaria).
+\end{itemize}
+
+Cada complejo \fmm{z=a+bi} se representa en el \textbf{plano complejo} (o plano de Gauss) por el punto \fmm{(a,b)}, llamado \textbf{afijo} de \fmm{z}, o por el vector que va del origen a ese punto. El eje horizontal es el \textbf{eje real} y el vertical, el \textbf{eje imaginario}.
+
+El conjugado es el simétrico respecto del eje real y el opuesto, el simétrico respecto del origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ad5e11ad943b.pdf}\par}\par\smallskip{\centering\footnotesize Un complejo, su conjugado y su opuesto.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Para \fmm{z=a+bi}:
+
+\begin{itemize}
+\item El \textbf{opuesto} es \fmm{\ -z=-a-bi}.
+\item El \textbf{conjugado} es \fmm{\ \overline z=a-bi} (cambia el signo de la parte imaginaria).
+\end{itemize}
+
+Cada complejo \fmm{z=a+bi} se representa en el \textbf{plano complejo} (o plano de Gauss) por el punto \fmm{(a,b)}, llamado \textbf{afijo} de \fmm{z}, o por el vector que va del origen a ese punto. El eje horizontal es el \textbf{eje real} y el vertical, el \textbf{eje imaginario}.
+
+El conjugado es el simétrico respecto del eje real y el opuesto, el simétrico respecto del origen.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ad5e11ad943b.pdf}\par}\par\smallskip{\centering\footnotesize Un complejo, su conjugado y su opuesto.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+\end{fmdef}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Ejemplo resuelto}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Halla \fmm{x} e \fmm{y} reales para que \fmm{(2x-1)+(y+3)\,i=5-i}.
+
+Igualamos las partes reales y las partes imaginarias: \fmm{\ 2x-1=5\ } y \fmm{\ y+3=-1}.
+
+\fmm{x=3,\quad y=-4}
+\item ¿Para qué valor de \fmm{k} el complejo \fmm{z=(k-3)+(k+1)\,i} es real? ¿E imaginario puro?
+
+Real: la parte imaginaria tiene que ser 0: \fmm{\ k+1=0\Rightarrow k=-1}, y entonces \fmm{z=-4}.
+
+Imaginario puro: parte real 0 y parte imaginaria no nula: \fmm{\ k-3=0\Rightarrow k=3}, y entonces \fmm{z=4i}.
+\newpage
+\item Para \fmm{z=-2+3i}, escribe \fmm{\overline z}, \fmm{-z} y \fmm{-\overline z}.
+
+\fmm{\overline z=-2-3i,\qquad -z=2-3i,\qquad -\overline z=2+3i} (el simétrico de \fmm{z} respecto del eje imaginario).
+\end{enumerate}
+\end{fmex}
+
+\Needspace{8\baselineskip}
+\section{Operaciones en forma binómica}\hypertarget{sec3}{}
+
+Operamos con los complejos como con polinomios en \fmm{i}, teniendo en cuenta que \fmm{i^2=-1}.
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{Suma y resta}: se suman (o restan) las partes reales y las partes imaginarias.
+
+\fmdisp{(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i}
+
+Gráficamente, la suma es la diagonal del paralelogramo que forman los dos vectores.
+
+\textbf{Producto}: se multiplica término a término y se sustituye \fmm{i^2=-1}.
+
+\fmdisp{(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ce235aba56c1.pdf}\par}\par\smallskip{\centering\footnotesize La suma de complejos es la suma de vectores.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmprop}{Suma, resta y producto}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{Suma y resta}: se suman (o restan) las partes reales y las partes imaginarias.
+
+\fmdisp{(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i}
+
+Gráficamente, la suma es la diagonal del paralelogramo que forman los dos vectores.
+
+\textbf{Producto}: se multiplica término a término y se sustituye \fmm{i^2=-1}.
+
+\fmdisp{(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ce235aba56c1.pdf}\par}\par\smallskip{\centering\footnotesize La suma de complejos es la suma de vectores.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+\textbf{Suma y resta}: se suman (o restan) las partes reales y las partes imaginarias.
+
+\fmdisp{(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i}
+
+Gráficamente, la suma es la diagonal del paralelogramo que forman los dos vectores.
+
+\textbf{Producto}: se multiplica término a término y se sustituye \fmm{i^2=-1}.
+
+\fmdisp{(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i}
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ce235aba56c1.pdf}\par}\par\smallskip{\centering\footnotesize La suma de complejos es la suma de vectores.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+
+Un complejo por su conjugado da siempre un número \textbf{real} y positivo (si \fmm{z\ne0}):
+
+\fmdisp{z\cdot\overline z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2}
+
+\end{fmprop}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmprop}{Cociente}
+Para dividir, multiplicamos el numerador y el denominador por el \textbf{conjugado del denominador}: así el denominador se convierte en un número real.
+
+\fmdisp{\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{(c+di)(c-di)}=\frac{(ac+bd)+(bc-ad)\,i}{c^2+d^2}}
+
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Ejemplo resuelto: operaciones}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Calcula \fmm{(3+2i)+(1-5i)}, \fmm{(3+2i)-(1-5i)} y \fmm{(3+2i)(1-5i)}.
+
+\fmm{(3+2i)+(1-5i)=4-3i,\qquad (3+2i)-(1-5i)=2+7i}
+
+\fmm{(3+2i)(1-5i)=3-15i+2i-10i^2=3-13i+10=13-13i}
+\item Calcula \fmm{(2-3i)^2} y \fmm{(4+3i)(4-3i)}.
+
+Con la identidad notable: \fmm{\ (2-3i)^2=4-12i+9i^2=4-12i-9=-5-12i}
+
+\fmm{(4+3i)(4-3i)=4^2+3^2=25} (un complejo por su conjugado).
+\newpage
+\item Calcula \fmm{\dfrac{2+3i}{1-i}} y \fmm{\dfrac{5}{i}}.
+
+\fmm{\dfrac{2+3i}{1-i}=\dfrac{(2+3i)(1+i)}{(1-i)(1+i)}=\dfrac{2+2i+3i+3i^2}{1+1}=\dfrac{-1+5i}{2}=-\dfrac12+\dfrac52\,i}
+
+\fmm{\dfrac5i=\dfrac{5\cdot(-i)}{i\cdot(-i)}=\dfrac{-5i}{1}=-5i}
+\end{enumerate}
+\end{fmex}
+
+\Needspace{5\baselineskip}
+\begin{fmprop}{Ecuaciones de segundo grado}
+Si el discriminante \fmm{\Delta=b^2-4ac} de una ecuación \fmm{ax^2+bx+c=0} es negativo, la ecuación no tiene soluciones reales, pero sí dos soluciones complejas \textbf{conjugadas}:
+
+\fmdisp{x=\frac{-b\pm\sqrt{\Delta}}{2a}=\frac{-b\pm\sqrt{-\Delta}\;i}{2a}}
+
+En general, si un polinomio tiene coeficientes reales y \fmm{z} es una raíz, \fmm{\overline z} también lo es. En \fmm{\mathbb C}, todo polinomio de grado \fmm{n} tiene exactamente \fmm{n} raíces (contando su multiplicidad): es el \textbf{teorema fundamental del álgebra}.
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Ejemplo resuelto: ecuaciones}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Resuelve \fmm{x^2-4x+13=0}.
+
+\fmm{x=\dfrac{4\pm\sqrt{16-52}}{2}=\dfrac{4\pm\sqrt{-36}}{2}=\dfrac{4\pm6i}{2}=2\pm3i}
+
+Comprobación: la suma de las raíces es \fmm{4=-\frac ba} y el producto, \fmm{(2+3i)(2-3i)=13=\frac ca}.
+\item Escribe una ecuación de segundo grado con coeficientes reales que tenga por solución \fmm{1+2i}.
+
+La otra solución es la conjugada, \fmm{1-2i}. Suma: \fmm{S=2}; producto: \fmm{P=1+4=5}.
+
+\fmm{x^2-Sx+P=0\ \Rightarrow\ x^2-2x+5=0}
+\end{enumerate}
+\end{fmex}
+
+\Needspace{8\baselineskip}
+\section{Forma polar y forma trigonométrica}\hypertarget{sec4}{}
+
+Un punto del plano también queda determinado por la distancia al origen y el ángulo que forma con el eje real positivo. Esta manera de describir los complejos hace muy fáciles el producto, las potencias y las raíces.
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Para \fmm{z=a+bi\ne0}:
+
+\begin{itemize}
+\item El \textbf{módulo} es la longitud del vector: \fmm{\ r=|z|=\sqrt{a^2+b^2}}.
+\item El \textbf{argumento} es el ángulo \fmm{\alpha=\arg(z)} que forma el vector con el eje real positivo: \fmm{\ \text{tg}\,\alpha=\dfrac ba}, con \fmm{\alpha} en el cuadrante del punto \fmm{(a,b)}.
+\end{itemize}
+
+La \textbf{forma polar} es \fmm{z=r_\alpha}. Como \fmm{a=r\cos\alpha} y \fmm{b=r\sin\alpha}, también se puede escribir en \textbf{forma trigonométrica}:
+
+\fmdisp{z=r_\alpha=r\,(\cos\alpha+i\sin\alpha)}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/5b16e99b91a0.pdf}\par}\par\smallskip{\centering\footnotesize El módulo es la distancia al origen; el argumento, el ángulo.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmdef}{Definición: módulo y argumento}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Para \fmm{z=a+bi\ne0}:
+
+\begin{itemize}
+\item El \textbf{módulo} es la longitud del vector: \fmm{\ r=|z|=\sqrt{a^2+b^2}}.
+\item El \textbf{argumento} es el ángulo \fmm{\alpha=\arg(z)} que forma el vector con el eje real positivo: \fmm{\ \text{tg}\,\alpha=\dfrac ba}, con \fmm{\alpha} en el cuadrante del punto \fmm{(a,b)}.
+\end{itemize}
+
+La \textbf{forma polar} es \fmm{z=r_\alpha}. Como \fmm{a=r\cos\alpha} y \fmm{b=r\sin\alpha}, también se puede escribir en \textbf{forma trigonométrica}:
+
+\fmdisp{z=r_\alpha=r\,(\cos\alpha+i\sin\alpha)}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/5b16e99b91a0.pdf}\par}\par\smallskip{\centering\footnotesize El módulo es la distancia al origen; el argumento, el ángulo.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Para \fmm{z=a+bi\ne0}:
+
+\begin{itemize}
+\item El \textbf{módulo} es la longitud del vector: \fmm{\ r=|z|=\sqrt{a^2+b^2}}.
+\item El \textbf{argumento} es el ángulo \fmm{\alpha=\arg(z)} que forma el vector con el eje real positivo: \fmm{\ \text{tg}\,\alpha=\dfrac ba}, con \fmm{\alpha} en el cuadrante del punto \fmm{(a,b)}.
+\end{itemize}
+
+La \textbf{forma polar} es \fmm{z=r_\alpha}. Como \fmm{a=r\cos\alpha} y \fmm{b=r\sin\alpha}, también se puede escribir en \textbf{forma trigonométrica}:
+
+\fmdisp{z=r_\alpha=r\,(\cos\alpha+i\sin\alpha)}
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/5b16e99b91a0.pdf}\par}\par\smallskip{\centering\footnotesize El módulo es la distancia al origen; el argumento, el ángulo.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+
+El argumento se da normalmente en \fmm{[0^\circ,360^\circ)}. Si le sumamos o restamos vueltas enteras obtenemos el mismo complejo: \fmm{r_\alpha=r_{\alpha+360^\circ k}}. El complejo \fmm{0} tiene módulo 0 y no tiene argumento.
+\end{fmdef}\global\fmstackfalse
+
+\fmboxneed{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De binómica a polar}
+
+\fmdisp{r=\sqrt{a^2+b^2},\qquad \text{tg}\,\alpha=\frac ba}
+
+y elegimos \fmm{\alpha} en el cuadrante donde está el punto.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De polar a binómica}
+
+\fmdisp{a=r\cos\alpha,\qquad b=r\sin\alpha}
+\end{minipage}\par\medskip}
+\begin{fmprop}{Paso de una forma a otra}
+\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De binómica a polar}
+
+\fmdisp{r=\sqrt{a^2+b^2},\qquad \text{tg}\,\alpha=\frac ba}
+
+y elegimos \fmm{\alpha} en el cuadrante donde está el punto.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De polar a binómica}
+
+\fmdisp{a=r\cos\alpha,\qquad b=r\sin\alpha}
+\end{minipage}\par\medskip
+
+\begin{fmnote}\fmuline{Cuidado con el cuadrante}: la calculadora da para \fmm{\text{arctg}} un ángulo entre \fmm{-90^\circ} y \fmm{90^\circ}. Si \fmm{a\lt0} (segundo o tercer cuadrante) hay que sumarle \fmm{180^\circ}; si \fmm{a\gt0} y \fmm{b\lt0} (cuarto cuadrante), \fmm{360^\circ}. Haz siempre un dibujo rápido para saber dónde está el punto.\end{fmnote}
+
+\begin{center}\renewcommand{\arraystretch}{1.5}\small\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+\textbf{Complejo} & \textbf{Real positivo} & \textbf{Imaginario puro positivo} & \textbf{Real negativo} & \textbf{Imaginario puro negativo}\\\midrule
+Ejemplo & $5=5_{0^\circ}$ & $5i=5_{90^\circ}$ & $-5=5_{180^\circ}$ & $-5i=5_{270^\circ}$\\[3pt]
+\bottomrule\end{tabularx}\end{center}
+
+Si \fmm{z=r_\alpha}, entonces el conjugado es \fmm{\overline z=r_{-\alpha}=r_{360^\circ-\alpha}} y el opuesto, \fmm{-z=r_{\alpha+180^\circ}}.
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Ejemplo resuelto: cambios de forma}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Pasa a forma polar \fmm{z=-2+2i}.
+
+\fmm{r=\sqrt{(-2)^2+2^2}=\sqrt8=2\sqrt2}
+
+\fmm{\text{tg}\,\alpha=\dfrac{2}{-2}=-1}. El punto \fmm{(-2,2)} es del segundo cuadrante: \fmm{\ \alpha=-45^\circ+180^\circ=135^\circ}.
+
+\fmm{z={2\sqrt2}_{\,135^\circ}=2\sqrt2\,(\cos135^\circ+i\sin135^\circ)}
+\newpage
+\item Pasa a forma polar \fmm{z=1-\sqrt3\,i}.
+
+\fmm{r=\sqrt{1+3}=2,\qquad \text{tg}\,\alpha=-\sqrt3}, cuarto cuadrante: \fmm{\ \alpha=-60^\circ+360^\circ=300^\circ}.
+
+\fmm{z=2_{300^\circ}}
+\item Pasa a forma binómica \fmm{4_{150^\circ}} y \fmm{6_{270^\circ}}.
+
+\fmm{4_{150^\circ}=4\cos150^\circ+4i\sin150^\circ=4\left(-\dfrac{\sqrt3}{2}\right)+4\cdot\dfrac12\,i=-2\sqrt3+2i}
+
+\fmm{6_{270^\circ}} está sobre la parte negativa del eje imaginario: \fmm{\ 6_{270^\circ}=-6i}.
+\end{enumerate}
+\end{fmex}
+
+\fmheadboxalt{
+\section{Producto, cociente y potencias en forma polar}\hypertarget{sec5}{}
+}{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Para \textbf{multiplicar}, se multiplican los módulos y se suman los argumentos; para \textbf{dividir}, se dividen los módulos y se restan los argumentos:
+
+\fmdisp{r_\alpha\cdot s_\beta=(r\cdot s)_{\alpha+\beta},\qquad \frac{r_\alpha}{s_\beta}=\left(\frac rs\right)_{\alpha-\beta}}
+
+En particular, \fmm{\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}}.
+
+\textbf{Interpretación geométrica}: multiplicar por \fmm{s_\beta} es \textbf{girar} el vector un ángulo \fmm{\beta} (en sentido antihorario) y \textbf{dilatarlo} \fmm{s} veces. Multiplicar por \fmm{i=1_{90^\circ}} es girar \fmm{90^\circ}.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/0ee1376ad127.pdf}\par}\par\smallskip{\centering\footnotesize El producto gira \fmm{z_1} el ángulo de \fmm{z_2} y multiplica su longitud.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmprop}{Producto y cociente}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Para \textbf{multiplicar}, se multiplican los módulos y se suman los argumentos; para \textbf{dividir}, se dividen los módulos y se restan los argumentos:
+
+\fmdisp{r_\alpha\cdot s_\beta=(r\cdot s)_{\alpha+\beta},\qquad \frac{r_\alpha}{s_\beta}=\left(\frac rs\right)_{\alpha-\beta}}
+
+En particular, \fmm{\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}}.
+
+\textbf{Interpretación geométrica}: multiplicar por \fmm{s_\beta} es \textbf{girar} el vector un ángulo \fmm{\beta} (en sentido antihorario) y \textbf{dilatarlo} \fmm{s} veces. Multiplicar por \fmm{i=1_{90^\circ}} es girar \fmm{90^\circ}.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/0ee1376ad127.pdf}\par}\par\smallskip{\centering\footnotesize El producto gira \fmm{z_1} el ángulo de \fmm{z_2} y multiplica su longitud.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Para \textbf{multiplicar}, se multiplican los módulos y se suman los argumentos; para \textbf{dividir}, se dividen los módulos y se restan los argumentos:
+
+\fmdisp{r_\alpha\cdot s_\beta=(r\cdot s)_{\alpha+\beta},\qquad \frac{r_\alpha}{s_\beta}=\left(\frac rs\right)_{\alpha-\beta}}
+
+En particular, \fmm{\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}}.
+
+\textbf{Interpretación geométrica}: multiplicar por \fmm{s_\beta} es \textbf{girar} el vector un ángulo \fmm{\beta} (en sentido antihorario) y \textbf{dilatarlo} \fmm{s} veces. Multiplicar por \fmm{i=1_{90^\circ}} es girar \fmm{90^\circ}.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/0ee1376ad127.pdf}\par}\par\smallskip{\centering\footnotesize El producto gira \fmm{z_1} el ángulo de \fmm{z_2} y multiplica su longitud.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+
+\textbf{Demostración}. Con las fórmulas del seno y el coseno de la suma:
+
+\fmdisp{\begin{gathered}r(\cos\alpha+i\sin\alpha)\cdot s(\cos\beta+i\sin\beta)=\\[3pt]=rs\big[(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i\,(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\big]=\\[3pt]=rs\big[\cos(\alpha+\beta)+i\sin(\alpha+\beta)\big]\end{gathered}}
+
+\end{fmprop}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmprop}{Potencias. Fórmula de De Moivre}
+Una potencia es un producto de factores iguales: se eleva el módulo y se multiplica el argumento por el exponente.
+
+\fmdisp{(r_\alpha)^n=(r^n)_{n\alpha}}
+
+Si \fmm{r=1} se obtiene la \textbf{fórmula de De Moivre}:
+
+\fmdisp{(\cos\alpha+i\sin\alpha)^n=\cos n\alpha+i\sin n\alpha}
+
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Ejemplo resuelto}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Calcula \fmm{2_{40^\circ}\cdot3_{110^\circ}} y \fmm{\dfrac{8_{70^\circ}}{2_{250^\circ}}}.
+
+\fmm{2_{40^\circ}\cdot3_{110^\circ}=6_{150^\circ}}
+
+\fmm{\dfrac{8_{70^\circ}}{2_{250^\circ}}=4_{-180^\circ}=4_{180^\circ}=-4}
+\item Calcula \fmm{(1+i)^{10}}.
+
+Primero, en forma polar: \fmm{\ 1+i=\sqrt2_{\,45^\circ}}.
+
+\fmm{(\sqrt2_{\,45^\circ})^{10}=(\sqrt2^{\,10})_{450^\circ}=32_{90^\circ}=32i}
+\item Calcula \fmm{(-1+\sqrt3\,i)^6}.
+
+\fmm{r=2}; segundo cuadrante, \fmm{\ \alpha=180^\circ-60^\circ=120^\circ}: \fmm{\ -1+\sqrt3\,i=2_{120^\circ}}.
+
+\fmm{(2_{120^\circ})^6=64_{720^\circ}=64_{0^\circ}=64}
+\item Los vértices de un triángulo equilátero son \fmm{O}, \fmm{A=4} y \fmm{B} (en el primer cuadrante). Halla \fmm{B}.
+
+\fmm{B} se obtiene girando \fmm{A} \fmm{60^\circ} alrededor del origen, es decir, multiplicando por \fmm{1_{60^\circ}}:
+
+\fmm{B=4_{0^\circ}\cdot1_{60^\circ}=4_{60^\circ}=4\cos60^\circ+4i\sin60^\circ=2+2\sqrt3\,i}
+\item Usa la fórmula de De Moivre para obtener \fmm{\cos2\alpha} y \fmm{\sin2\alpha}.
+
+\fmm{\cos2\alpha+i\sin2\alpha=(\cos\alpha+i\sin\alpha)^2=\cos^2\alpha-\sin^2\alpha+2i\sin\alpha\cos\alpha}
+
+Igualando las partes reales y las imaginarias: \fmm{\ \cos2\alpha=\cos^2\alpha-\sin^2\alpha,\ \ \sin2\alpha=2\sin\alpha\cos\alpha}.
+\end{enumerate}
+\end{fmex}
+
+\fmheadboxalt{
+\section{Raíces de números complejos}\hypertarget{sec6}{}
+}{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Un complejo \fmm{w} es una \textbf{raíz \fmm{n}-ésima} de \fmm{z} si \fmm{w^n=z}. Si \fmm{w=s_\beta} y \fmm{z=r_\alpha}, tiene que ser \fmm{s^n=r} y \fmm{n\beta=\alpha+360^\circ k}. Por tanto, todo complejo \fmm{z\ne0} tiene exactamente \fmm{n} raíces \fmm{n}-ésimas:
+
+\fmdisp{\sqrt[n]{r_\alpha}=\left(\sqrt[n]{r}\right)_{\frac{\alpha+360^\circ k}{n}}}
+
+\fmdisp{\text{con}\ \ k=0,1,\dots,n-1}
+
+Todas tienen el mismo módulo, \fmm{\sqrt[n]r} (la raíz real positiva), y los argumentos van de \fmm{\frac{360^\circ}{n}} en \fmm{\frac{360^\circ}{n}}: los afijos son los \textbf{vértices de un polígono regular de \fmm{n} lados} centrado en el origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/6d9e9ed53d64.pdf}\par}\par\smallskip{\centering\footnotesize Las tres raíces cúbicas de \fmm{-8=8_{180^\circ}} forman un triángulo equilátero.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmdef}{Raíces $n$-ésimas}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Un complejo \fmm{w} es una \textbf{raíz \fmm{n}-ésima} de \fmm{z} si \fmm{w^n=z}. Si \fmm{w=s_\beta} y \fmm{z=r_\alpha}, tiene que ser \fmm{s^n=r} y \fmm{n\beta=\alpha+360^\circ k}. Por tanto, todo complejo \fmm{z\ne0} tiene exactamente \fmm{n} raíces \fmm{n}-ésimas:
+
+\fmdisp{\sqrt[n]{r_\alpha}=\left(\sqrt[n]{r}\right)_{\frac{\alpha+360^\circ k}{n}}}
+
+\fmdisp{\text{con}\ \ k=0,1,\dots,n-1}
+
+Todas tienen el mismo módulo, \fmm{\sqrt[n]r} (la raíz real positiva), y los argumentos van de \fmm{\frac{360^\circ}{n}} en \fmm{\frac{360^\circ}{n}}: los afijos son los \textbf{vértices de un polígono regular de \fmm{n} lados} centrado en el origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/6d9e9ed53d64.pdf}\par}\par\smallskip{\centering\footnotesize Las tres raíces cúbicas de \fmm{-8=8_{180^\circ}} forman un triángulo equilátero.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Un complejo \fmm{w} es una \textbf{raíz \fmm{n}-ésima} de \fmm{z} si \fmm{w^n=z}. Si \fmm{w=s_\beta} y \fmm{z=r_\alpha}, tiene que ser \fmm{s^n=r} y \fmm{n\beta=\alpha+360^\circ k}. Por tanto, todo complejo \fmm{z\ne0} tiene exactamente \fmm{n} raíces \fmm{n}-ésimas:
+
+\fmdisp{\sqrt[n]{r_\alpha}=\left(\sqrt[n]{r}\right)_{\frac{\alpha+360^\circ k}{n}}}
+
+\fmdisp{\text{con}\ \ k=0,1,\dots,n-1}
+
+Todas tienen el mismo módulo, \fmm{\sqrt[n]r} (la raíz real positiva), y los argumentos van de \fmm{\frac{360^\circ}{n}} en \fmm{\frac{360^\circ}{n}}: los afijos son los \textbf{vértices de un polígono regular de \fmm{n} lados} centrado en el origen.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/6d9e9ed53d64.pdf}\par}\par\smallskip{\centering\footnotesize Las tres raíces cúbicas de \fmm{-8=8_{180^\circ}} forman un triángulo equilátero.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+\end{fmdef}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Ejemplo resuelto}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Calcula las raíces cúbicas de \fmm{-8}.
+
+\fmm{-8=8_{180^\circ}\ \Rightarrow\ \sqrt[3]{8_{180^\circ}}=2_{\frac{180^\circ+360^\circ k}{3}}=2_{60^\circ+120^\circ k}}
+
+\fmm{k=0:\ 2_{60^\circ}=1+\sqrt3\,i;\quad k=1:\ 2_{180^\circ}=-2;\quad k=2:\ 2_{300^\circ}=1-\sqrt3\,i}
+
+Con \fmm{k=3} volveríamos a \fmm{2_{420^\circ}=2_{60^\circ}}: ya no hay más. Una de las raíces es la real, \fmm{-2}, y las otras dos son conjugadas.
+\item Resuelve la ecuación \fmm{x^4+16=0}.
+
+\fmm{x=\sqrt[4]{-16}=\sqrt[4]{16_{180^\circ}}=2_{\frac{180^\circ+360^\circ k}{4}}=2_{45^\circ+90^\circ k}}
+
+\fmm{2_{45^\circ}=\sqrt2+\sqrt2\,i,\quad 2_{135^\circ}=-\sqrt2+\sqrt2\,i,\quad 2_{225^\circ}=-\sqrt2-\sqrt2\,i,\quad 2_{315^\circ}=\sqrt2-\sqrt2\,i}
+\item Calcula las raíces cuadradas de \fmm{-5+12i} en forma binómica.
+
+Buscamos \fmm{x+yi} con \fmm{(x+yi)^2=-5+12i}: \fmm{\ x^2-y^2+2xyi=-5+12i\ \Rightarrow\ \left\{\begin{array}{l}x^2-y^2=-5\\2xy=12\end{array}\right.}
+
+\fmm{y=\dfrac6x\ \Rightarrow\ x^2-\dfrac{36}{x^2}=-5\ \Rightarrow\ x^4+5x^2-36=0\ \Rightarrow\ x^2=4} (la otra solución, \fmm{x^2=-9}, no vale porque \fmm{x} es real).
+
+\fmm{x=2,\ y=3\ } o \fmm{\ x=-2,\ y=-3}: las raíces son \fmm{\ \pm(2+3i)}.
+\end{enumerate}
+\end{fmex}
+
+  
+\end{document}

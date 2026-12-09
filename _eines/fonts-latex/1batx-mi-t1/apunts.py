@@ -14,7 +14,9 @@ from html.parser import HTMLParser
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'comu'))
 
-N = int(sys.argv[1])
+# 'cx' = Nombres complexos: unitat encara sense número (no publicada); va a ../1batx-mi-complexos
+CX = sys.argv[1] == 'cx'
+N = 11 if CX else int(sys.argv[1])
 ES = len(sys.argv) > 2 and sys.argv[2] == 'es'
 LANG = 'es' if ES else 'va'
 def T(va, es): return es if ES else va
@@ -52,19 +54,22 @@ U = {
  9: dict(AN, src='t9-derivades.html', title=T('Derivades i aplicacions', 'Derivadas y aplicaciones'),
          kw=T('taxa de variació mitjana, derivada en un punt, recta tangent, funció derivada, regles de derivació, monotonia, màxims i mínims, representació de funcions, optimització',
               'tasa de variación media, derivada en un punto, recta tangente, función derivada, reglas de derivación, monotonía, máximos y mínimos, representación de funciones, optimización')),
+ 11: dict(ARI, src='nombres-complexos.html', title=T('Nombres complexos', 'Números complejos'),
+         kw=T('nombres complexos, unitat imaginària, forma binòmica, conjugat, pla complex, mòdul, argument, forma polar, forma trigonomètrica, fórmula de De Moivre, arrels',
+              'números complejos, unidad imaginaria, forma binómica, conjugado, plano complejo, módulo, argumento, forma polar, forma trigonométrica, fórmula de De Moivre, raíces')),
  10: dict(PR, src='t10-estadistica.html', title=T('Estadística', 'Estadística'),
          kw=T('estadística bidimensional, núvol de punts, covariància, correlació, coeficient de correlació, recta de regressió, estimacions',
               'estadística bidimensional, nube de puntos, covarianza, correlación, coeficiente de correlación, recta de regresión, estimaciones')),
 }[N]
 
 SRC = os.path.join(HERE, '..', '..', '..', 'materials', '1batx-mi', U['src'])
-OUTDIR = os.path.join(HERE, '..', '1batx-mi-t%d' % N)
+OUTDIR = os.path.join(HERE, '..', '1batx-mi-complexos' if CX else '1batx-mi-t%d' % N)
 
 # ---------- 1. HTML ----------
 src = open(SRC, encoding='utf-8').read()
 hero = re.search(r'<section class="hero">.*?<p>[^\n]*?<span data-l="%s">(.*?)</span>' % LANG, src, re.S).group(1)
 tocnames = [re.search(r'<span data-l="%s">(.*?)</span>' % LANG, x).group(1)
-            for x in re.findall(r'<span class="n">%d\.\d+</span>(.*?)<span class="ck">' % N, src)]
+            for x in re.findall(r'<span class="n">%s\d+</span>(.*?)<span class="ck">' % ('' if CX else r'%d\.' % N), src)]
 body = src[src.index('<article>') + len('<article>'):min(i for i in (src.find('<section class="unit" id="lab">'), src.find('<section class="unit quiz-sec"')) if i >= 0)]
 body = re.sub(r'\\color\{#([0-9a-fA-F]{6})\}', r'\\color[HTML]{\1}', body)
 
@@ -153,7 +158,7 @@ def run_inkscape():
 # U8: les gràfiques data-g, del DOM que deixa Chrome després d'executar el JavaScript de la pàgina
 DOMG = {}
 DOMR = {}
-if N >= 8:
+if N >= 8 and not CX:
     dom = subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-first-run', '--user-data-dir=' + __import__('tempfile').mkdtemp(),
                           '--virtual-time-budget=5000', '--dump-dom', 'file://' + os.path.abspath(SRC)], capture_output=True, text=True).stdout
     for m in re.finditer(r'<(?:figure|div) class="[lc]fig[^"]*" data-g="([^"]+)"[^>]*>', dom):
@@ -779,6 +784,20 @@ CARD = {
   \node[anchor=base west,inner sep=0pt,scale=2.2,font=\large\itshape] at (150,96) {$r\approx0{,}9$};
   \end{scope}
 \end{tikzpicture}''',
+ 11: r'''\begin{tikzpicture}[x=0.062cm,y=-0.062cm,white,line width=3.2pt,line cap=round]
+  \begin{scope}[transparency group,opacity=0.15]
+  \draw (14,84)--(214,84) (204,77)--(215,84)--(204,91);
+  \draw (70,114)--(70,8) (63,18)--(70,7)--(77,18);
+  \draw[line width=2.4pt,dash pattern=on 6pt off 6pt] (166,24)--(166,84) (70,24)--(166,24);
+  \draw[line width=3.6pt] (70,84)--(166,24);
+  \fill (166,24) circle (6.5);
+  \draw[line width=2.4pt] (106,84) arc[start angle=0,end angle=32,radius=36];
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{22}{22}\selectfont] at (176,30) {$z$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{17}{17}\selectfont] at (112,78) {$\alpha$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{20}{20}\selectfont] at (122,112) {$a+bi$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{18}{18}\selectfont] at (78,22) {$i$};
+  \end{scope}
+\end{tikzpicture}''',
 }
 CARD = CARD[N]
 
@@ -835,7 +854,7 @@ PRE = r'''\documentclass[11pt,a4paper]{article}
 \setlength{\lineskip}{5pt}\setlength{\lineskiplimit}{5pt}  % més aire al voltant de les fraccions en línia
 \setlength{\emergencystretch}{3em}
 \setlist{itemsep=4pt,topsep=4pt}
-\renewcommand{\thesection}{UNITN.\arabic{section}}
+\renewcommand{\thesection}{UNITN\arabic{section}}
 \titleformat{\section}{\color{fmnavy}\Large\bfseries}{\colorbox{fmdef}{\color{white}\strut\ \thesection\ }}{0.6em}{}[{\color{fmdef}\titlerule[1.2pt]}]
 \titlespacing*{\section}{0pt}{10pt}{4pt}
 \titleformat*{\subsection}{\color{fmgreen}\large\bfseries}
@@ -919,7 +938,7 @@ TITLE = r'''
 
 secs = re.findall(r'\\section\{(.*?)\}\n', latex)
 assert len(tocnames) == len(secs), (len(tocnames), len(secs))
-toc = [(r'\mbox{%s}\\[3pt]' if len(tocnames[i]) < 38 else r'%s\\[3pt]') % (r'\hyperlink{sec%d}{\textbf{\color{fmgreen}%d.%d}\ \ %s}' % (i + 1, N, i + 1, esc(tocnames[i]))) for i in range(len(secs))]  # els noms llargs poden fer dues línies
+toc = [(r'\mbox{%s}\\[3pt]' if len(tocnames[i]) < 38 else r'%s\\[3pt]') % (r'\hyperlink{sec%d}{\textbf{\color{fmgreen}%s%d}\ \ %s}' % (i + 1, '' if CX else '%d.' % N, i + 1, esc(tocnames[i]))) for i in range(len(secs))]  # els noms llargs poden fer dues línies
 half = (len(toc) + 1) // 2
 k = [0]
 def anchor(m):
@@ -932,10 +951,12 @@ hero_tex = hero_tex.replace(T('Teoria, exemples', 'Teoría, ejemplos'), T('Teori
 unit = T('Unitat %d', 'Unidad %d') % N
 pre = PRE
 for a, b in [('BABEL', T('catalan', 'spanish,es-minimal,es-noshorthands')),
-             ('PDFTITLE', T('Apunts de teoria. Unitat %d: %s. 1r de Batxillerat MI', 'Apuntes de teoría. Unidad %d: %s. 1.º de Bachillerato MI') % (N, U['title'])),
+             ('PDFTITLE', T('Apunts de teoria. %s. 1r de Batxillerat MI', 'Apuntes de teoría. %s. 1.º de Bachillerato MI') % U['title'] if CX else
+                          T('Apunts de teoria. Unitat %d: %s. 1r de Batxillerat MI', 'Apuntes de teoría. Unidad %d: %s. 1.º de Bachillerato MI') % (N, U['title'])),
              ('PDFSUBJ', T('Matemàtiques I', 'Matemáticas I')), ('PDFKW', U['kw']),
-             ('BLOCKCOL', U['block']), ('COLC', U['c']), ('COLL', U['cl']), ('UNITN', str(N)), ('CARD', CARD),
-             ('HEADTXT', T('1r Batxillerat MI · Unitat %d: %s', '1.º Bachillerato MI · Unidad %d: %s') % (N, U.get('short', U['title'])))]:
+             ('BLOCKCOL', U['block']), ('COLC', U['c']), ('COLL', U['cl']), ('UNITN', '' if CX else '%d.' % N), ('CARD', CARD),
+             ('HEADTXT', T('1r Batxillerat MI · %s', '1.º Bachillerato MI · %s') % U['title'] if CX else
+                         T('1r Batxillerat MI · Unitat %d: %s', '1.º Bachillerato MI · Unidad %d: %s') % (N, U.get('short', U['title'])))]:
     pre = pre.replace(a, b)
 if N >= 5:
     i = pre.index(r'\newcommand{\fmm}[1]'); j = pre.index('\n', i)
@@ -961,7 +982,7 @@ if N >= 5:
 \newcommand{\fmheadbox}[2]{\fmmeasure{9mm}{#2}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb+3.4cm\relax}#1}
 \newcommand{\lt}''', 1)
 hero_tex = re.sub(r'</?strong>', '', hero_tex)  # la descripció del web porta etiquetes HTML
-title = TITLE.replace('HERO', hero_tex).replace('TOC1', '\n'.join(toc[:half])).replace('TOC2', '\n'.join(toc[half:]))
+title = (TITLE.replace('{\\color{UNUMCOL}UNITNUM} · ', ' ') if CX else TITLE).replace('HERO', hero_tex).replace('TOC1', '\n'.join(toc[:half])).replace('TOC2', '\n'.join(toc[half:]))
 for a, b in [('KICKER', T('Apunts de teoria · 1r Batxillerat · Matemàtiques I', 'Apuntes de teoría · 1.º Bachillerato · Matemáticas I')),
              ('UNITNUM', unit), ('UNUMCOL', 'fmnavy' if U['c'] == 'C99A2E' else 'fmyellow'), ('CARDY', '-1.3'), ('UNITTITLE', U['title']), ('TOCWORD', T('Índex', 'Índice'))]:
     title = title.replace(a, b)
@@ -1111,6 +1132,16 @@ if N == 2 and ES:  # en castellà l'exemple d'equacions logarítmiques cap al fi
 if N == 2:  # les propietats de les potències no caben en la línia: van centrades
     retoc(r'(potències|potencias): \\fmm\{\\ (a\^m\\cdot a\^n=a\^\{m\+n\}.*?a\^0=1)\}\.', r'\1:\n\\fmdisp{\2.}', True)
 
-out = os.path.join(OUTDIR, 't%d-apunts-teoria%s.tex' % (N, '-es' if ES else ''))
+if CX:  # nombres complexos (sense número): les potències de i en una sola línia i la demostració del producte en un sol bloc
+    retoc(r'(\}\{\n\n[^\n]*\n\n)\\fmdisp\{i\^0=1,\\qquad i\^1=i,\\qquad i\^2=-1\}\n\n\\fmdisp\{(i\^3=i\^2\\cdot i=-i,\\qquad i\^4=\(i\^2\)\^2=1)\}',
+          r'\1\\fmdisp{i^0=1,\\qquad i^1=i,\\qquad i^2=-1,\\qquad \2}', True)
+    retoc(r'(\\fmdisp\{r\(\\cos\\alpha\+i\\sin\\alpha\)\\cdot s\(\\cos\\beta\+i\\sin\\beta\)=\})\n\n\\fmdisp\{(=rs\\big\[\(.*?)=\}\n\n\\fmdisp\{(=rs\\big\[\\cos\(\\alpha\+\\beta\).*?\\big\])\}',
+          lambda m: '\\fmdisp{\\begin{gathered}' + m.group(1)[8:-1] + '\\\\[3pt]' + m.group(2) + '=\\\\[3pt]' + m.group(3) + '\\end{gathered}}', True)
+
+if CX:  # retocs de l'autor (Desktop, revisió 2026-12-09): tres salts de pàgina abans d'exemples (valen per als dos idiomes)
+    for m_ in (r'\\fmm\{z=-2\+3i\}, ', r'\\fmm\{\\dfrac\{2\+3i\}\{1-i\}\} ', r'\\fmm\{z=1-\\sqrt3\\,i\}\.'):
+        retoc(r'\n(\\item [^\n]*?' + m_ + ')', r'\n\\newpage\n\1', True)
+
+out = os.path.join(OUTDIR, ('complexos' if CX else 't%d' % N) + '-apunts-teoria%s.tex' % ('-es' if ES else ''))
 open(out, 'w', encoding='utf-8').write(doc)
 print(os.path.relpath(out, HERE), len(secs), 'apartats,', len(doc), 'caràcters')

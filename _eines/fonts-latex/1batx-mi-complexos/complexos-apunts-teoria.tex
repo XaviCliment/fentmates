@@ -1,0 +1,651 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[catalan]{babel}
+\usepackage{lmodern}
+\linespread{1.22}
+\usepackage[a4paper,top=2.4cm,bottom=2.2cm,left=1.5cm,right=1.5cm,headheight=1.1cm,headsep=0.5cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb,cancel}
+\usepackage{icomma}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}\usetikzlibrary{calc}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\usepackage{fontawesome5}
+\usepackage{ccicons}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Apunts de teoria. Nombres complexos. 1r de Batxillerat MI},pdfsubject={Matemàtiques I},pdfkeywords={nombres complexos, unitat imaginària, forma binòmica, conjugat, pla complex, mòdul, argument, forma polar, forma trigonomètrica, fórmula de De Moivre, arrels}}
+
+% colors de la web (FentMates, bloc d'Aritmètica: groc; es manté el nom fmgreen dels apunts de les altres unitats)
+\definecolor{fmnavy}{HTML}{1B2748}
+\definecolor{fmgreen}{HTML}{C99A2E}
+\definecolor{fmgreenl}{HTML}{E6B84A}
+\definecolor{fmyellow}{HTML}{FFC94D}
+\definecolor{fmgold}{HTML}{E9A919}
+\definecolor{fmaccent}{HTML}{FF7A50}
+\definecolor{fmteal}{HTML}{2BB3A3}
+\definecolor{fmdef}{HTML}{1D4F73}\definecolor{fmdefbg}{HTML}{EEF4F9}
+\definecolor{fmprop}{HTML}{3B4252}\definecolor{fmpropbg}{HTML}{F3F4F7}
+\definecolor{fmex}{HTML}{A3203A}\definecolor{fmexbg}{HTML}{FBF0F2}
+\definecolor{fmmuted}{HTML}{5D6685}\definecolor{fmball0}{HTML}{E2483D}\definecolor{fmball1}{HTML}{2F6FD6}
+\definecolor{fmsurface}{HTML}{EEF1F8}
+\definecolor{fmA}{HTML}{3B82F6}\definecolor{fmB}{HTML}{F97316}\definecolor{fmR}{HTML}{E11D48}\definecolor{fmK}{HTML}{16A34A}\definecolor{fmV}{HTML}{7C3AED}
+
+% blocs que no es poden partir: es mesuren i es reserva exactament el seu espai (amb el títol o la capçalera del requadre)
+\newsavebox{\fmkb}
+\newcommand{\fmmeasure}[2]{\setbox\fmkb=\vbox{\hsize=\dimexpr\linewidth-#1\relax\linewidth=\hsize #2}}
+\newcommand{\fmblock}[1]{\fmmeasure{0pt}{#1}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb\relax}#1}
+\newcommand{\fmheadblock}[2]{\fmmeasure{0pt}{#2}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb+2.2cm\relax}#1#2}
+\newcommand{\fmboxneed}[1]{\fmmeasure{9mm}{#1}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb+1.6cm\relax}}
+\newif\iffmstack\newif\iffmfit
+\newcommand{\fmfits}[1]{\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr\ht\fmkb+\dp\fmkb+#1\relax\global\fmfitfalse\else\global\fmfittrue\fi}
+\newcommand{\fmtwo}[2]{\fmmeasure{0pt}{#1}\fmfits{0pt}\iffmfit #1\else #2\fi}
+\newcommand{\fmheadtwo}[3]{\fmmeasure{0pt}{#2}\fmfits{2.2cm}\iffmfit #1#2\else\Needspace{\dimexpr1.6cm+7\baselineskip\relax}#1#3\fi}
+\newcommand{\fmtwoin}[2]{\iffmstack #2\else #1\fi}
+\newcommand{\fmboxneedalt}[1]{\fmmeasure{9mm}{#1}\fmfits{1.6cm}\iffmfit\global\fmstackfalse\else\global\fmstacktrue\Needspace{8\baselineskip}\fi}
+\newcommand{\fmheadboxalt}[2]{\fmmeasure{9mm}{#2}\fmfits{3.4cm}\iffmfit\global\fmstackfalse\else\global\fmstacktrue\Needspace{\dimexpr2.6cm+6\baselineskip\relax}\fi#1}
+\newcommand{\fmheadbox}[2]{\fmmeasure{9mm}{#2}\Needspace{\dimexpr\ht\fmkb+\dp\fmkb+3.4cm\relax}#1}
+\newcommand{\lt}{<}\newcommand{\gt}{>}
+% fórmula en línia que no es parteix mai; si no cap en una línia, es posa centrada
+% fórmula en línia; si ocupa més del 80 % de la línia, va centrada (amb la puntuació que la segueix)
+\makeatletter
+\newcommand{\fmm}[1]{\setbox0=\hbox{$#1$}\ifdim\wd0>0.8\linewidth\def\fmmnext{\fmmdisp{#1}}\else\def\fmmnext{\mbox{\box0}}\fi\fmmnext}
+\def\fmmdisp#1{\@ifnextchar.{\fmmdispp{#1}}{\@ifnextchar,{\fmmdispc{#1}}{\@ifnextchar;{\fmmdisps{#1}}{\fmdisp{#1}}}}}
+\def\fmmdispp#1.{\fmdisp{#1\,.}}\def\fmmdispc#1,{\fmdisp{#1\,,}}\def\fmmdisps#1;{\fmdisp{#1\,;}}
+\makeatother
+% fórmula centrada; si és més ampla que la línia, s'encongeix fins que hi cap
+\newcommand{\fmdisp}[1]{\[\setbox2=\hbox{$\displaystyle #1$}\ifdim\wd2>\linewidth\resizebox{\linewidth}{!}{\box2}\else\box2\fi\]}
+\DeclareUnicodeCharacter{2212}{-}
+\DeclareUnicodeCharacter{2225}{\ensuremath{\parallel}}\DeclareUnicodeCharacter{22A5}{\ensuremath{\perp}}\DeclareUnicodeCharacter{2226}{\ensuremath{\nparallel}}
+\DeclareUnicodeCharacter{207A}{\ensuremath{^{+}}}\DeclareUnicodeCharacter{207B}{\ensuremath{^{-}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{12pt}
+\setlength{\lineskip}{5pt}\setlength{\lineskiplimit}{5pt}  % més aire al voltant de les fraccions en línia
+\setlength{\emergencystretch}{3em}
+\setlist{itemsep=4pt,topsep=4pt}
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}{\color{fmnavy}\Large\bfseries}{\colorbox{fmdef}{\color{white}\strut\ \thesection\ }}{0.6em}{}[{\color{fmdef}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titleformat*{\subsection}{\color{fmgreen}\large\bfseries}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt}{0pt}
+\allowdisplaybreaks
+
+% dibuix de la targeta de la unitat a la web (illustrations.js), en blanc
+\newcommand{\fmcard}{\begin{tikzpicture}[x=0.062cm,y=-0.062cm,white,line width=3.2pt,line cap=round]
+  \begin{scope}[transparency group,opacity=0.15]
+  \draw (14,84)--(214,84) (204,77)--(215,84)--(204,91);
+  \draw (70,114)--(70,8) (63,18)--(70,7)--(77,18);
+  \draw[line width=2.4pt,dash pattern=on 6pt off 6pt] (166,24)--(166,84) (70,24)--(166,24);
+  \draw[line width=3.6pt] (70,84)--(166,24);
+  \fill (166,24) circle (6.5);
+  \draw[line width=2.4pt] (106,84) arc[start angle=0,end angle=32,radius=36];
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{22}{22}\selectfont] at (176,30) {$z$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{17}{17}\selectfont] at (112,78) {$\alpha$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{20}{20}\selectfont] at (122,112) {$a+bi$};
+  \node[anchor=base west,inner sep=0pt,font=\fontsize{18}{18}\selectfont] at (78,22) {$i$};
+  \end{scope}
+\end{tikzpicture}}
+\newcommand{\fmbrand}{\raisebox{-0.25\height}{\includegraphics[height=0.5cm]{logo-fentmates.pdf}}}
+
+% capçalera i peu
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\fmbrand}
+\fancyhead[R]{\small\color{fmmuted}1r Batxillerat MI · Nombres complexos}
+\fancyfoot[L]{\scriptsize\color{fmmuted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ FentMates · fentmates.org · CC BY-NC-SA 4.0}
+\fancyfoot[R]{\small\color{fmmuted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\color{fmmuted!40}\hrule height \headrulewidth}
+\fancypagestyle{primera}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\scriptsize\color{fmmuted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ FentMates · fentmates.org · CC BY-NC-SA 4.0}
+  \fancyfoot[R]{\small\color{fmmuted}\thepage}}
+
+% caixes (mateixos colors que la web)
+% quan una caixa es parteix entre dues pàgines, la vora del tall és discontínua
+\tcbset{fmbase/.style={enhanced,breakable,arc=3mm,boxrule=1pt,left=3.5mm,right=3.5mm,top=2mm,bottom=2.5mm,before skip=10pt,after skip=10pt,fonttitle=\bfseries,
+  frame style={fill=tcbcolframe},
+  overlay first={\fill[tcbcolback] ([xshift=1pt]frame.south west) rectangle ([xshift=-1pt,yshift=1.2pt]frame.south east);
+    \draw[tcbcolframe,line width=1pt,dash pattern=on 5pt off 3pt] (frame.south west)--(frame.south east);},
+  overlay middle={\fill[tcbcolback] ([xshift=1pt]frame.south west) rectangle ([xshift=-1pt,yshift=1.2pt]frame.south east);
+    \fill[tcbcolback] ([xshift=1pt]frame.north west) rectangle ([xshift=-1pt,yshift=-1.2pt]frame.north east);
+    \draw[tcbcolframe,line width=1pt,dash pattern=on 5pt off 3pt] (frame.south west)--(frame.south east) (frame.north west)--(frame.north east);},
+  overlay last={\fill[tcbcolback] ([xshift=1pt]frame.north west) rectangle ([xshift=-1pt,yshift=-1.2pt]frame.north east);
+    \draw[tcbcolframe,line width=1pt,dash pattern=on 5pt off 3pt] (frame.north west)--(frame.north east);}}}
+\newtcolorbox{fmdef}[1]{fmbase,colback=fmdefbg,colframe=fmdef,coltitle=white,title={#1}}
+\newtcolorbox{fmprop}[1]{fmbase,colback=fmpropbg,colframe=fmprop,coltitle=white,title={#1},halign title=center}
+\newtcolorbox{fmex}[1]{fmbase,before upper=\raggedright,colback=fmexbg,colframe=fmex,colbacktitle=fmexbg,coltitle=fmex,title={\faPencil*\ #1},
+  titlerule=0.4pt,titlerule style={fmex!40,dashed}}
+\newtcolorbox{fmwarn}[1]{fmbase,colback=fmsf!6,colframe=fmsf,coltitle=white,title={#1}}
+\newtcolorbox{fmnote}[1][]{enhanced,breakable,colback=white,colframe=white,borderline west={3pt}{0pt}{fmaccent},arc=0pt,left=3mm,right=2mm,top=1mm,bottom=1mm,before skip=6pt,after skip=6pt,before upper=\raggedright,#1}
+\newcommand{\fmkey}[1]{\colorbox{fmyellow!45}{\strut #1}}
+\newcommand{\fmuline}[1]{\textbf{\color{fmaccent}#1}}
+\definecolor{fmok}{HTML}{15803D}\definecolor{fmev}{HTML}{2563EB}\definecolor{fmsf}{HTML}{C2410C}\definecolor{fmsi}{HTML}{7C3AED}\definecolor{fmas}{HTML}{A3203A}
+\newcommand{\fmbadge}[2]{\tcbox[on line,colback=#1,colframe=#1,arc=2mm,boxsep=0pt,left=4pt,right=4pt,top=1.5pt,bottom=1.5pt]{\color{white}\footnotesize\bfseries #2}}
+\newcommand{\fmchip}[1]{\tcbox[on line,colback=fmsf!10,colframe=fmsf!50,arc=2mm,boxsep=1pt,left=4pt,right=4pt]{#1}}
+\newcommand{\fmlevel}[2]{\tcbox[on line,colback=white,colframe=fmmuted!40,arc=2mm,boxsep=2pt,halign=center]{\begin{tabular}{c}{\scriptsize\color{fmmuted}\MakeUppercase{#1}}\\#2\end{tabular}}}
+% gràfiques
+\pgfplotsset{fmaxis/.style={axis lines=middle,grid=major,grid style={fmmuted!15},axis line style={fmmuted,-latex},
+  tick label style={font=\scriptsize,color=fmmuted},clip=true,unbounded coords=jump,restrict y to domain=-200:200,
+  every axis plot/.append style={line join=round}},
+  fmcurve/.style={fmaccent,line width=1.6pt,smooth}}
+\tikzset{fmasy/.style={fmmuted,dashed,line width=0.9pt},fmguide/.style={fmaccent,dotted,line width=0.8pt},
+  fmdot/.style={circle,fill=fmaccent,inner sep=0pt,minimum size=5pt},fmopen/.style={circle,draw=fmaccent,fill=white,line width=1pt,inner sep=0pt,minimum size=5pt}}
+\newcommand{\fmpau}[1]{\tcbox[on line,colback=fmnavy,colframe=fmnavy,arc=2mm,boxsep=0pt,left=4pt,right=4pt,top=1.5pt,bottom=1.5pt]{\color{white}\scriptsize\bfseries\MakeUppercase{#1}}\ }
+
+\begin{document}
+\thispagestyle{primera}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[fmgreen] (current page.north west) rectangle ([yshift=-10.1cm]current page.north east);
+  \begin{scope}
+    \clip (current page.north west) rectangle ([yshift=-10.1cm]current page.north east);
+    \node[anchor=north west,inner sep=0pt] at ([xshift=6.6cm,yshift=-1.3cm]current page.north west) {\fmcard};
+  \end{scope}
+  \node[anchor=north west,inner sep=0pt] at ([xshift=1.5cm,yshift=-1.1cm]current page.north west) {\tcbox[colback=white,colframe=white,arc=2.5mm,boxsep=0pt,left=7pt,right=7pt,top=5pt,bottom=5pt]{\includegraphics[height=0.75cm]{logo-fentmates.pdf}}};
+\end{tikzpicture}
+\vspace*{0.55cm}
+\tcbox[colback=white!15!fmgreen,colframe=white!15!fmgreen,arc=2.5mm,boxsep=0pt,left=6pt,right=6pt,top=3pt,bottom=3pt]{\color{white}\small\bfseries Apunts de teoria · 1r Batxillerat · Matemàtiques I}
+
+\vspace{4pt}
+{\raggedright\color{white}\fontsize{25}{30}\selectfont\bfseries Nombres complexos\par}
+\vspace{6pt}
+\begin{minipage}{\linewidth}\color{white!88!fmgreen}\small Teoria i exemples resolts pas a pas: la unitat imaginària i les seues potències, la forma binòmica, el conjugat i la representació en el pla complex, les operacions en forma binòmica i les equacions de segon grau amb solucions complexes, el mòdul i l'argument (forma polar i trigonomètrica), el producte, el quocient i les potències en forma polar (fórmula de De Moivre) i les arrels \fmm{n}-èsimes.\end{minipage}\par
+% l'índex comença sempre a la mateixa altura, per davall de la franja (com en les unitats 5-10)
+\vspace*{\dimexpr 8.6cm-\pagetotal\relax}
+
+\begin{tcolorbox}[colback=fmsurface,colframe=fmsurface,arc=3mm,left=4mm,right=4mm,top=2mm,bottom=2mm]
+\small\textbf{Índex}\par\smallskip
+\begin{minipage}[t]{0.49\linewidth}\small \mbox{\hyperlink{sec1}{\textbf{\color{fmgreen}1}\ \ La unitat imaginària}}\\[3pt]
+\hyperlink{sec2}{\textbf{\color{fmgreen}2}\ \ Forma binòmica i representació gràfica}\\[3pt]
+\mbox{\hyperlink{sec3}{\textbf{\color{fmgreen}3}\ \ Operacions en forma binòmica}}\\[3pt]\end{minipage}\hfill\begin{minipage}[t]{0.49\linewidth}\small \mbox{\hyperlink{sec4}{\textbf{\color{fmgreen}4}\ \ Forma polar i forma trigonomètrica}}\\[3pt]
+\hyperlink{sec5}{\textbf{\color{fmgreen}5}\ \ Producte, quocient i potències en forma polar}\\[3pt]
+\mbox{\hyperlink{sec6}{\textbf{\color{fmgreen}6}\ \ Arrels de nombres complexos}}\\[3pt]\end{minipage}
+\end{tcolorbox}
+
+\Needspace{8\baselineskip}
+\section{La unitat imaginària}\hypertarget{sec1}{}
+
+L'equació \fmm{x^2+1=0} no té solució real: el quadrat d'un nombre real mai és negatiu. Igual que en el seu moment vam passar dels naturals als enters (per a poder restar) o dels racionals als reals (per a calcular \fmm{\sqrt2}), ara ampliem els nombres reals amb un nombre nou que permet calcular arrels quadrades de nombres negatius.
+
+\Needspace{5\baselineskip}
+\begin{fmdef}{Definició: unitat imaginària}
+La \textbf{unitat imaginària} és el nombre \fmm{i} que compleix
+
+\fmdisp{i^2=-1\qquad\Longleftrightarrow\qquad i=\sqrt{-1}}
+
+Amb \fmm{i} ja podem escriure l'arrel quadrada de qualsevol nombre negatiu: si \fmm{a\gt0}, \fmm{\ \sqrt{-a}=\sqrt{a}\cdot\sqrt{-1}=\sqrt a\, i}. Per exemple, \fmm{\sqrt{-9}=3i} i \fmm{\sqrt{-5}=\sqrt5\,i}. Els nombres de la forma \fmm{bi} (amb \fmm{b} real i \fmm{b\ne0}) s'anomenen \textbf{imaginaris purs}.
+\end{fmdef}
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Les potències de \fmm{i} es repeteixen cada quatre:
+
+\fmdisp{i^0=1,\qquad i^1=i,\qquad i^2=-1}
+
+\fmdisp{i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1}
+
+Per a calcular \fmm{i^n}, dividim \fmm{n} entre 4: si \fmm{n=4q+r} (amb \fmm{0\le r\le3}), aleshores
+
+\fmdisp{i^n=(i^4)^q\cdot i^r=i^r}
+
+Només compta el \textbf{residu} de dividir l'exponent entre 4.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/e1a1971a00ff.pdf}\par}\par\smallskip{\centering\footnotesize Cada vegada que multipliquem per \fmm{i} avancem un quart de volta.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmprop}{Potències de $i$}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Les potències de \fmm{i} es repeteixen cada quatre:
+
+\fmdisp{i^0=1,\qquad i^1=i,\qquad i^2=-1}
+
+\fmdisp{i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1}
+
+Per a calcular \fmm{i^n}, dividim \fmm{n} entre 4: si \fmm{n=4q+r} (amb \fmm{0\le r\le3}), aleshores
+
+\fmdisp{i^n=(i^4)^q\cdot i^r=i^r}
+
+Només compta el \textbf{residu} de dividir l'exponent entre 4.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/e1a1971a00ff.pdf}\par}\par\smallskip{\centering\footnotesize Cada vegada que multipliquem per \fmm{i} avancem un quart de volta.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Les potències de \fmm{i} es repeteixen cada quatre:
+
+\fmdisp{i^0=1,\qquad i^1=i,\qquad i^2=-1,\qquad i^3=i^2\cdot i=-i,\qquad i^4=(i^2)^2=1}
+
+Per a calcular \fmm{i^n}, dividim \fmm{n} entre 4: si \fmm{n=4q+r} (amb \fmm{0\le r\le3}), aleshores
+
+\fmdisp{i^n=(i^4)^q\cdot i^r=i^r}
+
+Només compta el \textbf{residu} de dividir l'exponent entre 4.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/e1a1971a00ff.pdf}\par}\par\smallskip{\centering\footnotesize Cada vegada que multipliquem per \fmm{i} avancem un quart de volta.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+\end{fmprop}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Exemple resolt}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Resol l'equació \fmm{x^2+9=0}.
+
+\fmm{x^2=-9\ \Rightarrow\ x=\pm\sqrt{-9}=\pm\sqrt9\cdot\sqrt{-1}=\pm3i}
+
+Comprovació: \fmm{\ (3i)^2+9=9i^2+9=-9+9=0} i també \fmm{(-3i)^2+9=0}.
+\item Calcula \fmm{i^{27}}, \fmm{i^{100}} i \fmm{i^{-1}}.
+
+\fmm{27=4\cdot6+3\ \Rightarrow\ i^{27}=i^3=-i}
+
+\fmm{100=4\cdot25+0\ \Rightarrow\ i^{100}=i^0=1}
+
+\fmm{i^{-1}=\dfrac1i=\dfrac{i}{i\cdot i}=\dfrac{i}{-1}=-i}. També amb la regla: \fmm{-1=4\cdot(-1)+3}, i \fmm{i^3=-i}.
+\end{enumerate}
+
+\begin{fmnote}\fmuline{Compte}: la propietat \fmm{\sqrt a\cdot\sqrt b=\sqrt{ab}} només val si \fmm{a,b\ge0}. Per exemple, \fmm{\sqrt{-4}\cdot\sqrt{-9}=2i\cdot3i=6i^2=-6}, i no \fmm{\sqrt{36}=6}. Abans d'operar, escriu sempre les arrels de nombres negatius amb \fmm{i}.\end{fmnote}
+\end{fmex}
+
+\Needspace{5.7cm}
+\section{Forma binòmica i representació gràfica}\hypertarget{sec2}{}
+\begin{fmdef}{Definició: nombre complex}
+Un \textbf{nombre complex} és una expressió de la forma
+
+\fmdisp{z=a+bi\qquad(a,\,b\in\mathbb R)}
+
+Aquesta és la \textbf{forma binòmica}. El nombre \fmm{a=\text{Re}(z)} és la \textbf{part real} i \fmm{b=\text{Im}(z)} és la \textbf{part imaginària} (sense la \fmm{i}). El conjunt de tots els nombres complexos s'escriu \fmm{\mathbb C}.
+
+\begin{itemize}
+\item Si \fmm{b=0}, \fmm{z=a} és un \textbf{nombre real}: els reals són complexos amb part imaginària nu\lgem{}a, \fmm{\ \mathbb R\subset\mathbb C}.
+\item Si \fmm{a=0} i \fmm{b\ne0}, \fmm{z=bi} és un \textbf{imaginari pur}.
+\end{itemize}
+
+\textbf{Igualtat}: dos complexos són iguals si tenen iguals la part real i la part imaginària:
+
+\fmdisp{a+bi=c+di\iff a=c\ \text{ i }\ b=d}
+
+\end{fmdef}
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Per a \fmm{z=a+bi}:
+
+\begin{itemize}
+\item L'\textbf{oposat} és \fmm{\ -z=-a-bi}.
+\item El \textbf{conjugat} és \fmm{\ \overline z=a-bi} (canvia el signe de la part imaginària).
+\end{itemize}
+
+Cada complex \fmm{z=a+bi} es representa en el \textbf{pla complex} (o pla de Gauss) pel punt \fmm{(a,b)}, anomenat \textbf{afix} de \fmm{z}, o pel vector que va de l'origen a aquest punt. L'eix horitzontal és l'\textbf{eix real} i el vertical, l'\textbf{eix imaginari}.
+
+El conjugat és el simètric respecte de l'eix real i l'oposat, el simètric respecte de l'origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ad5e11ad943b.pdf}\par}\par\smallskip{\centering\footnotesize Un complex, el seu conjugat i el seu oposat.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmdef}{Oposat, conjugat i representació en el pla}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Per a \fmm{z=a+bi}:
+
+\begin{itemize}
+\item L'\textbf{oposat} és \fmm{\ -z=-a-bi}.
+\item El \textbf{conjugat} és \fmm{\ \overline z=a-bi} (canvia el signe de la part imaginària).
+\end{itemize}
+
+Cada complex \fmm{z=a+bi} es representa en el \textbf{pla complex} (o pla de Gauss) pel punt \fmm{(a,b)}, anomenat \textbf{afix} de \fmm{z}, o pel vector que va de l'origen a aquest punt. L'eix horitzontal és l'\textbf{eix real} i el vertical, l'\textbf{eix imaginari}.
+
+El conjugat és el simètric respecte de l'eix real i l'oposat, el simètric respecte de l'origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ad5e11ad943b.pdf}\par}\par\smallskip{\centering\footnotesize Un complex, el seu conjugat i el seu oposat.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Per a \fmm{z=a+bi}:
+
+\begin{itemize}
+\item L'\textbf{oposat} és \fmm{\ -z=-a-bi}.
+\item El \textbf{conjugat} és \fmm{\ \overline z=a-bi} (canvia el signe de la part imaginària).
+\end{itemize}
+
+Cada complex \fmm{z=a+bi} es representa en el \textbf{pla complex} (o pla de Gauss) pel punt \fmm{(a,b)}, anomenat \textbf{afix} de \fmm{z}, o pel vector que va de l'origen a aquest punt. L'eix horitzontal és l'\textbf{eix real} i el vertical, l'\textbf{eix imaginari}.
+
+El conjugat és el simètric respecte de l'eix real i l'oposat, el simètric respecte de l'origen.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ad5e11ad943b.pdf}\par}\par\smallskip{\centering\footnotesize Un complex, el seu conjugat i el seu oposat.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+\end{fmdef}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Exemple resolt}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Troba \fmm{x} i \fmm{y} reals perquè \fmm{(2x-1)+(y+3)\,i=5-i}.
+
+Igualem les parts reals i les parts imaginàries: \fmm{\ 2x-1=5\ } i \fmm{\ y+3=-1}.
+
+\fmm{x=3,\quad y=-4}
+\item Per a quin valor de \fmm{k} el complex \fmm{z=(k-3)+(k+1)\,i} és real? I imaginari pur?
+
+Real: la part imaginària ha de ser 0: \fmm{\ k+1=0\Rightarrow k=-1}, i aleshores \fmm{z=-4}.
+
+Imaginari pur: part real 0 i part imaginària no nu\lgem{}a: \fmm{\ k-3=0\Rightarrow k=3}, i aleshores \fmm{z=4i}.
+\newpage
+\item Per a \fmm{z=-2+3i}, escriu \fmm{\overline z}, \fmm{-z} i \fmm{-\overline z}.
+
+\fmm{\overline z=-2-3i,\qquad -z=2-3i,\qquad -\overline z=2+3i} (el simètric de \fmm{z} respecte de l'eix imaginari).
+\end{enumerate}
+\end{fmex}
+
+\Needspace{8\baselineskip}
+\section{Operacions en forma binòmica}\hypertarget{sec3}{}
+
+Operem amb els complexos com amb polinomis en \fmm{i}, tenint en compte que \fmm{i^2=-1}.
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{Suma i resta}: se sumen (o resten) les parts reals i les parts imaginàries.
+
+\fmdisp{(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i}
+
+Gràficament, la suma és la diagonal del para\lgem{}elogram que formen els dos vectors.
+
+\textbf{Producte}: es multiplica terme a terme i se substitueix \fmm{i^2=-1}.
+
+\fmdisp{(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ce235aba56c1.pdf}\par}\par\smallskip{\centering\footnotesize La suma de complexos és la suma de vectors.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmprop}{Suma, resta i producte}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{Suma i resta}: se sumen (o resten) les parts reals i les parts imaginàries.
+
+\fmdisp{(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i}
+
+Gràficament, la suma és la diagonal del para\lgem{}elogram que formen els dos vectors.
+
+\textbf{Producte}: es multiplica terme a terme i se substitueix \fmm{i^2=-1}.
+
+\fmdisp{(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ce235aba56c1.pdf}\par}\par\smallskip{\centering\footnotesize La suma de complexos és la suma de vectors.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+\textbf{Suma i resta}: se sumen (o resten) les parts reals i les parts imaginàries.
+
+\fmdisp{(a+bi)\pm(c+di)=(a\pm c)+(b\pm d)\,i}
+
+Gràficament, la suma és la diagonal del para\lgem{}elogram que formen els dos vectors.
+
+\textbf{Producte}: es multiplica terme a terme i se substitueix \fmm{i^2=-1}.
+
+\fmdisp{(a+bi)(c+di)=(ac-bd)+(ad+bc)\,i}
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/ce235aba56c1.pdf}\par}\par\smallskip{\centering\footnotesize La suma de complexos és la suma de vectors.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+
+Un complex per el seu conjugat dona sempre un nombre \textbf{real} i positiu (si \fmm{z\ne0}):
+
+\fmdisp{z\cdot\overline z=(a+bi)(a-bi)=a^2-b^2i^2=a^2+b^2}
+
+\end{fmprop}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmprop}{Quocient}
+Per a dividir, multipliquem el numerador i el denominador pel \textbf{conjugat del denominador}: així el denominador es converteix en un nombre real.
+
+\fmdisp{\frac{a+bi}{c+di}=\frac{(a+bi)(c-di)}{(c+di)(c-di)}=\frac{(ac+bd)+(bc-ad)\,i}{c^2+d^2}}
+
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Exemple resolt: operacions}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Calcula \fmm{(3+2i)+(1-5i)}, \fmm{(3+2i)-(1-5i)} i \fmm{(3+2i)(1-5i)}.
+
+\fmm{(3+2i)+(1-5i)=4-3i,\qquad (3+2i)-(1-5i)=2+7i}
+
+\fmm{(3+2i)(1-5i)=3-15i+2i-10i^2=3-13i+10=13-13i}
+\item Calcula \fmm{(2-3i)^2} i \fmm{(4+3i)(4-3i)}.
+
+Amb la identitat notable: \fmm{\ (2-3i)^2=4-12i+9i^2=4-12i-9=-5-12i}
+
+\fmm{(4+3i)(4-3i)=4^2+3^2=25} (un complex pel seu conjugat).
+\newpage
+\item Calcula \fmm{\dfrac{2+3i}{1-i}} i \fmm{\dfrac{5}{i}}.
+
+\fmm{\dfrac{2+3i}{1-i}=\dfrac{(2+3i)(1+i)}{(1-i)(1+i)}=\dfrac{2+2i+3i+3i^2}{1+1}=\dfrac{-1+5i}{2}=-\dfrac12+\dfrac52\,i}
+
+\fmm{\dfrac5i=\dfrac{5\cdot(-i)}{i\cdot(-i)}=\dfrac{-5i}{1}=-5i}
+\end{enumerate}
+\end{fmex}
+
+\Needspace{5\baselineskip}
+\begin{fmprop}{Equacions de segon grau}
+Si el discriminant \fmm{\Delta=b^2-4ac} d'una equació \fmm{ax^2+bx+c=0} és negatiu, l'equació no té solucions reals, però sí dues solucions complexes \textbf{conjugades}:
+
+\fmdisp{x=\frac{-b\pm\sqrt{\Delta}}{2a}=\frac{-b\pm\sqrt{-\Delta}\;i}{2a}}
+
+En general, si un polinomi té coeficients reals i \fmm{z} n'és una arrel, \fmm{\overline z} també ho és. En \fmm{\mathbb C}, tot polinomi de grau \fmm{n} té exactament \fmm{n} arrels (comptant-ne la multiplicitat): és el \textbf{teorema fonamental de l'àlgebra}.
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Exemple resolt: equacions}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Resol \fmm{x^2-4x+13=0}.
+
+\fmm{x=\dfrac{4\pm\sqrt{16-52}}{2}=\dfrac{4\pm\sqrt{-36}}{2}=\dfrac{4\pm6i}{2}=2\pm3i}
+
+Comprovació: la suma de les arrels és \fmm{4=-\frac ba} i el producte, \fmm{(2+3i)(2-3i)=13=\frac ca}.
+\item Escriu una equació de segon grau amb coeficients reals que tinga per solució \fmm{1+2i}.
+
+L'altra solució és la conjugada, \fmm{1-2i}. Suma: \fmm{S=2}; producte: \fmm{P=1+4=5}.
+
+\fmm{x^2-Sx+P=0\ \Rightarrow\ x^2-2x+5=0}
+\end{enumerate}
+\end{fmex}
+
+\Needspace{8\baselineskip}
+\section{Forma polar i forma trigonomètrica}\hypertarget{sec4}{}
+
+Un punt del pla també queda determinat per la distància a l'origen i l'angle que forma amb l'eix real positiu. Aquesta manera de descriure els complexos fa molt fàcils el producte, les potències i les arrels.
+
+\fmboxneedalt{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Per a \fmm{z=a+bi\ne0}:
+
+\begin{itemize}
+\item El \textbf{mòdul} és la longitud del vector: \fmm{\ r=|z|=\sqrt{a^2+b^2}}.
+\item L'\textbf{argument} és l'angle \fmm{\alpha=\arg(z)} que forma el vector amb l'eix real positiu: \fmm{\ \text{tg}\,\alpha=\dfrac ba}, amb \fmm{\alpha} en el quadrant del punt \fmm{(a,b)}.
+\end{itemize}
+
+La \textbf{forma polar} és \fmm{z=r_\alpha}. Com que \fmm{a=r\cos\alpha} i \fmm{b=r\sin\alpha}, també es pot escriure en \textbf{forma trigonomètrica}:
+
+\fmdisp{z=r_\alpha=r\,(\cos\alpha+i\sin\alpha)}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/5b16e99b91a0.pdf}\par}\par\smallskip{\centering\footnotesize El mòdul és la distància a l'origen; l'argument, l'angle.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmdef}{Definició: mòdul i argument}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Per a \fmm{z=a+bi\ne0}:
+
+\begin{itemize}
+\item El \textbf{mòdul} és la longitud del vector: \fmm{\ r=|z|=\sqrt{a^2+b^2}}.
+\item L'\textbf{argument} és l'angle \fmm{\alpha=\arg(z)} que forma el vector amb l'eix real positiu: \fmm{\ \text{tg}\,\alpha=\dfrac ba}, amb \fmm{\alpha} en el quadrant del punt \fmm{(a,b)}.
+\end{itemize}
+
+La \textbf{forma polar} és \fmm{z=r_\alpha}. Com que \fmm{a=r\cos\alpha} i \fmm{b=r\sin\alpha}, també es pot escriure en \textbf{forma trigonomètrica}:
+
+\fmdisp{z=r_\alpha=r\,(\cos\alpha+i\sin\alpha)}
+\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/5b16e99b91a0.pdf}\par}\par\smallskip{\centering\footnotesize El mòdul és la distància a l'origen; l'argument, l'angle.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Per a \fmm{z=a+bi\ne0}:
+
+\begin{itemize}
+\item El \textbf{mòdul} és la longitud del vector: \fmm{\ r=|z|=\sqrt{a^2+b^2}}.
+\item L'\textbf{argument} és l'angle \fmm{\alpha=\arg(z)} que forma el vector amb l'eix real positiu: \fmm{\ \text{tg}\,\alpha=\dfrac ba}, amb \fmm{\alpha} en el quadrant del punt \fmm{(a,b)}.
+\end{itemize}
+
+La \textbf{forma polar} és \fmm{z=r_\alpha}. Com que \fmm{a=r\cos\alpha} i \fmm{b=r\sin\alpha}, també es pot escriure en \textbf{forma trigonomètrica}:
+
+\fmdisp{z=r_\alpha=r\,(\cos\alpha+i\sin\alpha)}
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/5b16e99b91a0.pdf}\par}\par\smallskip{\centering\footnotesize El mòdul és la distància a l'origen; l'argument, l'angle.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+
+L'argument es dona normalment en \fmm{[0^\circ,360^\circ)}. Si li sumem o restem voltes senceres obtenim el mateix complex: \fmm{r_\alpha=r_{\alpha+360^\circ k}}. El complex \fmm{0} té mòdul 0 i no té argument.
+\end{fmdef}\global\fmstackfalse
+
+\fmboxneed{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De binòmica a polar}
+
+\fmdisp{r=\sqrt{a^2+b^2},\qquad \text{tg}\,\alpha=\frac ba}
+
+i triem \fmm{\alpha} en el quadrant on és el punt.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De polar a binòmica}
+
+\fmdisp{a=r\cos\alpha,\qquad b=r\sin\alpha}
+\end{minipage}\par\medskip}
+\begin{fmprop}{Pas d'una forma a l'altra}
+\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De binòmica a polar}
+
+\fmdisp{r=\sqrt{a^2+b^2},\qquad \text{tg}\,\alpha=\frac ba}
+
+i triem \fmm{\alpha} en el quadrant on és el punt.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \textbf{De polar a binòmica}
+
+\fmdisp{a=r\cos\alpha,\qquad b=r\sin\alpha}
+\end{minipage}\par\medskip
+
+\begin{fmnote}\fmuline{Compte amb el quadrant}: la calculadora dona per a \fmm{\text{arctg}} un angle entre \fmm{-90^\circ} i \fmm{90^\circ}. Si \fmm{a\lt0} (segon o tercer quadrant) cal sumar-li \fmm{180^\circ}; si \fmm{a\gt0} i \fmm{b\lt0} (quart quadrant), \fmm{360^\circ}. Fes sempre un dibuix ràpid per a saber on és el punt.\end{fmnote}
+
+\begin{center}\renewcommand{\arraystretch}{1.5}\small\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}\toprule
+\textbf{Complex} & \textbf{Real positiu} & \textbf{Imaginari pur positiu} & \textbf{Real negatiu} & \textbf{Imaginari pur negatiu}\\\midrule
+Exemple & $5=5_{0^\circ}$ & $5i=5_{90^\circ}$ & $-5=5_{180^\circ}$ & $-5i=5_{270^\circ}$\\[3pt]
+\bottomrule\end{tabularx}\end{center}
+
+Si \fmm{z=r_\alpha}, aleshores el conjugat és \fmm{\overline z=r_{-\alpha}=r_{360^\circ-\alpha}} i l'oposat, \fmm{-z=r_{\alpha+180^\circ}}.
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Exemple resolt: canvis de forma}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Passa a forma polar \fmm{z=-2+2i}.
+
+\fmm{r=\sqrt{(-2)^2+2^2}=\sqrt8=2\sqrt2}
+
+\fmm{\text{tg}\,\alpha=\dfrac{2}{-2}=-1}. El punt \fmm{(-2,2)} és del segon quadrant: \fmm{\ \alpha=-45^\circ+180^\circ=135^\circ}.
+
+\fmm{z={2\sqrt2}_{\,135^\circ}=2\sqrt2\,(\cos135^\circ+i\sin135^\circ)}
+\newpage
+\item Passa a forma polar \fmm{z=1-\sqrt3\,i}.
+
+\fmm{r=\sqrt{1+3}=2,\qquad \text{tg}\,\alpha=-\sqrt3}, quart quadrant: \fmm{\ \alpha=-60^\circ+360^\circ=300^\circ}.
+
+\fmm{z=2_{300^\circ}}
+\item Passa a forma binòmica \fmm{4_{150^\circ}} i \fmm{6_{270^\circ}}.
+
+\fmm{4_{150^\circ}=4\cos150^\circ+4i\sin150^\circ=4\left(-\dfrac{\sqrt3}{2}\right)+4\cdot\dfrac12\,i=-2\sqrt3+2i}
+
+\fmm{6_{270^\circ}} està sobre la part negativa de l'eix imaginari: \fmm{\ 6_{270^\circ}=-6i}.
+\end{enumerate}
+\end{fmex}
+
+\fmheadboxalt{
+\section{Producte, quocient i potències en forma polar}\hypertarget{sec5}{}
+}{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Per a \textbf{multiplicar}, es multipliquen els mòduls i se sumen els arguments; per a \textbf{dividir}, es divideixen els mòduls i es resten els arguments:
+
+\fmdisp{r_\alpha\cdot s_\beta=(r\cdot s)_{\alpha+\beta},\qquad \frac{r_\alpha}{s_\beta}=\left(\frac rs\right)_{\alpha-\beta}}
+
+En particular, \fmm{\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}}.
+
+\textbf{Interpretació geomètrica}: multiplicar per \fmm{s_\beta} és \textbf{girar} el vector un angle \fmm{\beta} (en sentit antihorari) i \textbf{dilatar-lo} \fmm{s} vegades. Multiplicar per \fmm{i=1_{90^\circ}} és girar \fmm{90^\circ}.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/0ee1376ad127.pdf}\par}\par\smallskip{\centering\footnotesize El producte gira \fmm{z_1} l'angle de \fmm{z_2} i en multiplica la longitud.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmprop}{Producte i quocient}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Per a \textbf{multiplicar}, es multipliquen els mòduls i se sumen els arguments; per a \textbf{dividir}, es divideixen els mòduls i es resten els arguments:
+
+\fmdisp{r_\alpha\cdot s_\beta=(r\cdot s)_{\alpha+\beta},\qquad \frac{r_\alpha}{s_\beta}=\left(\frac rs\right)_{\alpha-\beta}}
+
+En particular, \fmm{\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}}.
+
+\textbf{Interpretació geomètrica}: multiplicar per \fmm{s_\beta} és \textbf{girar} el vector un angle \fmm{\beta} (en sentit antihorari) i \textbf{dilatar-lo} \fmm{s} vegades. Multiplicar per \fmm{i=1_{90^\circ}} és girar \fmm{90^\circ}.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/0ee1376ad127.pdf}\par}\par\smallskip{\centering\footnotesize El producte gira \fmm{z_1} l'angle de \fmm{z_2} i en multiplica la longitud.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Per a \textbf{multiplicar}, es multipliquen els mòduls i se sumen els arguments; per a \textbf{dividir}, es divideixen els mòduls i es resten els arguments:
+
+\fmdisp{r_\alpha\cdot s_\beta=(r\cdot s)_{\alpha+\beta},\qquad \frac{r_\alpha}{s_\beta}=\left(\frac rs\right)_{\alpha-\beta}}
+
+En particular, \fmm{\dfrac1{r_\alpha}=\left(\dfrac1r\right)_{-\alpha}}.
+
+\textbf{Interpretació geomètrica}: multiplicar per \fmm{s_\beta} és \textbf{girar} el vector un angle \fmm{\beta} (en sentit antihorari) i \textbf{dilatar-lo} \fmm{s} vegades. Multiplicar per \fmm{i=1_{90^\circ}} és girar \fmm{90^\circ}.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/0ee1376ad127.pdf}\par}\par\smallskip{\centering\footnotesize El producte gira \fmm{z_1} l'angle de \fmm{z_2} i en multiplica la longitud.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+
+\textbf{Demostració}. Amb les fórmules del sinus i el cosinus de la suma:
+
+\fmdisp{\begin{gathered}r(\cos\alpha+i\sin\alpha)\cdot s(\cos\beta+i\sin\beta)=\\[3pt]=rs\big[(\cos\alpha\cos\beta-\sin\alpha\sin\beta)+i\,(\sin\alpha\cos\beta+\cos\alpha\sin\beta)\big]=\\[3pt]=rs\big[\cos(\alpha+\beta)+i\sin(\alpha+\beta)\big]\end{gathered}}
+
+\end{fmprop}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmprop}{Potències. Fórmula de De Moivre}
+Una potència és un producte de factors iguals: s'eleva el mòdul i es multiplica l'argument per l'exponent.
+
+\fmdisp{(r_\alpha)^n=(r^n)_{n\alpha}}
+
+Si \fmm{r=1} s'obté la \textbf{fórmula de De Moivre}:
+
+\fmdisp{(\cos\alpha+i\sin\alpha)^n=\cos n\alpha+i\sin n\alpha}
+
+\end{fmprop}
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Exemple resolt}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Calcula \fmm{2_{40^\circ}\cdot3_{110^\circ}} i \fmm{\dfrac{8_{70^\circ}}{2_{250^\circ}}}.
+
+\fmm{2_{40^\circ}\cdot3_{110^\circ}=6_{150^\circ}}
+
+\fmm{\dfrac{8_{70^\circ}}{2_{250^\circ}}=4_{-180^\circ}=4_{180^\circ}=-4}
+\item Calcula \fmm{(1+i)^{10}}.
+
+Primer, en forma polar: \fmm{\ 1+i=\sqrt2_{\,45^\circ}}.
+
+\fmm{(\sqrt2_{\,45^\circ})^{10}=(\sqrt2^{\,10})_{450^\circ}=32_{90^\circ}=32i}
+\item Calcula \fmm{(-1+\sqrt3\,i)^6}.
+
+\fmm{r=2}; segon quadrant, \fmm{\ \alpha=180^\circ-60^\circ=120^\circ}: \fmm{\ -1+\sqrt3\,i=2_{120^\circ}}.
+
+\fmm{(2_{120^\circ})^6=64_{720^\circ}=64_{0^\circ}=64}
+\item Els vèrtexs d'un triangle equilàter són \fmm{O}, \fmm{A=4} i \fmm{B} (en el primer quadrant). Troba \fmm{B}.
+
+\fmm{B} s'obté girant \fmm{A} \fmm{60^\circ} al voltant de l'origen, és a dir, multiplicant per \fmm{1_{60^\circ}}:
+
+\fmm{B=4_{0^\circ}\cdot1_{60^\circ}=4_{60^\circ}=4\cos60^\circ+4i\sin60^\circ=2+2\sqrt3\,i}
+\item Fes servir la fórmula de De Moivre per a obtenir \fmm{\cos2\alpha} i \fmm{\sin2\alpha}.
+
+\fmm{\cos2\alpha+i\sin2\alpha=(\cos\alpha+i\sin\alpha)^2=\cos^2\alpha-\sin^2\alpha+2i\sin\alpha\cos\alpha}
+
+Igualant les parts reals i les imaginàries: \fmm{\ \cos2\alpha=\cos^2\alpha-\sin^2\alpha,\ \ \sin2\alpha=2\sin\alpha\cos\alpha}.
+\end{enumerate}
+\end{fmex}
+
+\fmheadboxalt{
+\section{Arrels de nombres complexos}\hypertarget{sec6}{}
+}{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Un complex \fmm{w} és una \textbf{arrel \fmm{n}-èsima} de \fmm{z} si \fmm{w^n=z}. Si \fmm{w=s_\beta} i \fmm{z=r_\alpha}, ha de ser \fmm{s^n=r} i \fmm{n\beta=\alpha+360^\circ k}. Per tant, tot complex \fmm{z\ne0} té exactament \fmm{n} arrels \fmm{n}-èsimes:
+
+\fmdisp{\sqrt[n]{r_\alpha}=\left(\sqrt[n]{r}\right)_{\frac{\alpha+360^\circ k}{n}}}
+
+\fmdisp{\text{amb}\ \ k=0,1,\dots,n-1}
+
+Totes tenen el mateix mòdul, \fmm{\sqrt[n]r} (l'arrel real positiva), i els arguments van de \fmm{\frac{360^\circ}{n}} en \fmm{\frac{360^\circ}{n}}: els afixos són els \textbf{vèrtexs d'un polígon regular de \fmm{n} costats} centrat en l'origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/6d9e9ed53d64.pdf}\par}\par\smallskip{\centering\footnotesize Les tres arrels cúbiques de \fmm{-8=8_{180^\circ}} formen un triangle equilàter.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}
+\begin{fmdef}{Arrels $n$-èsimes}
+\fmtwoin{\par\noindent \begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright Un complex \fmm{w} és una \textbf{arrel \fmm{n}-èsima} de \fmm{z} si \fmm{w^n=z}. Si \fmm{w=s_\beta} i \fmm{z=r_\alpha}, ha de ser \fmm{s^n=r} i \fmm{n\beta=\alpha+360^\circ k}. Per tant, tot complex \fmm{z\ne0} té exactament \fmm{n} arrels \fmm{n}-èsimes:
+
+\fmdisp{\sqrt[n]{r_\alpha}=\left(\sqrt[n]{r}\right)_{\frac{\alpha+360^\circ k}{n}}}
+
+\fmdisp{\text{amb}\ \ k=0,1,\dots,n-1}
+
+Totes tenen el mateix mòdul, \fmm{\sqrt[n]r} (l'arrel real positiva), i els arguments van de \fmm{\frac{360^\circ}{n}} en \fmm{\frac{360^\circ}{n}}: els afixos són els \textbf{vèrtexs d'un polígon regular de \fmm{n} costats} centrat en l'origen.\end{minipage}\hfill\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\raggedright \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/6d9e9ed53d64.pdf}\par}\par\smallskip{\centering\footnotesize Les tres arrels cúbiques de \fmm{-8=8_{180^\circ}} formen un triangle equilàter.\par}\end{minipage}\par\medskip\end{minipage}\par\medskip}{
+
+Un complex \fmm{w} és una \textbf{arrel \fmm{n}-èsima} de \fmm{z} si \fmm{w^n=z}. Si \fmm{w=s_\beta} i \fmm{z=r_\alpha}, ha de ser \fmm{s^n=r} i \fmm{n\beta=\alpha+360^\circ k}. Per tant, tot complex \fmm{z\ne0} té exactament \fmm{n} arrels \fmm{n}-èsimes:
+
+\fmdisp{\sqrt[n]{r_\alpha}=\left(\sqrt[n]{r}\right)_{\frac{\alpha+360^\circ k}{n}}}
+
+\fmdisp{\text{amb}\ \ k=0,1,\dots,n-1}
+
+Totes tenen el mateix mòdul, \fmm{\sqrt[n]r} (l'arrel real positiva), i els arguments van de \fmm{\frac{360^\circ}{n}} en \fmm{\frac{360^\circ}{n}}: els afixos són els \textbf{vèrtexs d'un polígon regular de \fmm{n} costats} centrat en l'origen.
+
+\begin{center}\begin{minipage}{0.62\linewidth}\centering \par\medskip\begin{minipage}{\linewidth}{\centering \includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figs/6d9e9ed53d64.pdf}\par}\par\smallskip{\centering\footnotesize Les tres arrels cúbiques de \fmm{-8=8_{180^\circ}} formen un triangle equilàter.\par}\end{minipage}\par\medskip\end{minipage}\end{center}
+}
+\end{fmdef}\global\fmstackfalse
+
+\Needspace{5\baselineskip}
+\begin{fmex}{Exemple resolt}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item Calcula les arrels cúbiques de \fmm{-8}.
+
+\fmm{-8=8_{180^\circ}\ \Rightarrow\ \sqrt[3]{8_{180^\circ}}=2_{\frac{180^\circ+360^\circ k}{3}}=2_{60^\circ+120^\circ k}}
+
+\fmm{k=0:\ 2_{60^\circ}=1+\sqrt3\,i;\quad k=1:\ 2_{180^\circ}=-2;\quad k=2:\ 2_{300^\circ}=1-\sqrt3\,i}
+
+Amb \fmm{k=3} tornaríem a \fmm{2_{420^\circ}=2_{60^\circ}}: ja no n'hi ha més. Una de les arrels és la real, \fmm{-2}, i les altres dues són conjugades.
+\item Resol l'equació \fmm{x^4+16=0}.
+
+\fmm{x=\sqrt[4]{-16}=\sqrt[4]{16_{180^\circ}}=2_{\frac{180^\circ+360^\circ k}{4}}=2_{45^\circ+90^\circ k}}
+
+\fmm{2_{45^\circ}=\sqrt2+\sqrt2\,i,\quad 2_{135^\circ}=-\sqrt2+\sqrt2\,i,\quad 2_{225^\circ}=-\sqrt2-\sqrt2\,i,\quad 2_{315^\circ}=\sqrt2-\sqrt2\,i}
+\item Calcula les arrels quadrades de \fmm{-5+12i} en forma binòmica.
+
+Busquem \fmm{x+yi} amb \fmm{(x+yi)^2=-5+12i}: \fmm{\ x^2-y^2+2xyi=-5+12i\ \Rightarrow\ \left\{\begin{array}{l}x^2-y^2=-5\\2xy=12\end{array}\right.}
+
+\fmm{y=\dfrac6x\ \Rightarrow\ x^2-\dfrac{36}{x^2}=-5\ \Rightarrow\ x^4+5x^2-36=0\ \Rightarrow\ x^2=4} (l'altra solució, \fmm{x^2=-9}, no val perquè \fmm{x} és real).
+
+\fmm{x=2,\ y=3\ } o \fmm{\ x=-2,\ y=-3}: les arrels són \fmm{\ \pm(2+3i)}.
+\end{enumerate}
+\end{fmex}
+
+  
+\end{document}
