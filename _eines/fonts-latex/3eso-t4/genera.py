@@ -169,16 +169,16 @@ S_.append(("Suma i resta de polinomis", [
      tasks(1, [r'$\res{%s}$' % pt('(4x^4-3x^2+2x)+(x^3+5x^2-2x+7)'), r'$\res{%s}$' % pt('(x^3-6x+1)-(2x^3+x^2-6x-4)')])),
  (2, r"Amb els polinomis de l'exercici @S5E1@, calcula:" + tasks(3, ['$P-Q+R$', '$P-(Q-R)$', '$P-(Q+R)$']),
      tasks(3, [r'$\res{%s}$' % pt('(%s)-(%s)+(%s)' % (P5, Q5, R5)), r'$\res{%s}$' % pt('(%s)-((%s)-(%s))' % (P5, Q5, R5)), r'$\res{%s}$' % pt('(%s)-((%s)+(%s))' % (P5, Q5, R5))])),
- (2, r"Amb els polinomis de l'exercici @S5E1@, calcula $2P+3Q$ i $P-2R$.",
-     r'$2P+3Q=\res{%s}$; \quad $P-2R=\res{%s}$' % (pt('2(%s)+3(%s)' % (P5, Q5)), pt('(%s)-2(%s)' % (P5, R5)))),
  (2, r"Opera i redueix:" + tasks(1, [r'$(5x^2y-3xy+y^2)-(2x^2y+xy-4y^2)$', r'$(a^2-2ab+b^2)+(a^2+2ab+b^2)-(2a^2-b^2)$']),
      tasks(2, [r'$\res{%s}$' % pt('(5x^2y-3xy+y^2)-(2x^2y+xy-4y^2)'), r'$\res{%s}$' % pt('(a^2-2ab+b^2)+(a^2+2ab+b^2)-(2a^2-b^2)')])),
- (3, r"Troba el polinomi $X(x)$ en cada cas:" + tasks(1, [r'$P(x)+X(x)=Q(x)$, \ amb $P$ i $Q$ els de l\'exercici @S5E1@.', r'$(2x^3+x-1)-X(x)=x^3-4x^2+3$']),
+ (3, r"Troba el polinomi $X(x)$ en cada cas:" + tasks(1, [r"$P(x)+X(x)=Q(x)$, \ amb $P$ i $Q$ els de l'exercici @S5E1@.", r'$(2x^3+x-1)-X(x)=x^3-4x^2+3$']),
      tasks(1, [r'$X=Q-P=\res{%s}$' % pt('(%s)-(%s)' % (Q5, P5)), r'$X=(2x^3+x-1)-(x^3-4x^2+3)=\res{%s}$' % pt('(2x^3+x-1)-(x^3-4x^2+3)')])),
 ]))
 
 # =====================================================================
 S_.append(("Producte de polinomis", [
+ (2, r"Amb els polinomis de l'exercici @S5E1@, calcula $2P+3Q$ i $P-2R$.",
+     r'$2P+3Q=\res{%s}$; \quad $P-2R=\res{%s}$' % (pt('2(%s)+3(%s)' % (P5, Q5)), pt('(%s)-2(%s)' % (P5, R5)))),
  (1, r"Multiplica:" + ops(['3x(2x^2-5x+4)', '-2x^2(x^3-3x+1)', '4ab(a-2b)', '-x(x^2-x-1)'], 2)[0]
      + recorda(r"Multipliquem el monomi per \textbf{cada terme} del polinomi (propietat distributiva)."), ops(['3x(2x^2-5x+4)', '-2x^2(x^3-3x+1)', '4ab(a-2b)', '-x(x^2-x-1)'], 2)[1]),
  (1, r"Multiplica:" + ops(['(x+3)(x+5)', '(x-4)(x+2)', '(2x-1)(x-3)', '(3x+2)(2x-5)'], 2)[0], ops(['(x+3)(x+5)', '(x-4)(x+2)', '(2x-1)(x-3)', '(3x+2)(2x-5)'], 2)[1]),
@@ -226,8 +226,6 @@ S_.append(("Extracció de factor comú", [
  (1, r"Trau factor comú:" + fcs(FC2, 2)[0], fcs(FC2, 2)[1]),
  (2, r"Trau factor comú un binomi:" + fcs(FC3, 3)[0], fcs(FC3, 3)[1]),
  (2, r"Factoritza al màxim: primer trau factor comú i després aplica una identitat notable." + fcs(FC4, 3)[0], fcs(FC4, 2)[1]),
- (3, r"Calcula de la manera més ràpida traient factor comú:" + tasks(3, [r'$13\cdot47+13\cdot53$', r'$98^2+2\cdot98$', r'$37\cdot25+37\cdot75$']),
-     tasks(3, [r'$13\cdot100=\res{1300}$', r'$98\cdot100=\res{9800}$', r'$37\cdot100=\res{3700}$'])),
  (3, r"A un rectangle de costats $x$ i $x+3$ li llevem un rectangle de costats $3$ i $x+3$. Escriu l'àrea que queda, trau factor comú i comprova que és una diferència de quadrats.",
      r"$x(x+3)-3(x+3)=\res{(x+3)(x-3)}=x^2-9$."),
 ]))
@@ -235,17 +233,20 @@ for lst in (FC1, FC2, FC3, FC4): [chk(f, g) for f, g in lst]
 chk('x(x+3)-3(x+3)', 'x^2-9')
 
 # =====================================================================
-DV1 = [('x^2+7x+10', 'x+2'), ('x^2-3x+5', 'x-1'), ('2x^2+x-3', 'x-1')]
-DV2 = [('x^3-2x^2+3x-1', 'x-2'), ('3x^3+x-4', 'x+1')]
-DV3 = [('x^4-2x^3+x-3', 'x^2+1'), ('2x^4+x^3-3x^2+x', 'x^2-x+2')]
+DV1 = [('x^2+7x+10', 'x+2'), ('x^2-3x+5', 'x-1'), ('2x^2+x-3', 'x-1'), ('2x^2+5x-11', '2x-3'), ('5x^2-9x+1', '5x+1'), ('6x^2+x-2', '3x+2')]
+DV2 = [('x^3-2x^2+3x-1', 'x-2'), ('3x^3+x-4', 'x+1'), ('2x^3-x^2+8', '2x+3'), ('3x^3+8x^2+3', '3x-1'), ('4x^4-3x^2+x-2', '2x-1')]
+DV3 = [('x^4-2x^3+x-3', 'x^2+1'), ('2x^4+x^3-3x^2+x', 'x^2-x+2'), ('x^5-3x^3+2x^2-x+4', 'x^2-2x+1'), ('4x^3-4x^2-6x+7', '2x^2+x-1'),
+       ('6x^4-x^3+4x^2+7x-5', '2x^2-x+3'), ('x^5-2x^4+3x^2-1', 'x^3-x+1')]
+for D_, d_ in DV1 + DV2 + DV3:  # sense fraccions: quocient i residu amb coeficients enters
+    assert all(sp.Rational(c).q == 1 for e_ in dv(D_, d_) for c in sp.Poly(e_, x).all_coeffs()), (D_, d_)
 def dq(lst, n): return tasks(n, ['$(%s):(%s)$' % (tx(D), tx(d)) for D, d in lst])
 def ds(lst): return tasks(1, [dvsol(D, d) for D, d in lst])
 S_.append(("Divisió de polinomis", [
  (1, r"Fes aquestes divisions i indica el quocient i el residu:" + dq(DV1, 3) + recorda(r"Seguim dividint fins que el grau del residu siga \textbf{menor} que el del divisor. Comprovació: $D=d\cdot C+R$."), ds(DV1)),
  (1, r"Divideix. Compte amb els termes que falten en el dividend:" + dq(DV2, 2), ds(DV2)),
- (2, r"Divideix:" + dq(DV3, 1), ds(DV3)),
- (2, r"Divideix $(6x^3-x^2+4x-5):(2x-1)$ i comprova el resultat amb la prova de la divisió.",
-     dvsol('6x^3-x^2+4x-5', '2x-1') + r". \ Prova: $(2x-1)(%s)+(%s)=%s$." % (pt(dv('6x^3-x^2+4x-5', '2x-1')[0]), pt(dv('6x^3-x^2+4x-5', '2x-1')[1]), pt('6x^3-x^2+4x-5'))),
+ (2, r"Divideix:" + dq(DV3, 2), ds(DV3)),
+ (2, r"Divideix $(6x^3-x^2+3x-5):(2x-1)$ i comprova el resultat amb la prova de la divisió.",
+     dvsol('6x^3-x^2+3x-5', '2x-1') + r". \ Prova: $(2x-1)(%s)+(%s)=%s$." % (pt(dv('6x^3-x^2+3x-5', '2x-1')[0]), pt(dv('6x^3-x^2+3x-5', '2x-1')[1]), pt('6x^3-x^2+3x-5'))),
  (2, r"En una divisió de polinomis, el divisor és $x^2-3$, el quocient $2x+1$ i el residu $x-4$. Quin és el dividend?",
      r"$D=(x^2-3)(2x+1)+(x-4)=\res{%s}$" % pt('(x^2-3)(2x+1)+(x-4)')),
  (3, r"En dividir $D(x)=x^3+x^2-3x+5$ entre un polinomi $d(x)$ obtenim de quocient $x+2$ i de residu $-2x+3$. Troba $d(x)$.",

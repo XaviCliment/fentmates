@@ -169,8 +169,6 @@ S_.append(("Suma y resta de polinomios", [
      tasks(1, [r'$\res{%s}$' % pt('(4x^4-3x^2+2x)+(x^3+5x^2-2x+7)'), r'$\res{%s}$' % pt('(x^3-6x+1)-(2x^3+x^2-6x-4)')])),
  (2, r"Con los polinomios del ejercicio @S5E1@, calcula:" + tasks(3, ['$P-Q+R$', '$P-(Q-R)$', '$P-(Q+R)$']),
      tasks(3, [r'$\res{%s}$' % pt('(%s)-(%s)+(%s)' % (P5, Q5, R5)), r'$\res{%s}$' % pt('(%s)-((%s)-(%s))' % (P5, Q5, R5)), r'$\res{%s}$' % pt('(%s)-((%s)+(%s))' % (P5, Q5, R5))])),
- (2, r"Con los polinomios del ejercicio @S5E1@, calcula $2P+3Q$ y $P-2R$.",
-     r'$2P+3Q=\res{%s}$; \quad $P-2R=\res{%s}$' % (pt('2(%s)+3(%s)' % (P5, Q5)), pt('(%s)-2(%s)' % (P5, R5)))),
  (2, r"Opera y reduce:" + tasks(1, [r'$(5x^2y-3xy+y^2)-(2x^2y+xy-4y^2)$', r'$(a^2-2ab+b^2)+(a^2+2ab+b^2)-(2a^2-b^2)$']),
      tasks(2, [r'$\res{%s}$' % pt('(5x^2y-3xy+y^2)-(2x^2y+xy-4y^2)'), r'$\res{%s}$' % pt('(a^2-2ab+b^2)+(a^2+2ab+b^2)-(2a^2-b^2)')])),
  (3, r"Halla el polinomio $X(x)$ en cada caso:" + tasks(1, [r'$P(x)+X(x)=Q(x)$, \ con $P$ y $Q$ los del ejercicio @S5E1@.', r'$(2x^3+x-1)-X(x)=x^3-4x^2+3$']),
@@ -179,6 +177,8 @@ S_.append(("Suma y resta de polinomios", [
 
 # =====================================================================
 S_.append(("Producto de polinomios", [
+ (2, r"Con los polinomios del ejercicio @S5E1@, calcula $2P+3Q$ y $P-2R$.",
+     r'$2P+3Q=\res{%s}$; \quad $P-2R=\res{%s}$' % (pt('2(%s)+3(%s)' % (P5, Q5)), pt('(%s)-2(%s)' % (P5, R5)))),
  (1, r"Multiplica:" + ops(['3x(2x^2-5x+4)', '-2x^2(x^3-3x+1)', '4ab(a-2b)', '-x(x^2-x-1)'], 2)[0]
      + recorda(r"Multiplicamos el monomio por \textbf{cada término} del polinomio (propiedad distributiva)."), ops(['3x(2x^2-5x+4)', '-2x^2(x^3-3x+1)', '4ab(a-2b)', '-x(x^2-x-1)'], 2)[1]),
  (1, r"Multiplica:" + ops(['(x+3)(x+5)', '(x-4)(x+2)', '(2x-1)(x-3)', '(3x+2)(2x-5)'], 2)[0], ops(['(x+3)(x+5)', '(x-4)(x+2)', '(2x-1)(x-3)', '(3x+2)(2x-5)'], 2)[1]),
@@ -226,8 +226,6 @@ S_.append(("Extracción de factor común", [
  (1, r"Saca factor común:" + fcs(FC2, 2)[0], fcs(FC2, 2)[1]),
  (2, r"Saca factor común un binomio:" + fcs(FC3, 3)[0], fcs(FC3, 3)[1]),
  (2, r"Factoriza al máximo: primero saca factor común y después aplica una identidad notable." + fcs(FC4, 3)[0], fcs(FC4, 2)[1]),
- (3, r"Calcula de la manera más rápida sacando factor común:" + tasks(3, [r'$13\cdot47+13\cdot53$', r'$98^2+2\cdot98$', r'$37\cdot25+37\cdot75$']),
-     tasks(3, [r'$13\cdot100=\res{1300}$', r'$98\cdot100=\res{9800}$', r'$37\cdot100=\res{3700}$'])),
  (3, r"A un rectángulo de lados $x$ y $x+3$ le quitamos un rectángulo de lados $3$ y $x+3$. Escribe el área que queda, saca factor común y comprueba que es una diferencia de cuadrados.",
      r"$x(x+3)-3(x+3)=\res{(x+3)(x-3)}=x^2-9$."),
 ]))
@@ -235,17 +233,20 @@ for lst in (FC1, FC2, FC3, FC4): [chk(f, g) for f, g in lst]
 chk('x(x+3)-3(x+3)', 'x^2-9')
 
 # =====================================================================
-DV1 = [('x^2+7x+10', 'x+2'), ('x^2-3x+5', 'x-1'), ('2x^2+x-3', 'x-1')]
-DV2 = [('x^3-2x^2+3x-1', 'x-2'), ('3x^3+x-4', 'x+1')]
-DV3 = [('x^4-2x^3+x-3', 'x^2+1'), ('2x^4+x^3-3x^2+x', 'x^2-x+2')]
+DV1 = [('x^2+7x+10', 'x+2'), ('x^2-3x+5', 'x-1'), ('2x^2+x-3', 'x-1'), ('2x^2+5x-11', '2x-3'), ('5x^2-9x+1', '5x+1'), ('6x^2+x-2', '3x+2')]
+DV2 = [('x^3-2x^2+3x-1', 'x-2'), ('3x^3+x-4', 'x+1'), ('2x^3-x^2+8', '2x+3'), ('3x^3+8x^2+3', '3x-1'), ('4x^4-3x^2+x-2', '2x-1')]
+DV3 = [('x^4-2x^3+x-3', 'x^2+1'), ('2x^4+x^3-3x^2+x', 'x^2-x+2'), ('x^5-3x^3+2x^2-x+4', 'x^2-2x+1'), ('4x^3-4x^2-6x+7', '2x^2+x-1'),
+       ('6x^4-x^3+4x^2+7x-5', '2x^2-x+3'), ('x^5-2x^4+3x^2-1', 'x^3-x+1')]
+for D_, d_ in DV1 + DV2 + DV3:  # sense fraccions: quocient i residu amb coeficients enters
+    assert all(sp.Rational(c).q == 1 for e_ in dv(D_, d_) for c in sp.Poly(e_, x).all_coeffs()), (D_, d_)
 def dq(lst, n): return tasks(n, ['$(%s):(%s)$' % (tx(D), tx(d)) for D, d in lst])
 def ds(lst): return tasks(1, [dvsol(D, d) for D, d in lst])
 S_.append(("División de polinomios", [
  (1, r"Haz estas divisiones e indica el cociente y el resto:" + dq(DV1, 3) + recorda(r"Seguimos dividiendo hasta que el grado del resto sea \textbf{menor} que el del divisor. Comprobación: $D=d\cdot C+R$."), ds(DV1)),
  (1, r"Divide. Cuidado con los términos que faltan en el dividendo:" + dq(DV2, 2), ds(DV2)),
- (2, r"Divide:" + dq(DV3, 1), ds(DV3)),
- (2, r"Divide $(6x^3-x^2+4x-5):(2x-1)$ y comprueba el resultado con la prueba de la división.",
-     dvsol('6x^3-x^2+4x-5', '2x-1') + r". \ Prueba: $(2x-1)(%s)+(%s)=%s$." % (pt(dv('6x^3-x^2+4x-5', '2x-1')[0]), pt(dv('6x^3-x^2+4x-5', '2x-1')[1]), pt('6x^3-x^2+4x-5'))),
+ (2, r"Divide:" + dq(DV3, 2), ds(DV3)),
+ (2, r"Divide $(6x^3-x^2+3x-5):(2x-1)$ y comprueba el resultado con la prueba de la división.",
+     dvsol('6x^3-x^2+3x-5', '2x-1') + r". \ Prueba: $(2x-1)(%s)+(%s)=%s$." % (pt(dv('6x^3-x^2+3x-5', '2x-1')[0]), pt(dv('6x^3-x^2+3x-5', '2x-1')[1]), pt('6x^3-x^2+3x-5'))),
  (2, r"En una división de polinomios, el divisor es $x^2-3$, el cociente $2x+1$ y el resto $x-4$. ¿Cuál es el dividendo?",
      r"$D=(x^2-3)(2x+1)+(x-4)=\res{%s}$" % pt('(x^2-3)(2x+1)+(x-4)')),
  (3, r"Al dividir $D(x)=x^3+x^2-3x+5$ entre un polinomio $d(x)$ obtenemos de cociente $x+2$ y de resto $-2x+3$. Halla $d(x)$.",
