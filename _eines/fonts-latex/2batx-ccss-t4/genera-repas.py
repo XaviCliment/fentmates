@@ -51,7 +51,7 @@ def content(i):
     NE = r'\nexists'
     S = []
 
-    def ex(enun, items, sols, cols=2, scols=1, star=(), extra='', spre=''):
+    def ex(enun, items, sols, cols=3, scols=1, star=(), extra='', spre=''):
         S.append((enun + extra + (tasks(cols, items) if items else ''), spre + (tasks(scols, sols, star) if isinstance(sols, list) else sols)))
 
     # ================================================================== 1. gràfics
@@ -98,6 +98,8 @@ def content(i):
         M(L(PI) + r'\left(\dfrac{x+3}{x-1}\right)^{x}'),
         M(L(MI) + r'\dfrac{x^3-2}{4x^2+x}'),
         M(L(PI) + r'\dfrac{3^x+x^2}{2\cdot3^x-5}'),
+        M(L(MI) + r'\dfrac{1-4x^2}{2x^2+x}'),
+        M(L(PI) + r'\left(\sqrt{x^2+4x}-\sqrt{x^2+x}\right)'),
     ], [
         T('Polinomi: ens quedem amb el terme de major grau. ', 'Polinomio: nos quedamos con el término de mayor grado. ')
         + M(L(PI) + r'(-2x^3)=-2\cdot(+\infty)=\res{-\infty}'),
@@ -123,6 +125,11 @@ def content(i):
         M(r'\frac{\infty}{\infty}' + IND) + T(r' $3^x$ és d’ordre superior a $x^2$; ens quedem amb els termes dominants: ',
                                              r'. $3^x$ es de orden superior a $x^2$; nos quedamos con los términos dominantes: ')
         + M(L(PI) + r'\frac{3^x}{2\cdot3^x}=\res{\frac12}'),
+        M(r'\frac{-\infty}{+\infty}' + IND) + T(' Ens quedem amb els ', ' Nos quedamos con los ') + GR + r':\par '
+        + M(L(MI) + r'\frac{-4x^2}{2x^2}=\frac{-4}{2}=\res{-2}'),
+        M(r'+\infty-\infty' + IND) + ' ' + CONJ + r'\par '
+        + M(r'\frac{\left(\sqrt{x^2+4x}-\sqrt{x^2+x}\right)\left(\sqrt{x^2+4x}+\sqrt{x^2+x}\right)}{\sqrt{x^2+4x}+\sqrt{x^2+x}}=\frac{x^2+4x-\left(x^2+x\right)}{\sqrt{x^2+4x}+\sqrt{x^2+x}}=\frac{3x}{\sqrt{x^2+4x}+\sqrt{x^2+x}}') + r'\par '
+        + M(L(PI) + r'\frac{3x}{\sqrt{x^2+4x}+\sqrt{x^2+x}}=' + L(PI) + r'\frac{3x}{x+x}=\res{\frac32}'),
     ], star=(4, 6, 7))
 
     ex(CALC, [
@@ -174,6 +181,8 @@ def content(i):
         M(L('1') + r'\dfrac{x^3-x^2-x+1}{x^2-3x+2}'),
         M(L('-2') + r'\dfrac{x-1}{(x+2)^2}'),
         M(L('3') + r'\dfrac{x^2-9}{\sqrt{x+1}-2}'),
+        M(L('-3') + r'\dfrac{x^2+x-6}{x^2+3x}'),
+        M(L('-1') + r'\dfrac{x-2}{x^2+x}'),
     ], [
         T('Substituïm: ', 'Sustituimos: ') + M(L('2') + r'\left(x^3-3x+1\right)=8-6+1=\res{3}'),
         M(r'\frac{\sqrt4-2}{0}=\frac00' + IND) + ' ' + CONJ + r'\par '
@@ -195,6 +204,10 @@ def content(i):
         + kz('-2', r'-\infty', r'-\infty', r'\res{-\infty}', r'\frac{x-1}{(x+2)^2}'),
         M(r'\frac{9-9}{\sqrt4-2}=\frac00' + IND) + ' ' + CONJ + r'\par '
         + M(L('3') + r'\frac{(x^2-9)\left(\sqrt{x+1}+2\right)}{\left(\sqrt{x+1}-2\right)\left(\sqrt{x+1}+2\right)}=' + L('3') + r'\frac{(x-3)(x+3)\left(\sqrt{x+1}+2\right)}{x+1-4}=$\par$\displaystyle =' + L('3') + r'(x+3)\left(\sqrt{x+1}+2\right)=6\cdot4=\res{24}'),
+        M(r'\frac{9-3-6}{9-9}=\frac00' + IND) + T(' Factoritzem ($x^2+x-6=0\\Rightarrow x=2,\\ x=-3$):', ' Factorizamos ($x^2+x-6=0\\Rightarrow x=2,\\ x=-3$):') + r'\par '
+        + M(L('-3') + r'\frac{(x+3)(x-2)}{x(x+3)}=' + L('-3') + r'\frac{x-2}{x}=\frac{-5}{-3}=\res{\frac53}'),
+        M(r'\frac{-3}{0}') + T(r': estudiem els laterals ($x=-1{,}1$: $\frac{-}{(-)(-)}<0$; \ $x=-0{,}9$: $\frac{-}{(-)(+)}>0$).', r': estudiamos los laterales ($x=-1{,}1$: $\frac{-}{(-)(-)}<0$; \ $x=-0{,}9$: $\frac{-}{(-)(+)}>0$).') + r'\par '
+        + kz('-1', r'-\infty', r'+\infty', r'\res{' + NE + r'}', r'\frac{x-2}{x^2+x}'),
     ], star=(1, 2, 6, 7, 8, 9))
 
     ex(CALC, [
@@ -269,6 +282,7 @@ CHK = [
     (lambda x: -2*x**3+5*x*x-1, I, -I), (lambda x: (3*x*x-x+1)/(6*x*x+5), I, .5), (lambda x: x**4/2**x, 700, 0), (lambda x: 2*x**3-5*x*x+1, -I, -I),
     (lambda x: (2*x*x+3)/(x+1)-2*x, I, -2), (lambda x: 2+3*e(-x), 700, 2), (lambda x: sq(x*x+6*x)-x, I, 3), (lambda x: ((x+3)/(x-1))**x, I, E**4),
     (lambda x: (x**3-2)/(4*x*x+x), -I, -I), (lambda x: (3**x+x*x)/(2*3**x-5), 600, .5),
+    (lambda x: sq(x*x+4*x)-sq(x*x+x), I, 1.5), (lambda x: (1-4*x*x)/(2*x*x+x), -I, -2),
     # ex 4
     (lambda x: (5*x+2)/(x*x-3), I, 0), (lambda x: ((2*x*x+1)/(2*x*x-3))**(x*x), 1e3, E**2), (lambda x: .5**x, -700, I),
     (lambda x: (x*x+1)/(x-2)-(x*x-3)/(x+1), I, 3), (lambda x: (sq(4*x*x+1)+x)/(3*x-2), I, 1), (lambda x: e(x)-x**3, 700, I),
@@ -278,6 +292,7 @@ CHK = [
     (lambda x: (x*x-4)/(x*x-5*x+6), 2, -4), (lambda x: (1+2*x)**(1/x), 0, E**2), (lambda x: (1+2*x)**(1/x), 0, E**2, -1), (lambda x: (x*x+3)/(x+3), -1, 2),
     (lambda x: 1/(x-2)-4/(x*x-4), 2, .25), (lambda x: (x**3-x*x-x+1)/(x*x-3*x+2), 1, 0), (lambda x: (x-1)/(x+2)**2, -2, -I), (lambda x: (x-1)/(x+2)**2, -2, -I, -1),
     (lambda x: (x*x-9)/(sq(x+1)-2), 3, 24),
+    (lambda x: (x*x+x-6)/(x*x+3*x), -3, 5/3), (lambda x: (x-2)/(x*x+x), -1, -I, -1), (lambda x: (x-2)/(x*x+x), -1, I),
     # ex 6
     (lambda x: sq(x+4), 5, 3), (lambda x: (x*x-x-2)/(x*x-4*x+4), 2, -I, -1), (lambda x: (x*x-x-2)/(x*x-4*x+4), 2, I),
     (lambda x: ((x+1)/(2*x))**(1/(x-1)), 1, E**-.5), (lambda x: ((x+1)/(2*x))**(1/(x-1)), 1, E**-.5, -1), (lambda x: (x*x+1)/x**2, 0, I), (lambda x: (x*x+1)/x**2, 0, I, -1),
