@@ -35,6 +35,19 @@ Si `url` és un enllaç de YouTube, el vídeo s'obri dins de la web.
 Si `url` està buit, apareix com a "Pròximament".
 
 
+## Novetats
+
+La pàgina `novetats.html` i el bloc «Acabat de publicar» de l'inici es fan sols amb la
+`date` de cada material de `assets/js/materials.js`: posa sempre la data quan afegisques
+un material. Els materials amb `hidden: true` no hi apareixen.
+
+## Icones, enllaços compartits i cercadors
+
+- `python3 _eines/tema/aplica.py`: a més del tema, posa a totes les pàgines les etiquetes
+  per a compartir l'enllaç (títol, descripció i imatge `assets/img/compartir.png`).
+- `python3 _eines/web/icones.py`: torna a fer la icona i la imatge per a compartir a partir del logo.
+- `python3 _eines/web/sitemap.py`: torna a fer `sitemap.xml` (executa'l quan afegisques pàgines).
+
 ## Fórmules (LaTeX)
 
 Escriu-les entre `$...$` (en línia) o `$$...$$` (centrades). Als fitxers .js cal doblar

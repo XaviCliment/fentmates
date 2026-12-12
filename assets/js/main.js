@@ -109,6 +109,7 @@
     }).join("");
     links += '<li class="has-sub' + (levelKey ? " current" : "") + '"><button type="button" class="sub-toggle" aria-expanded="false">' +
       esc(t("nav.courses")) + ICONS.chev + '</button><ul class="sub-menu">' + sub + "</ul></li>";
+    links += navLink("novetats.html", t("nav.news"), page === "novetats");
     links += navLink("pau.html", t("nav.pau"), page === "pau");
     links += navLink("reptes.html", t("nav.challenges"), page === "reptes");
 
@@ -117,7 +118,7 @@
     }).join("");
     h.innerHTML =
       '<div class="container">' +
-
+        '<a class="brand" href="index.html"><img class="brand-img" src="assets/img/logo/horitzontal-fosc.svg" alt="FentMates" width="150" height="30"></a>' +
         '<button class="icon-btn menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="' + esc(t("nav.menu")) + '">' + ICONS.menu + "</button>" +
         '<nav class="main-nav" id="main-nav" aria-label="Principal"><ul>' + links + "</ul></nav>" +
         '<div class="header-tools">' +
@@ -127,9 +128,6 @@
         "</div>" +
       "</div>";
 
-    // la barra del menú va just davall del banner (dalt del banner no hi ha res)
-    var banner = document.querySelector(".hero, .page-hero");
-    if (banner && h.previousElementSibling !== banner) banner.parentNode.insertBefore(h, banner.nextSibling);
 
     h.querySelectorAll("[data-lang]").forEach(function (b) {
       b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
@@ -686,6 +684,82 @@
     setTimeout(function () { els.forEach(function (e) { e.classList.add("in"); }); }, 2000);
   }
 
+
+  /* ---------- novetats (a partir de la data de cada material de materials.js) ---------- */
+  var newsState = { level: "all", days: 8 };
+
+  function newsEntries() {
+    var out = [];
+    Object.keys(LEVELS).forEach(function (k, ki) {
+      var L = LEVELS[k], nums = unitNums(L);
+      (L.units || []).forEach(function (u, i) {
+        visible(u.items).forEach(function (it, j) {
+          if (!it.date || !tx(it.url)) return;
+          out.push({ d: it.date, k: k, ki: ki, i: i, j: j, num: nums[i], u: u, it: it });
+        });
+      });
+    });
+    // més recents primer; el mateix dia, en l'ordre dels cursos i de les unitats
+    out.sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : a.ki - b.ki || a.i - b.i || a.j - b.j; });
+    return out;
+  }
+  // agrupa per dia i, dins de cada dia, per curs i unitat
+  function newsGroups(list) {
+    var days = [], byKey = {};
+    list.forEach(function (e) {
+      var day = days.length && days[days.length - 1].d === e.d ? days[days.length - 1] : null;
+      if (!day) { day = { d: e.d, units: [] }; days.push(day); }
+      var key = e.d + "|" + e.k + "|" + e.i;
+      if (!byKey[key]) { byKey[key] = { d: e.d, k: e.k, i: e.i, num: e.num, u: e.u, items: [] }; day.units.push(byKey[key]); }
+      byKey[key].items.push(e.it);
+    });
+    return days;
+  }
+  function newsUnitHTML(g, withDate) {
+    var L = LEVELS[g.k];
+    var href = g.k + ".html" + (L.cards ? "#u" + g.i : "");
+    var label = (/^\d+$/.test(g.num) ? t("level.unit") + " " + g.num + " · " : "") + tx(g.u.title);
+    var mats = g.items.map(function (it) {
+      var url = tx(it.url), yt = ytId(url);
+      var link = yt ? ' href="' + esc(href) + '"' : ' href="' + esc(url) + '" target="_blank" rel="noopener"';
+      return '<li><a' + link + '><span class="ico" aria-hidden="true">' + (ICONS[it.type] || ICONS.resource) + "</span>" + esc(tx(it.title)) + "</a></li>";
+    }).join("");
+    return '<article class="news-item" style="--c:' + L.color + '">' +
+      (withDate ? '<time class="news-when" datetime="' + g.d + '">' + esc(fmtDate(g.d)) + "</time>" : "") +
+      '<a class="news-unit" href="' + esc(href) + '"><span class="news-level">' + esc(tx(L.name)) + '</span><span class="news-u">' + esc(label) + "</span></a>" +
+      '<ul class="news-mats">' + mats + "</ul></article>";
+  }
+  function renderNews() {
+    var all = newsEntries();
+    var home = el("news-home");
+    if (home) {
+      var units = [];
+      newsGroups(all).some(function (day) { units = units.concat(day.units); return units.length >= 6; });
+      home.innerHTML = units.slice(0, 6).map(function (g) { return newsUnitHTML(g, true); }).join("");
+    }
+    var box = el("news-list");
+    if (!box) return;
+    var f = el("news-filters");
+    if (f) {
+      var present = Object.keys(LEVELS).filter(function (k) { return all.some(function (e) { return e.k === k; }); });
+      f.innerHTML = ["all"].concat(present).map(function (k) {
+        return '<button type="button" class="filter" data-level="' + k + '" aria-pressed="' + (newsState.level === k) + '"' +
+          (k === "all" ? "" : ' style="--c:' + LEVELS[k].color + '"') + ">" + esc(k === "all" ? t("level.all") : tx(LEVELS[k].name)) + "</button>";
+      }).join("");
+      f.querySelectorAll(".filter").forEach(function (b) {
+        b.addEventListener("click", function () { newsState.level = b.getAttribute("data-level"); newsState.days = 8; renderNews(); });
+      });
+    }
+    var days = newsGroups(all.filter(function (e) { return newsState.level === "all" || e.k === newsState.level; }));
+    box.innerHTML = days.length ? days.slice(0, newsState.days).map(function (day) {
+      return '<section class="news-day"><h2 class="news-date"><time datetime="' + day.d + '">' + esc(fmtDate(day.d)) + "</time></h2>" +
+        '<div class="news-grid">' + day.units.map(function (g) { return newsUnitHTML(g, false); }).join("") + "</div></section>";
+    }).join("") + (days.length > newsState.days ? '<button type="button" class="btn news-more" id="news-more">' + esc(t("news.more")) + "</button>" : "")
+      : '<p class="empty">' + esc(t("news.empty")) + "</p>";
+    var more = el("news-more");
+    if (more) more.addEventListener("click", function () { newsState.days += 8; renderNews(); typeset(box); });
+  }
+
   function renderAll() {
     renderHeader();
     renderFooter();
@@ -694,6 +768,7 @@
     renderLevelPage();
     renderPau();
     renderChallenges();
+    renderNews();
     applyI18n();
     typeset(document.querySelector("main"));
   }

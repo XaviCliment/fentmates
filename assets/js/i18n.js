@@ -377,3 +377,35 @@ Object.assign(window.I18N.en, {
   "cu.title": "Did you know…?",
   "cu.more": "More fun facts →"
 });
+
+/* ---------- Novetats ---------- */
+Object.assign(window.I18N.va, {
+  "nav.news": "Novetats",
+  "news.eyebrow": "Novetats",
+  "news.title": "Acabat de publicar",
+  "news.all": "Totes les novetats →",
+  "news.page.title": "Novetats",
+  "news.page.sub": "Els últims materials publicats, del més recent al més antic.",
+  "news.more": "Mostra'n més",
+  "news.empty": "Encara no hi ha novetats en aquest curs."
+});
+Object.assign(window.I18N.es, {
+  "nav.news": "Novedades",
+  "news.eyebrow": "Novedades",
+  "news.title": "Recién publicado",
+  "news.all": "Todas las novedades →",
+  "news.page.title": "Novedades",
+  "news.page.sub": "Los últimos materiales publicados, del más reciente al más antiguo.",
+  "news.more": "Mostrar más",
+  "news.empty": "Todavía no hay novedades en este curso."
+});
+Object.assign(window.I18N.en, {
+  "nav.news": "What's new",
+  "news.eyebrow": "What's new",
+  "news.title": "Just published",
+  "news.all": "Everything new →",
+  "news.page.title": "What's new",
+  "news.page.sub": "The latest materials, newest first.",
+  "news.more": "Show more",
+  "news.empty": "Nothing new in this course yet."
+});
