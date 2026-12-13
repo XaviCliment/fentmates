@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Proposta · Recorregut de la unitat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --navy: #1b2748; --gold: #ffc94d; --coral: #ff7a50; --bg: #f6f7fb; --card: #fff; --line: #e1e5f0; --text: #1b2340; --muted: #5d6685; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); }
+.label { max-width: 1160px; margin: 0 auto; padding: 34px 24px 10px; }
+.label h2 { font: 800 1.45rem Outfit, sans-serif; margin: 0 0 4px; }
+.label p { margin: 0; color: var(--muted); max-width: 860px; line-height: 1.5; }
+.top { max-width: 1160px; margin: 0 auto; padding: 26px 24px 0; }
+.top h1 { font: 800 1.9rem Outfit, sans-serif; margin: 0 0 6px; }
+.top p { color: var(--muted); margin: 0 0 12px; max-width: 860px; line-height: 1.5; }
+.pick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: .9rem; color: var(--muted); }
+.pick button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 13px; font: 600 .86rem Inter, sans-serif; cursor: pointer; color: var(--text); }
+.pick button[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+.pick .reset { margin-left: auto; background: transparent; border: 0; color: #c2410c; text-decoration: underline; }
+.frame { max-width: 1160px; margin: 14px auto 10px; border-radius: 18px; overflow: hidden; box-shadow: 0 14px 40px -18px rgba(27,39,72,.45); background: var(--bg); }
+.bar { height: 60px; background: var(--navy); display: flex; align-items: center; gap: 22px; padding: 0 22px; color: #c3cbe2; font-size: .92rem; }
+.bar img { height: 26px; }
+.bar span.on { background: #fff; color: var(--navy); padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+
+/* capçalera de la unitat (com ara) */
+.uhero { background: var(--c); color: #fff; padding: 26px 40px 24px; }
+.uhero small { opacity: .85; font-size: .82rem; }
+.uhero .kick { display: block; font: 700 .75rem Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .85; margin: 10px 0 2px; }
+.uhero h3 { font: 800 2.2rem Outfit, sans-serif; margin: 0; }
+.uprog { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.uprog .m { flex: 0 1 320px; height: 10px; background: rgba(255,255,255,.3); border-radius: 99px; overflow: hidden; }
+.uprog .m i { display: block; height: 100%; background: #fff; border-radius: 99px; transition: width .3s; }
+.uprog b { font-size: .95rem; }
+
+.body { padding: 24px 40px 34px; }
+.next { display: flex; align-items: center; gap: 16px; background: #fff; border: 2px solid var(--c); border-radius: 16px; padding: 14px 18px; margin-bottom: 26px; }
+.next .ic { font-size: 1.6rem; }
+.next span { color: var(--muted); font-size: .85rem; display: block; }
+.next b { font: 700 1.1rem Outfit, sans-serif; }
+.next a { margin-left: auto; background: var(--coral); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; white-space: nowrap; }
+.done-all { background: #e9f7ef; border-color: #2f9e64; }
+
+.path { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; position: relative; }
+.stage { position: relative; }
+.stage-h { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.num { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font: 800 1rem Outfit, sans-serif; background: #fff; border: 3px solid var(--line); color: var(--muted); flex: none; position: relative; z-index: 1; }
+.stage.full .num { background: #2f9e64; border-color: #2f9e64; color: #fff; }
+.stage.cur .num { border-color: var(--c); color: var(--text); }
+.stage-h b { font: 800 1.1rem Outfit, sans-serif; display: block; }
+.stage-h small { color: var(--muted); font-size: .8rem; }
+.stage:not(:last-child)::after { content: ""; position: absolute; top: 16px; left: 40px; right: -14px; height: 3px; background: var(--line); }
+.stage.full:not(:last-child)::after { background: #2f9e64; }
+.step { display: flex; gap: 10px; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-bottom: 9px; }
+.step.is-done { background: #f3faf6; border-color: #bfe3cd; }
+.step.is-next { border: 2px solid var(--c); }
+.step input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: #2f9e64; flex: none; cursor: pointer; }
+.step a { color: inherit; text-decoration: none; font-weight: 600; font-size: .93rem; line-height: 1.3; }
+.step a:hover { text-decoration: underline; }
+.step small { display: block; color: var(--muted); font-size: .78rem; margin-top: 3px; }
+.step .seen { color: #2f9e64; font-weight: 600; }
+.empty { color: var(--muted); font-size: .85rem; font-style: italic; padding: 6px 2px; }
+
+/* pàgina del curs */
+.course { padding: 24px 40px 30px; }
+.course h3 { font: 800 1.3rem Outfit, sans-serif; margin: 0 0 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: center; }
+.ring { --p: 0; width: 46px; height: 46px; border-radius: 50%; flex: none; display: grid; place-items: center; font: 700 .78rem Inter, sans-serif;
+  background: radial-gradient(closest-side, #fff 76%, transparent 78% 100%), conic-gradient(#2f9e64 calc(var(--p) * 1%), #e8ebf3 0); }
+.card b { font: 700 .98rem Outfit, sans-serif; display: block; }
+.card small { color: var(--muted); font-size: .8rem; }
+.card.cur { border: 2px solid var(--c); }
+
+/* portada */
+.home { padding: 24px 40px 30px; }
+.cont { display: flex; align-items: center; gap: 18px; background: #fff; border: 1px solid var(--line); border-left: 6px solid var(--c); border-radius: 16px; padding: 16px 20px; box-shadow: 0 10px 30px -18px rgba(27,39,72,.4); }
+.cont .ring { width: 58px; height: 58px; font-size: .85rem; }
+.cont span { color: var(--muted); font-size: .85rem; }
+.cont b { display: block; font: 800 1.15rem Outfit, sans-serif; }
+.cont a { margin-left: auto; background: var(--navy); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; white-space: nowrap; }
+.callout { max-width: 1160px; margin: 8px auto 0; padding: 0 24px; }
+.callout div { font-size: .88rem; color: #6b4a00; background: #fff6dc; border: 1px solid #f3dc9b; border-radius: 10px; padding: 9px 13px; }
+@media (max-width: 900px) {
+  .path { grid-template-columns: 1fr 1fr; }
+  .stage::after { display: none; }
+  .uhero, .body, .course, .home { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 560px) { .path { grid-template-columns: 1fr; } .next, .cont { flex-wrap: wrap; } .next a, .cont a { margin-left: 0; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>Proposta 3 · Cada unitat com un recorregut</h1>
+  <p>Els materials de cada unitat s'ordenen en quatre passos (<b>Aprén → Practica → Repassa → Comprova</b>). L'alumne marca el que ha fet i el web li diu quin és el següent pas. El progrés es guarda al seu navegador, sense comptes. Les dades són reals (materials.js): els passos es trien automàticament pel tipus i el títol de cada material, sense tocar cap material.</p>
+  <div class="pick" id="pick"><span>Prova amb:</span></div>
+</div>
+
+<div class="label"><h2>1 · La pàgina de la unitat</h2><p>En lloc de columnes per tipus (Apunts, Exercicis, Calculadora), un camí de quatre passos. Marca alguna casella per veure com canvien la barra, el «Següent pas» i les altres vistes.</p></div>
+<div class="frame" id="f-unit"></div>
+
+<div class="label"><h2>2 · La pàgina del curs</h2><p>Cada targeta d'unitat mostra quant n'has fet. La unitat en què estàs, amb vora de color.</p></div>
+<div class="frame" id="f-course"></div>
+
+<div class="label"><h2>3 · La portada: «Continua on ho vas deixar»</h2><p>Si l'alumne ha començat alguna unitat, la portada li ho recorda just davall del banner (si no, no apareix res).</p></div>
+<div class="frame" id="f-home"></div>
+<div class="callout" style="margin-bottom:60px"><div>El progrés d'aquesta maqueta es guarda a part («Esborra el progrés de prova» el buida) i no toca el web real.</div></div>
+
+<script src="../../assets/js/materials.js"></script>
+<script>
+(function () {
+  "use strict";
+  var L = window.LEVELS, KEY = "fm-prova-recorregut";
+  var TRIES = [["3eso", 1], ["1eso", 3], ["2batx-ccss", 6], ["2batx-mii", 6], ["4eso-b", 4]];
+  var st = { k: "3eso", i: 1 };
+  var done = {}; try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {} }
+  function tx(v) { return typeof v === "string" ? v : (v.va || ""); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function url(it) { var u = typeof it.url === "string" ? it.url : (it.url.va || it.url.es); return /^https?:/.test(u) ? u : "../../" + u; }
+
+  var STAGES = [
+    { n: "Aprén", d: "Llig la teoria" , ic: "📖" },
+    { n: "Practica", d: "Fes exercicis", ic: "✏️" },
+    { n: "Repassa", d: "Prepara l'examen", ic: "🔁" },
+    { n: "Comprova", d: "Corregeix-te", ic: "✅" }
+  ];
+  // en quin pas va cada material, pel tipus i el títol
+  function stageOf(it) {
+    var t = tx(it.title).toLowerCase();
+    if (/soluci|pau|global/.test(t) || it.type === "exam") return 3;
+    if (/resum|repàs|repas|examen/.test(t)) return 2;
+    if (it.type === "notes") return 0;
+    return 1;
+  }
+  function unitItems(k, i) { return (L[k].units[i].items || []).filter(function (x) { return !x.hidden; }); }
+  function id(k, i, j) { return k + "|" + i + "|" + j; }
+  function prog(k, i) {
+    var it = unitItems(k, i), d = it.filter(function (x, j) { return done[id(k, i, j)]; }).length;
+    return { d: d, n: it.length, p: it.length ? Math.round(100 * d / it.length) : 0 };
+  }
+  function unum(k, i) { var u = L[k].units[i]; return u.num || (i + 1); }
+
+  function pick() {
+    document.getElementById("pick").innerHTML = "<span>Prova amb:</span>" + TRIES.map(function (x) {
+      var u = L[x[0]].units[x[1]];
+      return '<button type="button" data-k="' + x[0] + '" data-i="' + x[1] + '" aria-pressed="' + (x[0] === st.k && x[1] === st.i) + '">' + esc(tx(L[x[0]].name)) + " · " + esc(tx(u.title)) + "</button>";
+    }).join("") + '<button type="button" class="reset" id="reset">Esborra el progrés de prova</button>';
+  }
+
+  function renderUnit() {
+    var k = st.k, i = st.i, lv = L[k], u = lv.units[i], items = unitItems(k, i), pr = prog(k, i);
+    var c = lv.color;
+    var groups = [[], [], [], []], next = null;
+    items.forEach(function (it, j) { groups[stageOf(it)].push({ it: it, j: j }); });
+    groups.forEach(function (g) { g.forEach(function (x) { if (!next && !done[id(k, i, x.j)]) next = x; }); });
+    var h = '<div class="bar"><img src="../../assets/img/logo/horitzontal-fosc.svg" alt=""><span>Inici</span><span class="on">Cursos ▾</span><span>Novetats</span><span>Centre PAU</span><span>Reptes</span></div>' +
+      '<div class="uhero" style="--c:' + c + '"><small>Inici / ' + esc(tx(lv.name)) + " / " + esc(tx(u.title)) + '</small><span class="kick">Unitat ' + unum(k, i) + "</span><h3>" + esc(tx(u.title)) +
+      '</h3><div class="uprog"><div class="m"><i style="width:' + pr.p + '%"></i></div><b>' + pr.d + " de " + pr.n + " fets</b></div></div>" +
+      '<div class="body" style="--c:' + c + '">';
+    if (next) {
+      var s = STAGES[stageOf(next.it)];
+      h += '<div class="next"><span class="ic">' + s.ic + '</span><div><span>Següent pas · ' + s.n + "</span><b>" + esc(tx(next.it.title)) + '</b></div><a href="' + esc(url(next.it)) + '" target="_blank" rel="noopener" data-j="' + next.j + '">Continua →</a></div>';
+    } else {
+      h += '<div class="next done-all"><span class="ic">🎉</span><div><span>Unitat completada</span><b>Ho has fet tot! Passa a la unitat següent.</b></div></div>';
+    }
+    h += '<div class="path">' + groups.map(function (g, n) {
+      var full = g.length && g.every(function (x) { return done[id(k, i, x.j)]; });
+      var cur = next && stageOf(next.it) === n;
+      return '<div class="stage' + (full ? " full" : "") + (cur ? " cur" : "") + '"><div class="stage-h"><span class="num">' + (full ? "✓" : n + 1) + "</span><div><b>" + STAGES[n].n + "</b><small>" + STAGES[n].d + "</small></div></div>" +
+        (g.length ? g.map(function (x) {
+          var d = done[id(k, i, x.j)];
+          return '<label class="step' + (d ? " is-done" : "") + (next && next.j === x.j ? " is-next" : "") + '"><input type="checkbox" data-j="' + x.j + '"' + (d ? " checked" : "") + ' aria-label="Fet"><span><a href="' + esc(url(x.it)) + '" target="_blank" rel="noopener" data-j="' + x.j + '">' + esc(tx(x.it.title)) + "</a><small>" + esc(tx(x.it.desc || "")).slice(0, 70) + "</small></span></label>";
+        }).join("") : '<div class="empty">Aquesta unitat encara no té material d\'aquest pas.</div>') + "</div>";
+    }).join("") + "</div></div>";
+    document.getElementById("f-unit").innerHTML = h;
+  }
+
+  function renderCourse() {
+    var k = st.k, lv = L[k];
+    document.getElementById("f-course").innerHTML = '<div class="course" style="--c:' + lv.color + '"><h3>' + esc(tx(lv.name)) + '</h3><div class="cards">' +
+      lv.units.map(function (u, i) {
+        var p = prog(k, i);
+        return '<div class="card' + (i === st.i ? " cur" : "") + '"><span class="ring" style="--p:' + p.p + '">' + p.p + '%</span><div><small>Unitat ' + unum(k, i) + "</small><b>" + esc(tx(u.title)) + "</b><small>" + p.d + " de " + p.n + " fets</small></div></div>";
+      }).join("") + "</div></div>";
+  }
+
+  function renderHome() {
+    // l'última unitat començada i no acabada
+    var best = null;
+    Object.keys(done).forEach(function (key) {
+      var a = key.split("|"), k = a[0], i = +a[1];
+      if (!L[k] || !L[k].units[i]) return;
+      var p = prog(k, i);
+      if (p.d < p.n && (!best || done[key] > best.t)) best = { k: k, i: i, p: p, t: done[key] };
+    });
+    var f = document.getElementById("f-home");
+    if (!best) { f.innerHTML = '<div class="home"><p style="color:#5d6685;margin:0">Encara no hi ha cap unitat començada: marca alguna casella a la part 1.</p></div>'; return; }
+    var lv = L[best.k], u = lv.units[best.i], items = unitItems(best.k, best.i), nx = null;
+    [0, 1, 2, 3].forEach(function (s) { items.forEach(function (it, j) { if (!nx && stageOf(it) === s && !done[id(best.k, best.i, j)]) nx = it; }); });
+    f.innerHTML = '<div class="home"><div class="cont" style="--c:' + lv.color + '"><span class="ring" style="--p:' + best.p.p + '">' + best.p.p + '%</span><div><span>Continua on ho vas deixar · ' + esc(tx(lv.name)) + " · Unitat " + unum(best.k, best.i) + "</span><b>" + esc(tx(u.title)) +
+      "</b><span>Següent: " + esc(tx(nx.title)) + '</span></div><a href="#f-unit">Continua →</a></div></div>';
+  }
+
+  function all() { pick(); renderUnit(); renderCourse(); renderHome(); }
+  document.addEventListener("change", function (e) {
+    var j = e.target.getAttribute && e.target.getAttribute("data-j");
+    if (j == null || e.target.type !== "checkbox") return;
+    var key = id(st.k, st.i, j);
+    if (e.target.checked) done[key] = Date.now(); else delete done[key];
+    save(); renderUnit(); renderCourse(); renderHome();
+  });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("#pick button[data-k]");
+    if (b) { st.k = b.getAttribute("data-k"); st.i = +b.getAttribute("data-i"); all(); return; }
+    if (e.target.id === "reset") { done = {}; save(); all(); }
+  });
+  all();
+})();
+</script>
+</body>
+</html>
