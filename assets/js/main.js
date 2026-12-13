@@ -111,6 +111,7 @@
       esc(t("nav.courses")) + ICONS.chev + '</button><ul class="sub-menu">' + sub + "</ul></li>";
     links += navLink("novetats.html", t("nav.news"), page === "novetats");
     links += navLink("pau.html", t("nav.pau"), page === "pau");
+    links += navLink("laboratori.html", t("nav.lab"), page === "lab");
     links += navLink("reptes.html", t("nav.challenges"), page === "reptes");
 
     var langs = LANGS.map(function (l) {
@@ -789,6 +790,129 @@
     tick(); cp.timer = setInterval(tick, 1000);
   }
 
+  /* ---------- Laboratori: les eines interactives dels apunts ----------
+     Dades: window.LAB (assets/js/laboratori.js, el genera _eines/laboratori/inventari.py).
+     📽 Projecta obri l'eina sola dins d'un marc (pàgina?projecta=id; vegeu fm-materials.js). */
+  var LAB_BLOCS = ["ari", "alg", "geo", "an", "pr"];
+  var LAB_C = { ari: "#c99a2e", alg: "#3d6aa0", pl: "#3d6aa0", geo: "#dc7a29", an: "#6a8a33", pr: "#684e88" };
+  var LAB_K = { grafica: "📈", calcula: "🧮", practica: "🎯" };
+  // destacades (pàgina#id): una de cada bloc
+  var LAB_FEAT = ["materials/1batx-ccss/t10-distribucions-probabilitat.html#w-norm", "materials/1batx-ccss/t7-derivades.html#w-sec",
+    "materials/1batx-mi/t5-trigonometria.html#w-rt", "materials/1batx-ccss/t3-sistemes-inequacions.html#w-sis2"];
+  var LAB_SYM = { ari: "½", alg: "x²", pl: "x²", geo: "△", an: "∫", pr: "σ" };
+  var lab = { q: "", c: "all", b: "all", k: "all", n: 60, bound: false, fav: null };
+  function labB(b) { return b === "pl" ? "alg" : b; }
+  function labFold(s) { return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function labL() { return lang === "es" ? 1 : lang === "en" ? 2 : 0; }
+  function labFav() {
+    if (!lab.fav) { try { lab.fav = JSON.parse(store("lab-fav") || "{}"); } catch (e) { lab.fav = {}; } }
+    return lab.fav;
+  }
+  function labCard(w, feat) {
+    var key = w.f + "#" + w.id, fav = labFav()[key], L = LEVELS[w.c];
+    var where = esc(tx(L.name)) + " · " + esc(t("level.unit")) + " " + esc(w.num) + (feat ? " · " + esc(w.u[labL()]) : "");
+    var acts = '<div class="lab-acts"><button type="button" class="lab-pj" data-proj="' + esc(key) + '">📽 ' + esc(t("lab.project")) + "</button>" +
+      '<a href="' + esc(w.f) + "#" + esc(w.id) + '">' + esc(t("lab.open")) + "</a>" +
+      '<button type="button" class="lab-star" data-fav="' + esc(key) + '" aria-pressed="' + !!fav + '" aria-label="' + esc(t("lab.star")) + '" title="' + esc(t("lab.star")) + '">★</button></div>';
+    if (feat) {
+      return '<div class="lab-ft" style="--c:' + LAB_C[w.b] + '"><div class="lab-art" aria-hidden="true"><small>' + esc(t("lab.b." + labB(w.b))) + "</small>" + LAB_SYM[w.b] +
+        '</div><div class="lab-bd"><p>' + esc(w.d[labL()]) + '</p><small class="lab-where">' + where + "</small>" + acts + "</div></div>";
+    }
+    return '<div class="lab-card" style="--c:' + LAB_C[w.b] + '"><div class="lab-meta"><span class="lab-tag">' + esc(t("lab.b." + labB(w.b))) + '</span><span class="lab-kind">' +
+      LAB_K[w.k] + " " + esc(t("lab.k." + w.k)) + "</span></div><p>" + esc(w.d[labL()]) + "</p>" + acts + "</div>";
+  }
+  function labChips(id, opts, cur, attr) {
+    el(id).innerHTML = opts.map(function (o) {
+      return '<button type="button" data-' + attr + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '"' + (o[2] ? ' style="--c:' + o[2] + '"' : "") + ">" + (o[2] ? '<i aria-hidden="true"></i>' : "") + esc(o[1]) + "</button>";
+    }).join("");
+  }
+
+  function renderLab() {
+    var ALL = window.LAB;
+    if (!ALL || !el("lab-list")) return;
+    var li = labL();
+    ALL.forEach(function (w) { if (!w.s) w.s = labFold(w.d.join(" ") + " " + w.u.join(" ")); });
+    var cursos = Object.keys(LEVELS).filter(function (k) { return ALL.some(function (w) { return w.c === k; }); });
+    var units = {}; ALL.forEach(function (w) { units[w.f] = 1; });
+    el("lab-stats").innerHTML = '<span><b>' + ALL.length + "</b> " + esc(t("lab.tools")) + "</span><span><b>" + Object.keys(units).length + "</b> " + esc(t("lab.units")) + "</span>" +
+      Object.keys(LAB_K).map(function (k) {
+        return "<span>" + LAB_K[k] + " <b>" + ALL.filter(function (w) { return w.k === k; }).length + "</b> " + esc(t("lab.k." + k).toLowerCase()) + "</span>";
+      }).join("");
+    el("lab-feat").innerHTML = LAB_FEAT.map(function (key) {
+      var w = ALL.filter(function (x) { return x.f + "#" + x.id === key; })[0];
+      return w ? labCard(w, true) : "";
+    }).join("");
+    labChips("lab-f-c", [["all", t("lab.all.chip")], ["mine", "⭐ " + t("lab.mine")]].concat(cursos.map(function (k) { return [k, tx(LEVELS[k].name), LEVELS[k].color]; })), lab.c, "c");
+    labChips("lab-f-b", [["all", t("lab.all.chip")]].concat(LAB_BLOCS.map(function (b) { return [b, t("lab.b." + b), LAB_C[b]]; })), lab.b, "b");
+    labChips("lab-f-k", [["all", t("lab.all.chip")]].concat(Object.keys(LAB_K).map(function (k) { return [k, LAB_K[k] + " " + t("lab.k." + k)]; })), lab.k, "k");
+    var fav = labFav(), q = labFold(lab.q.trim());
+    var res = ALL.filter(function (w) {
+      if (lab.c === "mine" ? !fav[w.f + "#" + w.id] : (lab.c !== "all" && w.c !== lab.c)) return false;
+      if (lab.b !== "all" && labB(w.b) !== lab.b) return false;
+      if (lab.k !== "all" && w.k !== lab.k) return false;
+      return !q || q.split(/\s+/).every(function (p) { return w.s.indexOf(p) >= 0; });
+    });
+    el("lab-count").textContent = res.length + " " + t(res.length === 1 ? "lab.tool" : "lab.tools");
+    var html = "", last = "";
+    res.slice(0, lab.n).forEach(function (w) {
+      if (w.f !== last) {
+        if (last) html += "</div>";
+        var n = res.filter(function (x) { return x.f === w.f; }).length;
+        html += '<h3 class="lab-group"><span>' + esc(tx(LEVELS[w.c].name)) + " · " + esc(t("level.unit")) + " " + esc(w.num) + " · " + esc(w.u[li]) +
+          "</span><small>" + n + " " + esc(t(n === 1 ? "lab.tool" : "lab.tools")) + '</small></h3><div class="lab-grid">';
+        last = w.f;
+      }
+      html += labCard(w, false);
+    });
+    if (last) html += "</div>";
+    if (!res.length) html = '<p class="lab-empty">' + esc(t(lab.c === "mine" ? "lab.empty.mine" : "lab.empty")) + "</p>";
+    if (res.length > lab.n) html += '<button type="button" class="lab-more" id="lab-more">' + esc(t("lab.more").replace("{n}", res.length - lab.n)) + "</button>";
+    el("lab-list").innerHTML = html;
+    el("lab-proj-x").textContent = "✕ " + t("lab.close");
+    if (!lab.bound) labBind();
+  }
+
+  function labProject(key) {
+    var w = (window.LAB || []).filter(function (x) { return x.f + "#" + x.id === key; })[0];
+    if (!w) return;
+    var box = el("lab-proj"), f = el("lab-proj-f");
+    el("lab-proj-t").textContent = tx(LEVELS[w.c].name) + " · " + t("level.unit") + " " + w.num + " · " + w.u[labL()];
+    el("lab-proj-open").href = w.f + "#" + w.id;
+    f.src = w.f + "?projecta=" + encodeURIComponent(w.id);
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    el("lab-proj-x").focus();
+  }
+  function labClose() {
+    var box = el("lab-proj");
+    if (box.hidden) return;
+    box.hidden = true; el("lab-proj-f").src = "about:blank"; document.body.style.overflow = "";
+  }
+
+  function labBind() {
+    lab.bound = true;
+    var rerender = function () { renderLab(); typeset(el("lab-list")); };
+    el("lab-q").addEventListener("input", function () { lab.q = this.value; lab.n = 60; rerender(); });
+    el("main").addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var d = b.dataset;
+      if (d.proj) return labProject(d.proj);
+      if (d.fav) {
+        var f = labFav(); if (f[d.fav]) delete f[d.fav]; else f[d.fav] = 1;
+        store("lab-fav", JSON.stringify(f));
+        document.querySelectorAll('[data-fav="' + d.fav.replace(/"/g, '\\"') + '"]').forEach(function (s) { s.setAttribute("aria-pressed", !!f[d.fav]); });
+        if (lab.c === "mine") rerender();
+        return;
+      }
+      if (b.id === "lab-more") { lab.n += 60; return rerender(); }
+      if (d.c) { lab.c = d.c; lab.n = 60; return rerender(); }
+      if (d.b) { lab.b = d.b; lab.n = 60; return rerender(); }
+      if (d.k && b.closest("#lab-f-k")) { lab.k = d.k; lab.n = 60; return rerender(); }
+    });
+    el("lab-proj-x").addEventListener("click", labClose);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") labClose(); });
+  }
+
   /* ---------- Reptes i curiositats ---------- */
   function publishedChallenges() {
     return (window.CHALLENGES || []).filter(function (c) { return parseDay(c.date) <= today(); })
@@ -1011,6 +1135,7 @@
     renderLevelPage();
     renderPau();
     renderCentrePau();
+    renderLab();
     renderChallenges();
     renderNews();
     renderHeroSearch();

@@ -95,3 +95,36 @@
   // després que KaTeX haja dibuixat les fórmules (canvia l'alçada de la llista)
   window.addEventListener("load", function () { go(); setTimeout(go, 400); });
 })();
+
+/* Mode projector (Laboratori): pagina.html?projecta=w-id mostra només aquesta eina interactiva,
+   gran i a pantalla completa. Si la pàgina és dins del Laboratori (en un marc), el botó de tancar el
+   posa el Laboratori; si s'obri sola, en posa un ací. */
+(function () {
+  "use strict";
+  var id = new URLSearchParams(location.search).get("projecta");
+  if (!id || !/^[\w-]+$/.test(id)) return;
+  function go() {
+    var w = document.getElementById(id);
+    if (!w) return;
+    for (var p = w.parentElement; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+    var big = window.innerWidth > 1100 ? 1.3 : 1;
+    var bg = getComputedStyle(document.body).backgroundColor;
+    var css = document.createElement("style");
+    css.textContent =
+      "html,body{overflow:hidden!important}body *{visibility:hidden!important}" +
+      "#" + id + ",#" + id + " *,.fm-proj-x,.fm-proj-x *{visibility:visible!important}" +
+      "#" + id + "{position:fixed!important;inset:14px!important;z-index:2147483000!important;overflow:auto!important;margin:0!important;" +
+      "max-width:none!important;zoom:" + big + ";background:" + (bg && bg !== "rgba(0, 0, 0, 0)" ? bg : "#fff") + "!important}" +
+      ".fm-proj-x{position:fixed;right:22px;top:20px;z-index:2147483001;border:0;border-radius:999px;padding:8px 14px;" +
+      "font:700 14px Inter,system-ui,sans-serif;background:#1b2748;color:#fff;cursor:pointer}";
+    document.head.appendChild(css);
+    if (window.top === window) {
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "fm-proj-x"; x.textContent = "✕";
+      x.setAttribute("aria-label", "Tanca");
+      x.addEventListener("click", function () { location.href = location.pathname + "#" + id; });
+      document.body.appendChild(x);
+    }
+  }
+  if (document.readyState === "complete") go(); else window.addEventListener("load", go);
+})();

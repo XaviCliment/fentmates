@@ -8,6 +8,7 @@ Web estàtica (HTML + CSS + JS), sense base de dades ni WordPress. Funciona dire
 index.html            Pàgina d'inici (banner, sobre mi, cursos)
 3eso.html             Pàgina de 3r ESO
 2batx-ccss.html       Pàgina de 2n Batxillerat CCSS
+laboratori.html       Laboratori: totes les eines interactives dels apunts (dades a assets/js/laboratori.js)
 pau.html              Centre PAU (exercicis per temes amb progrés, models d'examen, exàmens oficials, compte enrere)
 reptes.html           Reptes de la setmana i curiositats
 .htaccess             HTTPS obligatori + memòria cau (Hostinger)
@@ -1060,3 +1061,19 @@ d'un marcador `[[va||es||en]]` no es pot escriure `||` (per exemple `|M||N|`; ca
 - El **progrés** («Fet») es guarda al navegador de cada alumne amb una clau per curs i unitat
   (`fentmates-pau-<curs>-pau-uN-…`). La posa `_eines/tema/aplica.py` a les pàgines PAU.
 - Un enllaç `pau-uN-….html#exN` baixa fins a l'exercici N i n'obri la solució.
+
+## Laboratori (laboratori.html)
+
+- Mostra les eines interactives (`<div class="widget" id="…">`) de tots els apunts, amb filtres per curs,
+  bloc i tipus, cercador, «Les meues eines» (⭐, al navegador) i el mode **📽 Projecta**.
+- Quan afegiu o canvieu apunts amb eines, torneu a generar l'inventari:
+
+      python3 _eines/laboratori/inventari.py
+
+  (actualitza `assets/js/laboratori.js` i la seua versió a `laboratori.html`). Perquè una eina hi isca,
+  ha de tindre `id` i la descripció en `<div class="wt">` amb `<span data-l="va|es|en">`.
+- El tipus es dedueix sol: «Practica i corregeix» si té botons de comprovar i de nou exercici,
+  «Gràfica interactiva» si té svg/canvas i, si no, «Pas a pas».
+- Les quatre destacades són a `LAB_FEAT`, dins de `assets/js/main.js`.
+- **Mode projector**: qualsevol pàgina d'apunts amb `?projecta=<id de l'eina>` mostra només aquella eina,
+  gran i a pantalla completa (ho fa `assets/js/fm-materials.js`).
