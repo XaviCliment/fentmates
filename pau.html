@@ -4,23 +4,23 @@
   <meta charset="utf-8">
 <meta name="format-detection" content="telephone=no">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Racó PAU · FentMates</title>
-  <meta name="description" content="Racó PAU: compte enrere, exàmens d'anys anteriors i consells per a l'examen de Matemàtiques CCSS i Matemàtiques II.">
+  <title>Centre PAU · FentMates</title>
+  <meta name="description" content="Centre PAU: 891 exercicis resolts de la PAU valenciana per temes, models d'examen amb l'estructura oficial, exàmens d'anys anteriors i compte enrere. Matemàtiques CCSS i Matemàtiques II.">
   <meta name="theme-color" content="#1b2748">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261213d">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261213p">
 <link rel="canonical" href="https://fentmates.org/pau.html">
 <link rel="apple-touch-icon" href="assets/img/icona-180.png">
 <link rel="manifest" href="site.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FentMates">
 <meta property="og:locale" content="ca_ES">
-<meta property="og:title" content="Racó PAU · FentMates">
-<meta property="og:description" content="Racó PAU: compte enrere, exàmens d'anys anteriors i consells per a l'examen de Matemàtiques CCSS i Matemàtiques II.">
+<meta property="og:title" content="Centre PAU · FentMates">
+<meta property="og:description" content="Centre PAU: 891 exercicis resolts de la PAU valenciana per temes, models d'examen amb l'estructura oficial, exàmens d'anys anteriors i compte enrere. Matemàtiques CCSS i Matemàtiques II.">
 <meta property="og:url" content="https://fentmates.org/pau.html">
 <meta property="og:image" content="https://fentmates.org/assets/img/compartir.png">
 <meta property="og:image:width" content="1200">
@@ -35,8 +35,12 @@
     <section class="page-hero">
       <div class="container">
         <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Inici</a> / <span data-i18n="pau.title"></span></div>
-        <h1>🎯 <span data-i18n="pau.title">Racó PAU</span></h1>
+        <h1>🎯 <span data-i18n="pau.title">Centre PAU</span></h1>
         <p data-i18n="pau.sub"></p>
+        <div class="cp-hero-row">
+          <div class="cp-switch" id="cp-switch" role="group" data-i18n-attr="aria-label:cp.subject"></div>
+          <p class="cp-total" id="cp-total" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 
@@ -48,7 +52,49 @@
         <p class="cd-date" id="pau-date"></p>
       </section>
 
-      <section class="section" style="padding-top:48px">
+      <nav class="cp-quick" aria-label="Centre PAU">
+        <a class="cp-q" href="#simulacre" style="--c:#ff7a50"><span class="cp-ic" aria-hidden="true">⏱</span><span><b data-i18n="cp.q.sim"></b><small data-i18n="cp.q.sim.d"></small></span></a>
+        <a class="cp-q" href="#temes" style="--c:#3d6aa0"><span class="cp-ic" aria-hidden="true">📚</span><span><b data-i18n="cp.q.topics"></b><small id="cp-q-topics"></small></span></a>
+        <a class="cp-q" href="#oficials" style="--c:#684e88"><span class="cp-ic" aria-hidden="true">📄</span><span><b data-i18n="cp.q.official"></b><small data-i18n="cp.q.official.d"></small></span></a>
+      </nav>
+
+      <!-- Exercicis per temes. Les dades són a assets/js/pau-centre.js (les genera _eines/pau/dades-centre.py) -->
+      <section class="section cp-section" id="temes">
+        <div class="section-title">
+          <span class="eyebrow">PAU</span>
+          <h2 data-i18n="cp.topics">Practica per temes</h2>
+          <p data-i18n="cp.topics.sub"></p>
+        </div>
+        <div class="cp-blocks" id="cp-blocks"></div>
+        <div class="cp-chips" id="cp-periods" role="group" data-i18n-attr="aria-label:cp.period"></div>
+        <div class="cp-units" id="cp-units"></div>
+      </section>
+
+      <!-- Model d'examen amb l'estructura de la PAU (vegeu ESTR a main.js) -->
+      <section class="section cp-section" id="simulacre">
+        <div class="section-title">
+          <span class="eyebrow">PAU</span>
+          <h2 data-i18n="cp.sim">Model d'examen PAU</h2>
+          <p data-i18n="cp.sim.sub"></p>
+        </div>
+        <div class="cp-sim">
+          <div class="cp-struct" id="cp-struct"></div>
+          <div class="cp-opts">
+            <label><input type="checkbox" id="cp-onlynew" checked> <span data-i18n="cp.onlynew"></span></label>
+            <label><input type="checkbox" id="cp-recent"> <span data-i18n="cp.recent"></span></label>
+          </div>
+          <div class="cp-go">
+            <button class="btn btn-primary" id="cp-gen" type="button">🎲 <span data-i18n="cp.gen"></span></button>
+            <button class="btn btn-ghost" id="cp-start" type="button" disabled>⏱ <span data-i18n="cp.start"></span></button>
+            <button class="btn btn-ghost" id="cp-print" type="button" disabled>🖨 <span data-i18n="cp.print"></span></button>
+            <span class="cp-timer" id="cp-timer" role="timer" hidden></span>
+          </div>
+          <div class="cp-exam" id="cp-exam" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <div id="oficials"></div>
+      <section class="section cp-official" data-subj="2batx-ccss" style="padding-top:48px">
         <div class="section-title">
           <span class="eyebrow">PAU</span>
           <h2 data-i18n="pau.exams">Exàmens de Matemàtiques CCSS d'anys anteriors</h2>
@@ -57,7 +103,7 @@
         <div class="years" id="pau-exams"></div>
       </section>
 
-      <section class="section" style="padding-top:0">
+      <section class="section cp-official" data-subj="2batx-mii" style="padding-top:48px">
         <div class="section-title">
           <span class="eyebrow">PAU</span>
           <h2 data-i18n="pau.examsMII">Exàmens de Matemàtiques II d'anys anteriors</h2>
@@ -111,10 +157,11 @@
 
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
-  <script defer src="assets/js/i18n.js?v=20261213a"></script>
+  <script defer src="assets/js/i18n.js?v=20261213p"></script>
   <script defer src="assets/js/materials.js?v=20261212u"></script>
   <script defer src="assets/js/pau.js?v=20261024c"></script>
+  <script defer src="assets/js/pau-centre.js?v=2ed4f370"></script>
   <script defer src="assets/js/reptes.js?v=20261116a"></script>
-  <script defer src="assets/js/main.js?v=20261213a"></script>
+  <script defer src="assets/js/main.js?v=20261213p"></script>
 </body>
 </html>

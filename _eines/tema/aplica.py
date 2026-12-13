@@ -12,7 +12,7 @@ import glob
 import os
 import re
 
-VERSION = "20261212u"
+VERSION = "20261213p"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TAG = ('<link rel="stylesheet" href="../../assets/css/fm-materials.css?v={v}">'
        '<script defer src="../../assets/js/fm-materials.js?v={v}"></script>')
@@ -80,6 +80,20 @@ def aplica_arrel(path):
     return False
 
 
+def clau_pau(s, path):
+    """Pàgines d'exercicis PAU: el progrés («Fet») es guarda amb una clau pròpia de cada curs.
+    Abans la clau era només el nom del fitxer, i CCSS i MII compartien les de pau-u1-matrius i
+    pau-u2-sistemes. La primera vegada, la pàgina copia el progrés que hi havia amb la clau antiga."""
+    m = re.search(r"materials/([^/]+)/(pau-u\d+[^/]*?)(-es)?\.html$", path.replace(os.sep, "/"))
+    if not m:
+        return s
+    curs, slug = m.group(1), m.group(2)
+    nova, antiga = "fentmates-pau-%s-%s" % (curs, slug), "fentmates-pau-%s" % slug
+    linia = ('var KEY = "%s"; try { if (!localStorage.getItem(KEY) && localStorage.getItem("%s")) '
+             'localStorage.setItem(KEY, localStorage.getItem("%s")); } catch (e) {}' % (nova, antiga, antiga))
+    return re.sub(r'var KEY = "fentmates-pau-[^"]*";[^\n]*', lambda _: linia, s, count=1)
+
+
 def aplica_fitxer(path):
     s = open(path, encoding="utf-8").read()
     if "fm-materials.css" in s:
@@ -87,6 +101,7 @@ def aplica_fitxer(path):
     else:
         s2 = s.replace("</head>", TAG.format(v=VERSION) + "\n</head>", 1)
     s2 = afegeix_meta(s2)
+    s2 = clau_pau(s2, path)
     s2 = afegeix_compartir(s2, os.path.relpath(path, ROOT))
     if s2 != s:
         open(path, "w", encoding="utf-8").write(s2)

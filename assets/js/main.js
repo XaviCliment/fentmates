@@ -564,7 +564,7 @@
     typeset(box);
   }
 
-  /* ---------- Racó PAU ---------- */
+  /* ---------- Centre PAU: compte enrere i exàmens oficials ---------- */
   var countdownTimer;
   function renderPau() {
     var P = window.PAU;
@@ -606,6 +606,187 @@
     };
     renderExams(el("pau-exams"), P.exams);
     renderExams(el("pau-exams-mii"), P.examsMII);
+  }
+
+  /* ---------- Centre PAU: exercicis per temes i models d'examen ----------
+     Dades: window.PAU_CENTRE (assets/js/pau-centre.js) i, per als enunciats,
+     assets/data/pau-enunciats-<va|es>.json (es descarreguen en generar el primer model).
+     Les generen _eines/pau/dades-centre.py. */
+  var CP_BLOCS = { alg: "#3d6aa0", pl: "#dc7a29", geo: "#dc7a29", an: "#6a8a33", pr: "#684e88" };
+  // Estructura de la PAU (juny 2026). Cada apartat: blocs d'on ix cada opció i puntuació.
+  var CP_ESTR = {
+    "2batx-ccss": { name: "cp.subj.ccss", kind: "ccss", time: 90,
+      aps: [{ t: "cp.ap.algpl", opc: ["alg", "pl"], pts: "3,5" }, { t: "cp.b.an", opc: ["an", "an"], pts: "3,5" }, { t: "cp.b.pr", opc: ["pr"], pts: "3" }] },
+    "2batx-mii": { name: "cp.subj.mii", kind: "mii", time: 90, binom: true,
+      aps: [{ t: "cp.ap.prob", opc: ["pr"], pts: "2,5" }, { t: "cp.b.alg", opc: ["alg", "alg"], pts: "2,5" }, { t: "cp.b.geo", opc: ["geo", "geo"], pts: "2,5" }, { t: "cp.b.an", opc: ["an", "an"], pts: "2,5" }] }
+  };
+  var cp = { c: store("centre-pau-curs") === "2batx-mii" ? "2batx-mii" : "2batx-ccss", p: "all", bound: false, txt: {}, timer: null, lang: null };
+  function cpF(key, o) { return t(key).replace(/\{(\w+)\}/g, function (_, k) { return o && o[k] != null ? o[k] : ""; }); }
+  function cpDone(u) {
+    // la clau antiga (sense el curs) per si encara no s'ha obert la pàgina de la unitat des del canvi
+    var old = "fentmates-pau-" + u.f.split("/").pop().replace(".html", "");
+    try { return JSON.parse(localStorage.getItem(u.k) || localStorage.getItem(old) || "{}"); } catch (e) { return {}; }
+  }
+  function cpPeriods() {
+    var max = 0;
+    Object.keys(window.PAU_CENTRE).forEach(function (c) { window.PAU_CENTRE[c].forEach(function (u) { u.y.forEach(function (y) { if (y > max) max = y; }); }); });
+    return [["all", t("cp.p.all"), 0, 9999], ["2020", "2020–" + max, 2020, 9999], ["2010", "2010–2019", 2010, 2019], ["old", t("cp.p.old"), 0, 2009]];
+  }
+  function cpUrl(u) { return lang === "va" ? u.f : u.fes; }
+
+  function renderCentrePau() {
+    var D = window.PAU_CENTRE;
+    if (!D || !el("cp-units")) return;
+    if (cp.lang && cp.lang !== lang) el("cp-exam").innerHTML = "";   // el model era en l'altre idioma
+    cp.lang = lang;
+    var U = D[cp.c], E = CP_ESTR[cp.c];
+    el("cp-switch").innerHTML = Object.keys(CP_ESTR).map(function (c) {
+      return '<button type="button" data-c="' + c + '" aria-pressed="' + (c === cp.c) + '">' + esc(t(CP_ESTR[c].name)) + "</button>";
+    }).join("");
+    document.querySelectorAll(".cp-official").forEach(function (s) { s.hidden = s.getAttribute("data-subj") !== cp.c; });
+
+    var P = cpPeriods(), p = P.filter(function (x) { return x[0] === cp.p; })[0] || P[0];
+    var total = 0, fets = 0, all = 0, per = {};
+    U.forEach(function (u) {
+      var dn = cpDone(u);
+      u._n = 0; u._d = 0;
+      u.y.forEach(function (y, i) {
+        all++;
+        if (y < p[2] || y > p[3]) return;
+        u._n++; if (dn[i + 1]) u._d++;
+      });
+      total += u._n; fets += u._d;
+      per[u.b] = per[u.b] || [0, 0]; per[u.b][0] += u._n; per[u.b][1] += u._d;
+    });
+    el("cp-total").innerHTML = cpF("cp.progress", { d: "<b>" + fets + "</b>", n: "<b>" + total + "</b>" });
+    el("cp-q-topics").textContent = cpF("cp.q.topics.d", { n: all });
+    el("cp-blocks").innerHTML = Object.keys(per).map(function (b) {
+      var x = per[b];
+      return '<div class="cp-bk" style="--c:' + CP_BLOCS[b] + '"><b>' + esc(t("cp.b." + b)) + "</b><small>" + esc(cpF("cp.done", { d: x[1], n: x[0] })) +
+        '</small><div class="cp-meter"><i style="width:' + (x[0] ? 100 * x[1] / x[0] : 0) + '%"></i></div></div>';
+    }).join("");
+    el("cp-periods").innerHTML = P.map(function (x) {
+      return '<button type="button" data-p="' + x[0] + '" aria-pressed="' + (x[0] === p[0]) + '">' + esc(x[1]) + "</button>";
+    }).join("");
+    el("cp-units").innerHTML = U.map(function (u) {
+      var ys = u.y.filter(Boolean);
+      return '<a class="cp-un" href="' + esc(cpUrl(u)) + '" style="--c:' + CP_BLOCS[u.b] + '"><span class="cp-tag">' + esc(t("level.unit")) + " " + u.u + " · " + esc(t("cp.b." + u.b)) +
+        "</span><h3>" + esc(tx(u.t)) + '</h3><span class="cp-meta"><span>' + esc(cpF("cp.ex", { n: u._n })) + " · " + Math.min.apply(null, ys) + "–" + Math.max.apply(null, ys) +
+        "</span><span>" + esc(cpF("cp.fets", { n: u._d })) + '</span></span><div class="cp-meter"><i style="width:' + (u._n ? 100 * u._d / u._n : 0) + '%"></i></div></a>';
+    }).join("");
+    el("cp-struct").innerHTML = E.aps.map(function (a, i) {
+      return '<div class="cp-ap" style="--c:' + CP_BLOCS[a.opc[0]] + '"><b>' + esc(t("cp." + E.kind + ".ap")) + " " + (i + 1) + " · " + esc(t(a.t)) + "</b><small>" +
+        esc(t(a.opc.length > 1 ? "cp.choose" : "cp.mandatory")) + " · " + esc(cpF("cp.pts", { p: a.pts })) + "</small></div>";
+    }).join("");
+    if (!cp.bound) cpBind();
+  }
+
+  function cpBind() {
+    cp.bound = true;
+    el("cp-switch").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-c]"); if (!b) return;
+      cp.c = b.getAttribute("data-c"); store("centre-pau-curs", cp.c);
+      el("cp-exam").innerHTML = ""; cpStop(); el("cp-start").disabled = el("cp-print").disabled = true;
+      renderCentrePau();
+    });
+    el("cp-periods").addEventListener("click", function (e) {
+      var b = e.target.closest("button[data-p]"); if (!b) return;
+      cp.p = b.getAttribute("data-p"); renderCentrePau();
+    });
+    el("cp-gen").addEventListener("click", cpGenerate);
+    el("cp-start").addEventListener("click", cpStart);
+    el("cp-print").addEventListener("click", function () { window.print(); });
+  }
+
+  function cpLoad(l) {
+    if (cp.txt[l]) return Promise.resolve(cp.txt[l]);
+    return fetch("assets/data/pau-enunciats-" + l + ".json?v=" + (window.PAU_CENTRE_V || "1")).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    }).then(function (d) { cp.txt[l] = d; return d; });
+  }
+
+  function cpPick(arr) { return arr.length ? arr[Math.floor(Math.random() * arr.length)] : null; }
+
+  function cpGenerate() {
+    var l = lang === "va" ? "va" : "es", ex = el("cp-exam");
+    ex.innerHTML = '<p class="cp-note">' + esc(t("cp.loading")) + "</p>";
+    cpLoad(l).then(function (T) {
+      var curs = cp.c, U = window.PAU_CENTRE[curs], E = CP_ESTR[curs];
+      var onlyNew = el("cp-onlynew").checked, recent = el("cp-recent").checked, used = {}, lack = [];
+      var pool = function (b, avoid) {
+        var out = [];
+        U.forEach(function (u) {
+          if (u.b !== b || u.u === avoid) return;
+          var dn = cpDone(u);
+          u.y.forEach(function (y, i) {
+            if (used[u.k + (i + 1)] || (onlyNew && dn[i + 1]) || (recent && y < 2010)) return;
+            out.push({ u: u, i: i });
+          });
+        });
+        return out;
+      };
+      var html = '<div class="cp-exam-h"><h3>' + esc(cpF("cp.model", { s: t(E.name) })) + "</h3><span>" +
+        esc(cpF("cp.generated", { d: new Date().toLocaleDateString(DATE_LOCALE[lang]) })) + "</span></div>" +
+        '<div class="cp-barem">' + t("cp." + E.kind + ".barem") + "</div>";
+      E.aps.forEach(function (a, i) {
+        var n = i + 1, choose = a.opc.length > 1;
+        html += '<p class="cp-aph"><b>' + esc(t("cp." + E.kind + ".ap")) + " " + n + ". " + esc(t(a.t)) + " (" + esc(cpF("cp.pts", { p: a.pts })) + ").</b> " +
+          esc(cpF(choose ? "cp." + E.kind + ".choose" : "cp." + E.kind + ".only", { a: n + ".1", b: n + ".2" })) + "</p>";
+        var prevUnit = null;
+        a.opc.forEach(function (b, k) {
+          // la segona opció del mateix bloc, si pot ser, d'una altra unitat
+          var g = cpPick(pool(b, k ? prevUnit : null)) || cpPick(pool(b, null));
+          if (!g) { if (lack.indexOf(t("cp.b." + b)) < 0) lack.push(t("cp.b." + b)); return; }
+          used[g.u.k + (g.i + 1)] = 1; prevUnit = g.u.u;
+          var item = T[curs][String(g.u.u)][g.i];
+          var label = E.kind === "ccss" ? t("cp.problem") + " " + n + (choose ? "." + "AB"[k] : "") : (choose ? n + "." + (k + 1) : "");
+          html += '<div class="cp-pr" style="--c:' + CP_BLOCS[b] + '"><div class="cp-pr-h">' + (label ? '<span class="cp-n">' + esc(label) + "</span>" : "") +
+            '<span class="cp-bl">' + esc(t("cp.b." + b)) + '</span><span class="cp-src">PAU ' + esc(item[0] || t("cp.model0")) + " · " + esc(t("level.unit")) + " " + g.u.u + " " + esc(tx(g.u.t)) +
+            '</span><a href="' + esc(cpUrl(g.u)) + "#ex" + (g.i + 1) + '" target="_blank" rel="noopener">' + esc(t("cp.sol")) + '</a></div><div class="cp-body">' + item[1] + "</div></div>";
+        });
+      });
+      if (E.binom) html += cpBinomial();
+      if (lack.length) html = '<p class="cp-note">' + esc(cpF("cp.lack", { b: lack.join(", ") })) + "</p>" + html;
+      ex.innerHTML = html;
+      typeset(ex);
+      el("cp-start").disabled = el("cp-print").disabled = false;
+      cpStop();
+      ex.scrollIntoView({ behavior: "smooth", block: "start" });
+    }).catch(function () {
+      ex.innerHTML = '<p class="cp-note">' + esc(t("cp.err")) + "</p>";
+    });
+  }
+
+  // Taula de la distribució binomial F(x) = P(X ≤ x), com la que acompanya l'examen de MII
+  function cpBinomial() {
+    var ps = [0.01, 0.05, 0.1, 0.2, 0.25, 0.3, 1 / 3, 0.35, 0.4, 0.45, 0.5];
+    var pl = ["0,01", "0,05", "0,10", "0,20", "0,25", "0,30", "1/3", "0,35", "0,40", "0,45", "0,50"];
+    var C = function (n, k) { var r = 1; for (var i = 1; i <= k; i++) r = r * (n - k + i) / i; return r; };
+    var rows = "";
+    for (var n = 1; n <= 13; n++) {
+      for (var k = 0; k <= n; k++) {
+        rows += "<tr" + (k ? "" : ' class="cp-n0"') + "><th>" + (k ? "" : n) + "</th><th>" + k + "</th>" + ps.map(function (p) {
+          var s = 0;
+          for (var j = 0; j <= k; j++) s += C(n, j) * Math.pow(p, j) * Math.pow(1 - p, n - j);
+          return "<td>" + Math.min(1, s).toFixed(4).replace(".", ",") + "</td>";
+        }).join("") + "</tr>";
+      }
+    }
+    return '<div class="cp-binom"><h4>' + esc(t("cp.binom")) + ' &nbsp; $F(x)=P(X\\le x)=\\sum_{k=0}^{x}\\binom{n}{k}p^k q^{n-k}$</h4><div class="cp-binom-wrap"><table><thead><tr><th>n</th><th>k</th>' +
+      pl.map(function (x) { return "<th>" + x + "</th>"; }).join("") + "</tr></thead><tbody>" + rows + "</tbody></table></div></div>";
+  }
+
+  function cpStop() { clearInterval(cp.timer); cp.timer = null; var tm = el("cp-timer"); if (tm) { tm.hidden = true; tm.classList.remove("end"); } }
+  function cpStart() {
+    var tm = el("cp-timer"), end = Date.now() + CP_ESTR[cp.c].time * 60000;
+    cpStop(); tm.hidden = false;
+    var tick = function () {
+      var s = Math.max(0, Math.round((end - Date.now()) / 1000));
+      tm.textContent = s ? Math.floor(s / 3600) + ":" + String(Math.floor(s / 60) % 60).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0") : t("cp.timeup");
+      if (!s) { clearInterval(cp.timer); tm.classList.add("end"); }
+    };
+    tick(); cp.timer = setInterval(tick, 1000);
   }
 
   /* ---------- Reptes i curiositats ---------- */
@@ -829,6 +1010,7 @@
     renderLevelCards();
     renderLevelPage();
     renderPau();
+    renderCentrePau();
     renderChallenges();
     renderNews();
     renderHeroSearch();

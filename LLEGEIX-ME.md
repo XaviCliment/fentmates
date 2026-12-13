@@ -8,13 +8,15 @@ Web estàtica (HTML + CSS + JS), sense base de dades ni WordPress. Funciona dire
 index.html            Pàgina d'inici (banner, sobre mi, cursos)
 3eso.html             Pàgina de 3r ESO
 2batx-ccss.html       Pàgina de 2n Batxillerat CCSS
-pau.html              Racó PAU (compte enrere, exàmens anteriors, consells)
+pau.html              Centre PAU (exercicis per temes amb progrés, models d'examen, exàmens oficials, compte enrere)
 reptes.html           Reptes de la setmana i curiositats
 .htaccess             HTTPS obligatori + memòria cau (Hostinger)
 assets/css/style.css  Estils (colors a l'inici del fitxer)
 assets/js/i18n.js     Tots els textos en valencià, castellà i anglés
 assets/js/materials.js  ★ Materials de cada curs + dades de contacte
 assets/js/pau.js        ★ Data de la PAU i enllaços als exàmens
+assets/js/pau-centre.js   Índex del Centre PAU (generat: no l'edites a mà)
+assets/data/pau-enunciats-va.json, -es.json   Enunciats per als models d'examen (generats)
 assets/js/reptes.js     ★ Reptes de la setmana i curiositats
 assets/img/           Foto, banner, icona
 materials/3eso/       Ací poses els PDF de 3r ESO
@@ -1043,3 +1045,18 @@ taula que indica en quins exercicis apareix cada contingut; `model1.src.html` é
 `resum.src.html`, la presentació-resum (mapa conceptual i errors típics), amb l'estil de `materials/3eso/t2-resum-diapositives.html`
 (es genera igual, cap a `materials/2batx-ccss/global-algebra-resum-diapositives.html`). Atenció: dins
 d'un marcador `[[va||es||en]]` no es pot escriure `||` (per exemple `|M||N|`; cal posar `|M|\cdot|N|`).
+
+
+## Centre PAU (pau.html)
+
+- **Exercicis per temes** i **models d'examen** ixen de les pàgines `materials/2batx-*/pau-u*.html`.
+  Cada vegada que afegiu exercicis o unitats PAU, torneu a generar les dades:
+
+      python3 _eines/pau/dades-centre.py
+
+  (actualitza `assets/js/pau-centre.js`, els enunciats de `assets/data/` i la versió a `pau.html`).
+- L'**estructura dels models** (apartats, blocs i punts, segons la PAU de juny de 2026) és a `CP_ESTR`,
+  dins de `assets/js/main.js`. Si canvia l'examen, es canvia ahí.
+- El **progrés** («Fet») es guarda al navegador de cada alumne amb una clau per curs i unitat
+  (`fentmates-pau-<curs>-pau-uN-…`). La posa `_eines/tema/aplica.py` a les pàgines PAU.
+- Un enllaç `pau-uN-….html#exN` baixa fins a l'exercici N i n'obri la solució.

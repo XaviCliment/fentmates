@@ -78,3 +78,20 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", brand);
   else brand();
 })();
+
+/* Enllaç a un exercici concret de les pàgines PAU (p. ex. des del simulacre del Centre PAU):
+   pau-u9-probabilitat.html#ex12 baixa fins a l'exercici 12 i obri la seua solució. */
+(function () {
+  "use strict";
+  var m = /^#ex(\d+)$/.exec(location.hash);
+  if (!m || typeof EXERCICIS === "undefined") return;
+  function go() {
+    var a = document.getElementById("ex" + m[1]);
+    if (!a) return;
+    var d = a.querySelector("details.sol");
+    if (d) d.open = true;
+    a.scrollIntoView({ block: "start" });
+  }
+  // després que KaTeX haja dibuixat les fórmules (canvia l'alçada de la llista)
+  window.addEventListener("load", function () { go(); setTimeout(go, 400); });
+})();
