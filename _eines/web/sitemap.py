@@ -14,7 +14,7 @@ import subprocess
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 WEB = "https://fentmates.org/"
-OCULTES = {"index-metro.html"}
+OCULTES = {"laboratori.html", "index-metro.html"}
 
 
 def data(rel):

@@ -111,7 +111,8 @@
       esc(t("nav.courses")) + ICONS.chev + '</button><ul class="sub-menu">' + sub + "</ul></li>";
     links += navLink("novetats.html", t("nav.news"), page === "novetats");
     links += navLink("pau.html", t("nav.pau"), page === "pau");
-    links += navLink("laboratori.html", t("nav.lab"), page === "lab");
+    // Laboratori amagat (2026-12-13): la pàgina laboratori.html existeix però no és al menú.
+    // Per a tornar-lo a mostrar: links += navLink("laboratori.html", t("nav.lab"), page === "lab");
     links += navLink("reptes.html", t("nav.challenges"), page === "reptes");
 
     var langs = LANGS.map(function (l) {

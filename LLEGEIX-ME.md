@@ -1064,6 +1064,10 @@ d'un marcador `[[va||es||en]]` no es pot escriure `||` (per exemple `|M||N|`; ca
 
 ## Laboratori (laboratori.html)
 
+**Amagat (2026-12-13):** la pàgina no és al menú ni al sitemap i porta `noindex`. Per a recuperar-lo, desfeu
+aquests tres canvis (línia comentada a `renderHeader` de `main.js`, `OCULTES` de `_eines/web/sitemap.py` i el
+`<meta name="robots">` de `laboratori.html`).
+
 - Mostra les eines interactives (`<div class="widget" id="…">`) de tots els apunts, amb filtres per curs,
   bloc i tipus, cercador, «Les meues eines» (⭐, al navegador) i el mode **📽 Projecta**.
 - Quan afegiu o canvieu apunts amb eines, torneu a generar l'inventari:
