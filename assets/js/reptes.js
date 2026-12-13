@@ -14,10 +14,25 @@
 
 window.CHALLENGES = [
   {
+    date: "2026-12-14",
+    level: { va: "3r ESO", es: "3º ESO", en: "3rd ESO" },
+    title: { va: "Quadrats gegants", es: "Cuadrados gigantes", en: "Giant squares" },
+    hideSolution: true,
+    statement: {
+      va: "Calcula $2026^2 - 2025^2$ sense calculadora i sense fer cap quadrat. Hi ha una identitat notable que ho resol en una línia.",
+      es: "Calcula $2026^2 - 2025^2$ sin calculadora y sin hacer ningún cuadrado. Hay una identidad notable que lo resuelve en una línea.",
+      en: "Work out $2026^2 - 2025^2$ without a calculator and without squaring anything. There is a special product that solves it in one line."
+    },
+    solution: {
+      va: "Usem la suma per diferència: $a^2 - b^2 = (a+b)(a-b)$. Aleshores $2026^2 - 2025^2 = (2026 + 2025)(2026 - 2025) = 4051 \\cdot 1 = \\mathbf{4051}$. Fixa't: la diferència entre els quadrats de dos nombres consecutius sempre és la seua suma.",
+      es: "Usamos la suma por diferencia: $a^2 - b^2 = (a+b)(a-b)$. Entonces $2026^2 - 2025^2 = (2026 + 2025)(2026 - 2025) = 4051 \\cdot 1 = \\mathbf{4051}$. Fíjate: la diferencia entre los cuadrados de dos números consecutivos siempre es su suma.",
+      en: "Use the difference of two squares: $a^2 - b^2 = (a+b)(a-b)$. Then $2026^2 - 2025^2 = (2026 + 2025)(2026 - 2025) = 4051 \\cdot 1 = \\mathbf{4051}$. Notice: the difference between the squares of two consecutive numbers is always their sum."
+    }
+  },
+  {
     date: "2026-11-16",
     level: { va: "3r ESO", es: "3º ESO", en: "3rd ESO" },
     title: { va: "Síndries al sol", es: "Sandías al sol", en: "Watermelons in the sun" },
-    hideSolution: true,
     statement: {
       va: "Un llaurador té 100 kg de síndries, i el 99 % del seu pes és aigua. Les deixa uns dies al sol i s'assequen una mica: ara l'aigua és el 98 % del pes. Quant pesen ara les síndries? Pensa-ho bé abans de respondre: el resultat sorprén quasi tothom.",
       es: "Un agricultor tiene 100 kg de sandías, y el 99 % de su peso es agua. Las deja unos días al sol y se secan un poco: ahora el agua es el 98 % del peso. ¿Cuánto pesan ahora las sandías? Piénsalo bien antes de responder: el resultado sorprende a casi todo el mundo.",
@@ -142,23 +157,4 @@ window.CURIOSITIES = [
 ];
 
 /* Reptes guardats per a més endavant (traure'ls del comentari i posar-los dins de CHALLENGES amb la data).
-
-   Per a quan donem identitats notables (3r ESO, unitat 4):
-
-  {
-    date: "AAAA-MM-DD",
-    level: { va: "3r ESO", es: "3º ESO", en: "3rd ESO" },
-    title: { va: "Quadrats gegants", es: "Cuadrados gigantes", en: "Giant squares" },
-    hideSolution: true,
-    statement: {
-      va: "Calcula $2026^2 - 2025^2$ sense calculadora i sense fer cap quadrat. Hi ha una identitat notable que ho resol en una línia.",
-      es: "Calcula $2026^2 - 2025^2$ sin calculadora y sin hacer ningún cuadrado. Hay una identidad notable que lo resuelve en una línea.",
-      en: "Work out $2026^2 - 2025^2$ without a calculator and without squaring anything. There is a special product that solves it in one line."
-    },
-    solution: {
-      va: "Usem la suma per diferència: $a^2 - b^2 = (a+b)(a-b)$. Aleshores $2026^2 - 2025^2 = (2026 + 2025)(2026 - 2025) = 4051 \\cdot 1 = \\mathbf{4051}$. Fixa't: la diferència entre els quadrats de dos nombres consecutius sempre és la seua suma.",
-      es: "Usamos la suma por diferencia: $a^2 - b^2 = (a+b)(a-b)$. Entonces $2026^2 - 2025^2 = (2026 + 2025)(2026 - 2025) = 4051 \\cdot 1 = \\mathbf{4051}$. Fíjate: la diferencia entre los cuadrados de dos números consecutivos siempre es su suma.",
-      en: "Use the difference of two squares: $a^2 - b^2 = (a+b)(a-b)$. Then $2026^2 - 2025^2 = (2026 + 2025)(2026 - 2025) = 4051 \\cdot 1 = \\mathbf{4051}$. Notice: the difference between the squares of two consecutive numbers is always their sum."
-    }
-  }
-*/
+   Ara mateix no n'hi ha cap. */
