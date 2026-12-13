@@ -42,8 +42,8 @@
   if (LANGS.indexOf(lang) < 0) lang = "va";
 
   function t(key) {
-    var d = window.I18N[lang] || {};
-    return d[key] != null ? d[key] : (window.I18N.va[key] || key);
+    var all = window.I18N || {}, d = all[lang] || {}, va = all.va || {};
+    return d[key] != null ? d[key] : (va[key] || key);
   }
   function tx(v) {
     if (v == null) return "";
@@ -1128,24 +1128,20 @@
     document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
   }
 
-  function renderAll() {
-    renderHeader();
-    renderFooter();
-    renderContact();
-    renderLevelCards();
-    renderLevelPage();
-    renderPau();
-    renderCentrePau();
-    renderLab();
-    renderChallenges();
-    renderNews();
-    renderHeroSearch();
-    applyI18n();
-    typeset(document.querySelector("main"));
+  // si una part falla, la resta de la pàgina es pinta igualment (i l'error queda a la consola)
+  function safe(f) {
+    try { f(); } catch (e) { if (window.console) console.error("FentMates:", f.name || "", e); }
   }
 
+  function renderAll() {
+    [renderHeader, renderFooter, renderContact, renderLevelCards, renderLevelPage, renderPau,
+     renderCentrePau, renderLab, renderChallenges, renderNews, renderHeroSearch, applyI18n,
+     function typesetMain() { typeset(document.querySelector("main")); }].forEach(safe);
+  }
+
+  safe(setupReveal);
   renderAll();
-  setupVideoModal();
+  safe(setupVideoModal);
   // entrar i eixir d'una unitat (cursos amb targetes)
   window.addEventListener("hashchange", function () {
     var L = levelKey && LEVELS[levelKey];
@@ -1153,6 +1149,6 @@
     renderLevelPage();
     window.scrollTo(0, 0);
   });
-  setupMailMenu();
-  setupReveal();
+  safe(setupMailMenu);
+  safe(setupReveal);
 })();
