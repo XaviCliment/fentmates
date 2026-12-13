@@ -760,6 +760,68 @@
     if (more) more.addEventListener("click", function () { newsState.days += 8; renderNews(); typeset(box); });
   }
 
+
+  /* ---------- cercador del banner de l'inici (unitats i materials de tots els cursos) ---------- */
+  var heroIndex = null;
+  function fold(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function allLangs(v) { return v == null ? "" : typeof v === "string" ? v : LANGS.map(function (l) { return v[l] || ""; }).join(" "); }
+  function buildHeroIndex() {
+    var out = [];
+    Object.keys(LEVELS).forEach(function (k) {
+      var L = LEVELS[k], nums = unitNums(L);
+      (L.units || []).forEach(function (u, i) {
+        var items = visible(u.items);
+        out.push({ k: k, i: i, num: nums[i], u: u, L: L,
+          title: fold(allLangs(u.title)),
+          rest: fold(items.map(function (it) { return allLangs(it.title) + " " + allLangs(it.desc); }).join(" ")) });
+      });
+    });
+    return out;
+  }
+  function renderHeroSearch() {
+    var box = el("hero-search");
+    if (!box) return;
+    var q = el("hero-q"), res = el("hero-res");
+    if (!heroIndex) heroIndex = buildHeroIndex();
+    var active = -1;
+    function close() { res.classList.remove("open"); q.setAttribute("aria-expanded", "false"); active = -1; }
+    function mark() {
+      res.querySelectorAll("a").forEach(function (a, i) { a.classList.toggle("active", i === active); a.setAttribute("aria-selected", i === active); });
+      var a = res.querySelectorAll("a")[active]; if (a) a.scrollIntoView({ block: "nearest" });
+    }
+    function search() {
+      var words = fold(q.value).split(/\s+/).filter(function (w) { return w.length > 1; });
+      if (!words.length) { close(); return; }
+      // primer les unitats que ho porten al títol; després les que ho porten en algun material
+      var hits = heroIndex.map(function (e) {
+        var inTitle = words.every(function (w) { return e.title.indexOf(w) >= 0; });
+        var any = words.every(function (w) { return e.title.indexOf(w) >= 0 || e.rest.indexOf(w) >= 0; });
+        return { e: e, score: inTitle ? 2 : any ? 1 : 0 };
+      }).filter(function (h) { return h.score; }).sort(function (a, b) { return b.score - a.score; }).slice(0, 8);
+      res.innerHTML = hits.length ? hits.map(function (h, n) {
+        var e = h.e, href = e.k + ".html" + (e.L.cards ? "#u" + e.i : "");
+        var label = (/^\d+$/.test(e.num) ? t("level.unit") + " " + e.num + " · " : "") + tx(e.u.title);
+        return '<a href="' + esc(href) + '" role="option" id="hero-opt' + n + '" style="--c:' + e.L.color + '"><i></i><span>' + esc(label) + "</span><small>" + esc(tx(e.L.name)) + "</small></a>";
+      }).join("") : '<div class="none">' + esc(t("search.none")) + "</div>";
+      active = -1;
+      res.classList.add("open");
+      q.setAttribute("aria-expanded", "true");
+      typeset(res);
+    }
+    if (box.dataset.ready) { if (q.value) search(); return; }
+    box.dataset.ready = "1";
+    q.addEventListener("input", search);
+    q.addEventListener("focus", function () { if (q.value) search(); });
+    q.addEventListener("keydown", function (e) {
+      var n = res.querySelectorAll("a").length;
+      if (e.key === "ArrowDown" && n) { e.preventDefault(); active = (active + 1) % n; mark(); }
+      else if (e.key === "ArrowUp" && n) { e.preventDefault(); active = (active - 1 + n) % n; mark(); }
+      else if (e.key === "Enter" && n) { e.preventDefault(); res.querySelectorAll("a")[Math.max(active, 0)].click(); }
+      else if (e.key === "Escape") close();
+    });
+    document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
+  }
+
   function renderAll() {
     renderHeader();
     renderFooter();
@@ -769,6 +831,7 @@
     renderPau();
     renderChallenges();
     renderNews();
+    renderHeroSearch();
     applyI18n();
     typeset(document.querySelector("main"));
   }

@@ -409,3 +409,20 @@ Object.assign(window.I18N.en, {
   "news.more": "Show more",
   "news.empty": "Nothing new in this course yet."
 });
+
+/* ---------- Cercador de l'inici ---------- */
+Object.assign(window.I18N.va, {
+  "search.placeholder": "Què vols repassar? (p. ex. fraccions, derivades…)",
+  "search.label": "Busca un tema en tots els cursos",
+  "search.none": "No hi ha cap unitat amb aquestes paraules."
+});
+Object.assign(window.I18N.es, {
+  "search.placeholder": "¿Qué quieres repasar? (p. ej. fracciones, derivadas…)",
+  "search.label": "Busca un tema en todos los cursos",
+  "search.none": "No hay ninguna unidad con estas palabras."
+});
+Object.assign(window.I18N.en, {
+  "search.placeholder": "What do you want to revise? (e.g. fractions, derivatives…)",
+  "search.label": "Search a topic in every course",
+  "search.none": "No unit matches these words."
+});
