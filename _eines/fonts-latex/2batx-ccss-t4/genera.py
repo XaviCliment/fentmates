@@ -30,6 +30,17 @@ G_SQ = tzg(-4, 5, -1, 3, CV % ('-3:5', 'sqrt(\\x+3)') + dot(-3, 0) + tk(-3, 0, '
 G_SC = tzg(-3, 3, -1, 3, r'\draw[accent,line width=1.5pt] (2,0) arc (0:180:2);' + dot(-2, 0) + dot(2, 0) + tk(-2, 0, '-2') + tk(2, 0, '2'))
 G_SALT = tzg(-4, 4, -3, 4, CV % ('-3.46:0', '\\x*\\x/2-2') + CV % ('0:4', '1+1/(\\x+1)') + r'\draw[teal,dashed] (-4,1)--(4,1);' + dot(0, -2, True) + dot(0, 2) + tk(1, 0, '1') + tk(0, 1, '1', 'left'), sc=0.5)
 
+# gràfiques dels exercicis de límits a partir de la gràfica (afegits el 15/12/2026)
+G_F2 = tzg(-5, 5, -3, 6, CV % ('-5:0', 'exp(\\x)') + CV % ('0:4.5', '(\\x-2)^2-1') + dot(0, 1, True) + dot(0, 3) + dot(2, -1, True) + dot(2, 1)
+           + tk(1, 0, '1') + tk(2, 0, '2') + tk(3, 0, '3') + tk(0, 1, '1', 'left') + tk(0, 3, '3', 'left') + tk(0, -1, '-1', 'left'), sc=0.5)
+G_G2 = tzg(-8, 8, -5, 7, CV % ('-8:-4.12', '2-1/(\\x+4)') + CV % ('-3.92:-1', '20/9-(2/3)/(\\x+4)') + r'\draw[accent,line width=1.5pt] (-1,-2)--(1,1);'
+           + CV % ('1:2.72', '2/(3-\\x)') + CV % ('3.25:8', '-1+2/(\\x-3)')
+           + r'\draw[muted,dashed,thick] (-4,-5)--(-4,7) (3,-5)--(3,7) (-8,2)--(-4,2) (3,-1)--(8,-1);'
+           + dot(-1, 2) + dot(-1, -2, True) + dot(1, 1, True) + dot(1, 3)
+           + tk(-1, 0, '-1') + tk(1, 0, '1', 'below right') + tk(5, 0, '5') + tk(0, 2, '2', 'left') + tk(0, -1, '-1', 'left') + tk(-4, 0, '-4', 'below left') + tk(3, 0, '3', 'below right'), sc=0.36)
+def side(g, items): return (r'\par\smallskip\noindent\begin{minipage}[c]{0.56\linewidth}\centering %s\end{minipage}\hfill'
+                            r'\begin{minipage}[c]{0.4\linewidth}%s\end{minipage}' % (g, tasks(1, items)))
+
 S = []  # [(títol, [(estrelles, enunciat, solució)])]
 
 # =====================================================================
@@ -92,6 +103,10 @@ S.append(("Límits en un punt i indeterminació 0/0", [
      tasks(2, [r'$\lim_{x\to-1^-}f=+\infty$, \ $\lim_{x\to-1^+}f=-\infty$: \ $\res{\nexists}$', r'$\lim_{x\to1^-}f=\lim_{x\to1^+}f=+\infty$: \ $\res{+\infty}$', r'$\res{0}$', r'$\lim_{x\to-2^-}g=+\infty$, \ $\lim_{x\to-2^+}g=-\infty$: \ $\res{\nexists}$', r'$\lim_{x\to2^-}g=-\infty$, \ $\lim_{x\to2^+}g=+\infty$: \ $\res{\nexists}$', r'$\res{0}$'])),
  (1, r"\label{ex:g4}Donada la gràfica de la funció $f(x)$, calcula $\displaystyle\lim_{x\to+\infty}f(x)$, $\displaystyle\lim_{x\to-\infty}f(x)$ i $\displaystyle\lim_{x\to0}f(x)$.\par\smallskip{\centering " + G_SALT + r"\par}",
      r"$\displaystyle\lim_{x\to+\infty}f(x)=\res{1}$, \ $\displaystyle\lim_{x\to-\infty}f(x)=\res{+\infty}$. \ $\lim_{x\to0^-}f=-2$ i $\lim_{x\to0^+}f=2$: \ $\res{\nexists}\displaystyle\lim_{x\to0}f(x)$."),
+ (1, r"Observa la gràfica de la funció $f(x)$ i calcula els límits següents. Si algun no existeix, justifica-ho amb els límits laterals." + side(G_F2, [m(L(PI, 'f(x)')), m(L(MI, 'f(x)')), m(L('0', 'f(x)')), m(L('2', 'f(x)')), m(L('1', 'f(x)'))]),
+     tasks(2, [r'$\displaystyle\lim_{x\to+\infty}f(x)=\res{+\infty}$', r'$\displaystyle\lim_{x\to-\infty}f(x)=\res{0}$ \ (asímptota $y=0$)', r'$\lim_{x\to0^-}f=1$, \ $\lim_{x\to0^+}f=3$: \ $\res{\nexists}$', r'$\res{-1}$ \ (encara que $f(2)=1$)', r'$\res{0}$'])),
+ (1, r"Observa la gràfica de la funció $g(x)$ i calcula els límits següents. Si algun no existeix, justifica-ho amb els límits laterals." + side(G_G2, [m(L(PI, 'g(x)')), m(L(MI, 'g(x)')), m(L('-4', 'g(x)')), m(L('-1', 'g(x)')), m(L('1', 'g(x)')), m(L('3', 'g(x)'))]),
+     tasks(2, [r'$\displaystyle\lim_{x\to+\infty}g(x)=\res{-1}$', r'$\displaystyle\lim_{x\to-\infty}g(x)=\res{2}$', r'$\lim_{x\to-4^-}g=+\infty$, \ $\lim_{x\to-4^+}g=-\infty$: \ $\res{\nexists}$', r'$\lim_{x\to-1^-}g=2$, \ $\lim_{x\to-1^+}g=-2$: \ $\res{\nexists}$', r'$\lim_{x\to1^-}g=\lim_{x\to1^+}g=1$: \ $\res{1}$ \ (encara que $g(1)=3$)', r'$\lim_{x\to3^-}g=\lim_{x\to3^+}g=+\infty$: \ $\res{+\infty}$'])),
  (1, r"Calcula els límits següents. Quan siga necessari, estudia els límits laterals:" + tasks(3, [m(L('2', r'(x^3-2x+1)')), m(L('-1', r'\dfrac{x^2+3}{x-1}')), m(L('3', r'\dfrac{2x}{x-3}')), m(L('0', r'\dfrac{x-1}{x^2}')), m(L('4^+', r'\sqrt{x-4}')), m(L('1', r'\dfrac{x+1}{(x-1)^3}'))])
      + recorda(r"Si en substituir ix $\frac{k}{0}$ amb $k\neq0$, el límit és infinit: estudiem el signe per l'esquerra i per la dreta."),
      tasks(3, [r'$8-4+1=\res{5}$', r'$\frac{4}{-2}=\res{-2}$', r'$\frac60$: \ $\res{-\infty}$ per l’esquerra, $\res{+\infty}$ per la dreta: $\nexists$', r'$\frac{-1}{0^+}$: \ $\res{-\infty}$ pels dos costats', r'$\sqrt{0^+}=\res{0}$', r'$\frac20$: \ $\res{-\infty}$ per l’esquerra, $\res{+\infty}$ per la dreta: $\nexists$'])),
@@ -106,7 +121,7 @@ S.append(("Límits en un punt i indeterminació 0/0", [
 
 S.append(("Continuïtat en un punt. Funcions racionals", [
  (1, r"Torna a la gràfica de $f$ de l'exercici \ref{ex:g1}. Existeix $\displaystyle\lim_{x\to1}f(x)$? Per què la funció no és contínua en $x=1$? I la funció de l'exercici \ref{ex:g4}, és contínua en $x=0$? Justifica les respostes.",
-     r"$\lim_{x\to1^-}f=\lim_{x\to1^+}f=+\infty$: el límit és $+\infty$ (no és un nombre) i $\nexists f(1)$: \rest{discontinuïtat asimptòtica}. \ A l'exercici \ref{ex:g4}: $f(0)=2$, laterals $-2$ i $2$: \rest{salt finit} en $x=0$."),
+     r"$\lim_{x\to1^-}f=\lim_{x\to1^+}f=+\infty$: el límit és $+\infty$ (no és un nombre) i $\nexists f(1)$: discontinuïtat \rest{asimptòtica}. \ A l'exercici \ref{ex:g4}: $f(0)=2$, laterals $-2$ i $2$: \rest{salt finit} en $x=0$."),
  (1, r"Estudia la continuïtat de cada funció en el punt indicat i, si és discontínua, digues de quin tipus és:" + tasks(2, [r'$f(x)=\dfrac{x^2-4}{x+2}$ \ en $x=-2$', r'$g(x)=\dfrac{3}{x-4}$ \ en $x=4$', r'$h(x)=\begin{cases}x^2+1&\text{si }x<0\\x+1&\text{si }x\geq0\end{cases}$ \ en $x=0$', r'$k(x)=\begin{cases}2x&\text{si }x\leq1\\x^2+3&\text{si }x>1\end{cases}$ \ en $x=1$'])
      + recorda(r"$f$ és contínua en $a$ si: \ 1) $\exists f(a)$; \ 2) $\exists\lim_{x\to a}f(x)$; \ 3) $\lim_{x\to a}f(x)=f(a)$. Tipus: evitable, de salt finit, de salt infinit i asimptòtica."),
      tasks(2, [r'$\nexists f(-2)$, $\lim(x-2)=-4$: \ \rest{evitable}', r'Laterals $-\infty$ i $+\infty$: \ \rest{asimptòtica}', r'$h(0)=1$, laterals $1$ i $1$: \ \rest{contínua}', r'$k(1)=2$, laterals $2$ i $4$: \ \rest{salt finit}'])),
@@ -117,7 +132,7 @@ S.append(("Continuïtat en un punt. Funcions racionals", [
  (2, r"\pau{Cantàbria, EBAU ordinària 2020} Donada la funció $f(x)=\dfrac{2x+4}{x^2+5x+6}$:" + tasks(1, ["En quins punts és discontínua?", "Es pot definir de nou la funció per a evitar alguna discontinuïtat?", "Calcula els dos límits laterals en $x=-3$ i interpreta gràficament què passa al voltant d'aquest valor."]),
      tasks(1, [r"$x^2+5x+6=(x+2)(x+3)$: discontínua en $\res{x=-2}$ i $\res{x=-3}$.", r"$f(x)=\frac{2(x+2)}{(x+2)(x+3)}$; \ $\lim_{x\to-2}\frac{2}{x+3}=2$: \ definint $\res{f(-2)=2}$ s'evita la discontinuïtat de $x=-2$.", r"$\lim_{x\to-3^-}f(x)=\res{-\infty}$, \ $\lim_{x\to-3^+}f(x)=\res{+\infty}$: \ $x=-3$ és una asímptota vertical; la gràfica baixa per l'esquerra i puja per la dreta."])),
  (2, r"\pau{Navarra, EvAU ordinària 2021} Estudia la continuïtat de la funció $f(x)=\dfrac{x^2+4x+3}{2x-2}$ i, si escau, indica el tipus de discontinuïtat.",
-     r"És racional: contínua excepte on $2x-2=0$, és a dir, en $x=1$. \ $\lim_{x\to1}f(x)=\frac{8}{0}$: \ $\lim_{x\to1^-}=-\infty$, \ $\lim_{x\to1^+}=+\infty$. \ Contínua en $\mathbb R-\{1\}$; en $x=1$, \rest{discontinuïtat asimptòtica} (inevitable, de salt infinit segons la terminologia de Navarra)."),
+     r"És racional: contínua excepte on $2x-2=0$, és a dir, en $x=1$. \ $\lim_{x\to1}f(x)=\frac{8}{0}$: \ $\lim_{x\to1^-}=-\infty$, \ $\lim_{x\to1^+}=+\infty$. \ Contínua en $\mathbb R-\{1\}$; en $x=1$, discontinuïtat \rest{asimptòtica} (inevitable, de salt infinit segons la terminologia de Navarra)."),
 ]))
 
 S.append(("Continuïtat de funcions a trossos", [
@@ -281,7 +296,7 @@ def build(sol):
                     "pdftitle={%s de la unitat 4: Límits i continuïtat. 2n de Batxillerat CCSS}" % t)
     p = p.replace("Fitxa d'exercicis · Unitat 3: Proporcionalitat i percentatges · 3r d'ESO", "%s · Unitat 4: Límits i continuïtat · 2n Batxillerat CCSS" % t)
     assert 'Unitat 4' in p and 'unitat 4' in p
-    out = [p, '\\newcommand{\\res}[1]{\\boxed{#1}}\\newcommand{\\rest}[1]{\\fbox{#1}}\n' if sol else '\\newcommand{\\res}[1]{#1}\\newcommand{\\rest}[1]{#1}\n']
+    out = [p, '\\newcommand{\\res}[1]{\\boxed{#1}}\\newcommand{\\rest}[1]{\\fbox{#1}}\\setlength{\\emergencystretch}{3em}\n' if sol else '\\newcommand{\\res}[1]{#1}\\newcommand{\\rest}[1]{#1}\n']
     out.append(r'''
 \input{../comu/fentmates.tex}
 \fmcurs{2batx-ccss}
