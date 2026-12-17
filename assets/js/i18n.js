@@ -681,3 +681,8 @@ Object.assign(window.I18N.en, {
   "search.label": "Search a topic in every course",
   "search.none": "No unit matches these words."
 });
+
+/* ---------- Nadal: etiqueta del banner de l'inici ({y} = l'any nou) ---------- */
+Object.assign(window.I18N.va, { "xmas.greeting": "Bones festes i <b>feliç {y}!</b>" });
+Object.assign(window.I18N.es, { "xmas.greeting": "¡Felices fiestas y <b>feliz {y}!</b>" });
+Object.assign(window.I18N.en, { "xmas.greeting": "Happy holidays and <b>happy {y}!</b>" });

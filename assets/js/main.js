@@ -1128,6 +1128,68 @@
     document.addEventListener("click", function (e) { if (!box.contains(e.target)) close(); });
   }
 
+  /* ---------- inici: decoració de Nadal al banner (de l'1 de desembre al 6 de gener) ----------
+     Neu que cau, etiqueta «Bones festes», barrets als adhesius π i x² i un arbre on hi ha la ∫.
+     Per a veure-la fora de dates: index.html?nadal  (estils a style.css, «decoració de Nadal») */
+  var XMAS_HAT = '<svg class="mini-hat" viewBox="0 0 100 80" aria-hidden="true">' +
+    '<path d="M12 60 C16 34 38 10 68 9 C86 8 96 20 93 32 L88 44 C84 31 74 27 66 34 C59 41 60 51 62 60 Z" fill="#d93a3a"/>' +
+    '<path d="M62 60 C60 51 59 41 66 34 C74 27 84 31 88 44 L93 32 C93 30 92 28 91 27 C80 22 66 26 58 38 C53 46 54 54 56 60 Z" fill="#b52a2f"/>' +
+    '<rect x="4" y="54" width="66" height="17" rx="8.5" fill="#fff"/><rect x="4" y="64" width="66" height="7" rx="3.5" fill="#e3e8f4"/>' +
+    '<circle cx="88" cy="46" r="10" fill="#fff"/><circle cx="91" cy="49" r="5" fill="#e3e8f4"/></svg>';
+  var XMAS_TREE = '<svg viewBox="0 0 160 200" aria-hidden="true">' +
+    '<rect x="69" y="166" width="22" height="26" rx="3" fill="#8a5a3b"/>' +
+    '<g stroke-linejoin="round" stroke-width="10"><path d="M80 100 L146 170 H14 Z" fill="#257d57" stroke="#257d57"/>' +
+    '<path d="M80 58 L128 122 H32 Z" fill="#2f9e6e" stroke="#2f9e6e"/><path d="M80 30 L112 78 H48 Z" fill="#3bb37f" stroke="#3bb37f"/></g>' +
+    '<path d="M52 76 Q80 90 106 72 M38 120 Q80 138 120 116 M22 166 Q80 184 138 160" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="1 5" stroke-linecap="round"/><g>' +
+    [[66, 64, 6, "#ff7a50"], [95, 68, 5, "#3b82f6"], [78, 96, 5, "#ffd166"], [57, 108, 6, "#a78bfa"], [101, 108, 7, "#ef6b6b"],
+     [60, 140, 5, "#ffd166"], [104, 140, 5, "#a78bfa"], [40, 158, 7, "#2bb3a3"], [80, 152, 7, "#ff7a50"], [118, 156, 7, "#3b82f6"]]
+      .map(function (b) { return '<circle class="xmas-twinkle" cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '" fill="' + b[3] + '"/>'; }).join("") +
+    '</g><g fill="#fff" opacity=".7"><circle cx="64" cy="62" r="1.8"/><circle cx="99" cy="105" r="2"/><circle cx="38" cy="155" r="2"/><circle cx="78" cy="149" r="2"/><circle cx="116" cy="153" r="2"/></g>' +
+    '<polygon class="xmas-star" points="80,4 83.5,13.1 93.3,13.7 85.7,19.9 88.2,29.3 80,24 71.8,29.3 74.3,19.9 66.7,13.7 76.5,13.1" fill="#ffd166" stroke="#f2a93b" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  var XMAS_FLAKE = '<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">' +
+    '<path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7"/><path d="m9 3.5 3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3.6 10.8l3.7-.8-1.3-3.6M20.4 13.2l-3.7.8 1.3 3.6M3.6 13.2l3.7.8-1.3 3.6M20.4 10.8l-3.7-.8 1.3-3.6"/></g></svg>';
+
+  function xmasSeason() {
+    var d = new Date(), m = d.getMonth(), day = d.getDate();
+    return m === 11 || (m === 0 && day <= 6) || new URLSearchParams(location.search).has("nadal");
+  }
+  function renderXmas() {
+    var hero = document.querySelector(".hero-home");
+    if (!hero || !xmasSeason()) return;
+    if (!hero.classList.contains("xmas")) {
+      hero.classList.add("xmas");
+      function r(a, b) { return a + Math.random() * (b - a); }
+      var snow = "", n = innerWidth < 700 ? 35 : 70;
+      for (var i = 0; i < n; i++) {
+        var big = i % 9 === 0;
+        snow += '<i class="' + (big ? "big" : "") + '" style="--x:' + r(0, 100).toFixed(1) + "%;--y:" + r(0, 95).toFixed(1) + "%;--s:" +
+          (big ? r(11, 17) : r(2, 6)).toFixed(1) + "px;--o:" + r(.45, .95).toFixed(2) + ";--d:" + r(7, 15).toFixed(1) + "s;--dl:-" +
+          r(0, 15).toFixed(1) + "s;--dx:" + r(-25, 25).toFixed(0) + 'px">' + (big ? "❄" : "") + "</i>";
+      }
+      hero.insertAdjacentHTML("afterbegin", '<div class="xmas-snow" aria-hidden="true">' + snow + "</div>");
+      hero.insertAdjacentHTML("beforeend", '<div class="xmas-bank" aria-hidden="true"><svg viewBox="0 0 1200 16" preserveAspectRatio="none">' +
+        '<path d="M0 16 V9 C40 2 80 2 120 8 S200 13 250 6 S350 1 400 8 S480 14 540 7 S640 1 700 8 S790 13 850 6 S950 2 1000 8 S1080 13 1130 6 S1180 4 1200 7 V16 Z" fill="currentColor"/></svg></div>');
+      var h1 = hero.querySelector("h1");
+      if (h1) h1.insertAdjacentHTML("beforebegin", '<span class="xmas-kicker">' + XMAS_FLAKE + '<span class="xmas-text"></span></span>');
+      // adhesius: fora la ∫ (hi va l'arbre), els altres s'arrimen i π i x² porten barret
+      var st = hero.querySelector(".hero-stickers");
+      if (st) {
+        var spans = st.querySelectorAll("span"), lefts = ["2%", "18%", "34%", "50%", "64%"];
+        if (spans.length === 6) {
+          spans[5].remove();
+          for (var k = 0; k < 5; k++) spans[k].style.left = lefts[k];
+          spans[0].insertAdjacentHTML("afterbegin", XMAS_HAT);
+          spans[4].insertAdjacentHTML("afterbegin", XMAS_HAT);
+        }
+        st.insertAdjacentHTML("beforeend", '<div class="xmas-tree">' + XMAS_TREE + "</div>");
+      }
+    }
+    // l'any nou: al desembre, el següent
+    var d = new Date(), year = d.getFullYear() + (d.getMonth() === 11 ? 1 : 0);
+    var txt = hero.querySelector(".xmas-text");
+    if (txt) txt.innerHTML = t("xmas.greeting").replace("{y}", year);
+  }
+
   // si una part falla, la resta de la pàgina es pinta igualment (i l'error queda a la consola)
   function safe(f) {
     try { f(); } catch (e) { if (window.console) console.error("FentMates:", f.name || "", e); }
@@ -1135,7 +1197,7 @@
 
   function renderAll() {
     [renderHeader, renderFooter, renderContact, renderLevelCards, renderLevelPage, renderPau,
-     renderCentrePau, renderLab, renderChallenges, renderNews, renderHeroSearch, applyI18n,
+     renderCentrePau, renderLab, renderChallenges, renderNews, renderHeroSearch, renderXmas, applyI18n,
      function typesetMain() { typeset(document.querySelector("main")); }].forEach(safe);
   }
 
