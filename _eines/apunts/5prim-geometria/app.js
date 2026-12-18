@@ -218,6 +218,9 @@
       this.knob = sv("g", { class: "drag-pt" }, g);
       sv("circle", { cx: L + 46, cy: 29, r: 20, style: "fill:#fff;stroke:#d97706;stroke-width:3" }, this.knob);
       sv("text", { x: L + 46, y: 37, "text-anchor": "middle", style: "font:700 22px Nunito,sans-serif;fill:#b45309" }, this.knob, "⟳");
+      this.knob2 = sv("g", { class: "drag-pt" }, g);
+      sv("circle", { cx: -46, cy: 29, r: 20, style: "fill:#fff;stroke:#d97706;stroke-width:3" }, this.knob2);
+      sv("text", { x: -46, y: 37, "text-anchor": "middle", style: "font:700 22px Nunito,sans-serif;fill:#b45309" }, this.knob2, "⟳");
     }
   }
   Ruler.prototype.set = function (x, y, ang) {
@@ -287,20 +290,23 @@
     var gb = this.body;
     this.legA = sv("line", { style: "stroke:#64748b;stroke-width:12;stroke-linecap:round" }, gb);
     this.needle = sv("path", { style: "fill:#334155" }, gb);
-    this.legB = sv("line", { style: "stroke:#7c3aed;stroke-width:12;stroke-linecap:round" }, gb);
-    this.lead = sv("line", { style: "stroke:#1f2937;stroke-width:6;stroke-linecap:round" }, gb);
     this.stem = sv("line", { style: "stroke:#7c3aed;stroke-width:7;stroke-linecap:round" }, gb);
     this.hinge = sv("circle", { r: 13, style: "fill:#7c3aed;stroke:#fff;stroke-width:3" }, gb);
+    this.opener = sv("g", { class: interactive ? "opener" : "" }, g);
+    this.legB = sv("line", { style: "stroke:#7c3aed;stroke-width:12;stroke-linecap:round" }, this.opener);
+    this.lead = sv("line", { style: "stroke:#1f2937;stroke-width:6;stroke-linecap:round" }, this.opener);
+    if (interactive) this.stem.style.display = "none";
     this.knob = sv("g", { class: interactive ? "drag-pt" : "" }, g);
     sv("circle", { r: interactive ? 19 : 13, style: "fill:#a78bfa;stroke:#fff;stroke-width:3" }, this.knob);
     if (interactive) {
-      sv("text", { y: 8, "text-anchor": "middle", style: "font:700 20px Nunito,sans-serif;fill:#fff" }, this.knob, "⟳");
+      this.knob.style.display = "none";
       this.hitC = sv("g", { class: "drag-pt" }, g);
       sv("circle", { r: 22, style: "fill:transparent" }, this.hitC);
       sv("circle", { r: 9, style: "fill:none;stroke:#334155;stroke-width:2.5;stroke-dasharray:3 3" }, this.hitC);
-      this.hitT = sv("g", { class: "drag-pt" }, g);
-      sv("circle", { r: 22, style: "fill:transparent" }, this.hitT);
-      sv("circle", { r: 9, style: "fill:none;stroke:#7c3aed;stroke-width:2.5;stroke-dasharray:3 3" }, this.hitT);
+      // punta del llapis: prement-la i arrossegant es gira el compàs i dibuixa
+      this.hitT = sv("g", { class: "pencil-tip" }, g);
+      sv("circle", { r: 28, style: "fill:transparent" }, this.hitT);
+      sv("circle", { r: 14, style: "fill:rgba(124,58,237,.22);stroke:#7c3aed;stroke-width:3" }, this.hitT);
     }
   }
   Compass.prototype.tip = function () { return add(this.c, mul(dirv(this.ang), this.r)); };
@@ -654,55 +660,79 @@
       svg.addEventListener("pointermove", mv); svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
     });
 
-    /* regle: moure i girar */
-    var off;
-    draggable(svg, ruler.body, {
-      start: function (p) { off = sub(P(ruler.x, ruler.y), p); },
-      move: function (p) {
-        var o = add(p, off), s = snap(o, 14);
-        if (s) o = P(s.x, s.y);
-        ruler.set(clamp(o.x, -ruler.L + 40, B.W - 20), clamp(o.y, 10, B.H - 10), ruler.ang);
+    /* regle i escaire: amb un dit es mouen; amb dos dits es giren (segueixen els dits) */
+    function toL(t, p, ang) { var d = dirv(ang == null ? t.ang : ang), n = P(-d.y, d.x), q = sub(p, P(t.x, t.y)); return P(dot(q, d), dot(q, n)); }
+    function rot(l, ang) { var d = dirv(ang), n = P(-d.y, d.x); return add(mul(d, l.x), mul(n, l.y)); }
+    function snapAng(a) { var deg = a * 180 / PI, near = Math.round(deg / 15) * 15; return Math.abs(deg - near) < 3 ? near * PI / 180 : a; }
+    function angInfo(t) { var dg = ((Math.round(-t.ang * 180 / PI) % 360) + 360) % 360; showInfo(P(t.x, t.y), dg + "°", "#d97706"); }
+    function keepIn(t, o) { return P(clamp(o.x, -t.reach + 40, B.W + t.reach - 40), clamp(o.y, -t.reach + 40, B.H + t.reach - 40)); }
+    ruler.reach = ruler.L; sq.reach = sq.Ly;
+    function rigid(t, el) {
+      var fingers = {};
+      function ids() { return Object.keys(fingers); }
+      el.addEventListener("pointerdown", function (e) {
+        if (e.button > 0) return;
+        e.preventDefault(); e.stopPropagation();
+        try { el.setPointerCapture(e.pointerId); } catch (er) {}
+        var p = svgPt(svg, e);
+        ids().forEach(function (k) { if (fingers[k].w) fingers[k].l = toL(t, fingers[k].w); });
+        fingers[e.pointerId] = { l: toL(t, p), w: p };
+      });
+      el.addEventListener("pointermove", function (e) {
+        var f = fingers[e.pointerId];
+        if (!f) return;
+        f.w = svgPt(svg, e);
+        var k = ids(), a = fingers[k[0]], o, ang;
+        if (k.length >= 2) {
+          var b = fingers[k[1]];
+          ang = snapAng(Math.atan2(b.w.y - a.w.y, b.w.x - a.w.x) - Math.atan2(b.l.y - a.l.y, b.l.x - a.l.x));
+          o = sub(a.w, rot(a.l, ang));
+          t.set(o.x, o.y, ang); angInfo(t);
+        } else {
+          o = sub(a.w, rot(a.l, t.ang));
+          var s = snap(o, 14); if (s) o = P(s.x, s.y);
+          o = keepIn(t, o); t.set(o.x, o.y, t.ang);
+        }
+      });
+      function up(e) {
+        if (!fingers[e.pointerId]) return;
+        delete fingers[e.pointerId];
+        ids().forEach(function (k) { fingers[k].l = toL(t, fingers[k].w); });
+        if (!ids().length) hideInfo();
       }
-    });
-    /* escaire: moure i girar (pel vèrtex de l'angle recte) */
-    var sOff;
-    draggable(svg, sq.body, {
-      start: function (p) { sOff = sub(P(sq.x, sq.y), p); },
-      move: function (p) {
-        var o = add(p, sOff), s = snap(o, 14);
-        if (s) o = P(s.x, s.y);
-        sq.set(clamp(o.x, 0, B.W), clamp(o.y, 0, B.H), sq.ang);
-      }
-    });
-    var sqOff = Math.atan2(sq.kp.y, sq.kp.x);
-    draggable(svg, sq.knob, {
-      move: function (p) {
-        var a = Math.atan2(p.y - sq.y, p.x - sq.x) - sqOff, deg = a * 180 / PI, near = Math.round(deg / 15) * 15;
-        if (Math.abs(deg - near) < 3) a = near * PI / 180;
-        sq.set(sq.x, sq.y, a);
-      }
-    });
-    var kOff = Math.atan2(29, ruler.L + 46);
-    draggable(svg, ruler.knob, {
-      move: function (p) {
-        var a = Math.atan2(p.y - ruler.y, p.x - ruler.x) - kOff, deg = a * 180 / PI, near = Math.round(deg / 15) * 15;
-        if (Math.abs(deg - near) < 3) a = near * PI / 180;
-        ruler.set(ruler.x, ruler.y, a);
-        var dg = ((Math.round(-a * 180 / PI) % 360) + 360) % 360;
-        showInfo(P(ruler.x, ruler.y), dg + "°", "#d97706");
-      },
-      end: hideInfo
-    });
-    /* compàs: moure (punxa), obrir (llapis), girar i dibuixar (mànec) */
+      el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+    }
+    /* botó rodó: gira l'eina al voltant d'un punt fix (pivot) */
+    function knobRot(t, el, kl, pl) {
+      var pw;
+      draggable(svg, el, {
+        start: function () { pw = add(P(t.x, t.y), rot(pl, t.ang)); },
+        move: function (p) {
+          var ang = snapAng(Math.atan2(p.y - pw.y, p.x - pw.x) - Math.atan2(kl.y - pl.y, kl.x - pl.x));
+          var o = sub(pw, rot(pl, ang));
+          t.set(o.x, o.y, ang); angInfo(t);
+        },
+        end: hideInfo
+      });
+    }
+    rigid(ruler, ruler.body); rigid(sq, sq.body);
+    knobRot(ruler, ruler.knob, P(ruler.L + 46, 29), P(0, 0));
+    knobRot(ruler, ruler.knob2, P(-46, 29), P(ruler.L, 0));
+    knobRot(sq, sq.knob, sq.kp, P(0, 0));
+    /* compàs: moure (punxa o potes), obrir (pota morada), dibuixar (punta del llapis) */
     draggable(svg, comp.hitC, {
       move: function (p) { var s = snap(p, 16); comp.set(s ? P(s.x, s.y) : p, comp.r, comp.ang); comp.autoSide(B.W, B.H); }
     });
-    draggable(svg, comp.hitT, {
+    var ratio, aOff;
+    draggable(svg, comp.opener, {
+      start: function (p) { var d0 = dist(p, comp.c); ratio = d0 > 4 ? comp.r / d0 : 1; aOff = comp.ang - Math.atan2(p.y - comp.c.y, p.x - comp.c.x); },
       move: function (p) {
-        var s = snap(p, 16); if (s) p = P(s.x, s.y);
-        var r = dist(p, comp.c); if (r < 8) return;
-        if (!s) { var cm = Math.round(r / U) * U; r = Math.abs(r - cm) < 6 ? cm : Math.round(r / (U / 10)) * (U / 10); }
-        comp.set(comp.c, r, Math.atan2(p.y - comp.c.y, p.x - comp.c.x)); comp.autoSide(B.W, B.H);
+        var r = dist(p, comp.c) * ratio, a = Math.atan2(p.y - comp.c.y, p.x - comp.c.x) + aOff;
+        var s = snap(add(comp.c, mul(dirv(a), r)), 16);
+        if (s) { r = dist(s, comp.c); a = Math.atan2(s.y - comp.c.y, s.x - comp.c.x); }
+        else { var cm = Math.round(r / U) * U; r = Math.abs(r - cm) < 6 ? cm : Math.round(r / (U / 10)) * (U / 10); }
+        if (r < 8) return;
+        comp.set(comp.c, r, a); comp.autoSide(B.W, B.H);
       }
     });
     /* compàs: arrossegant les potes es mou tot sencer */
@@ -717,7 +747,7 @@
     });
     onLang(function () { comp.relabel(); });
     var arcTmp, st, last, sweep;
-    draggable(svg, comp.knob, {
+    draggable(svg, comp.hitT, {
       start: function (p) {
         st = comp.ang; last = Math.atan2(p.y - comp.c.y, p.x - comp.c.x); sweep = 0;
         arcTmp = sv("path", { style: "fill:none;stroke:" + color + ";stroke-width:2.6;stroke-linecap:round" }, gTmp);
