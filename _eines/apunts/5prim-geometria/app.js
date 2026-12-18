@@ -1463,6 +1463,114 @@
     setMode("rep"); onLang(function () { fb.textContent = ""; fb.className = "feedback"; title.innerHTML = mode === "rep" ? T("Repte", "Reto", "Challenge") + " " + (pi + 1) + "/" + PATTERNS.length + " " + PATTERNS[pi].n : T("Mirall automàtic", "Espejo automático", "Auto mirror") + " ↔️"; });
   };
 
+  /* ---------- dibuixa la figura simètrica punt a punt ---------- */
+  var SDRAW = [
+    { n: ["Cotxe", "Coche", "Car"], e: "🚗", polys: [[P(1, 7), P(1, 5), P(2, 5), P(3, 3), P(6, 3), P(7, 5), P(7, 7)]] },
+    { n: ["Vaixell", "Barco", "Boat"], e: "⛵", polys: [[P(1, 6), P(7, 6), P(6, 8), P(2, 8)], [P(4, 5), P(4, 1), P(7, 5)]] },
+    { n: ["Casa", "Casa", "House"], e: "🏠", polys: [[P(2, 9), P(2, 5), P(1, 5), P(4, 2), P(7, 5), P(6, 5), P(6, 9)]] },
+    { n: ["Peix", "Pez", "Fish"], e: "🐟", polys: [[P(1, 3), P(2, 5), P(1, 7)], [P(3, 5), P(5, 3), P(7, 5), P(5, 7)]] },
+    { n: ["Arbre", "Árbol", "Tree"], e: "🌲", polys: [[P(4, 1), P(7, 5), P(5, 5), P(5, 8), P(3, 8), P(3, 5), P(1, 5)]] },
+    { n: ["Avió", "Avión", "Plane"], e: "✈️", polys: [[P(1, 5), P(2, 4), P(5, 4), P(7, 2), P(7, 4), P(8, 4), P(8, 6), P(2, 6)]] },
+    { n: ["Lletra F", "Letra F", "Letter F"], e: "F", polys: [[P(2, 1), P(6, 1), P(6, 2), P(3, 2), P(3, 4), P(5, 4), P(5, 5), P(3, 5), P(3, 8), P(2, 8)]] }
+  ];
+  W["sym-draw"] = function (w) {
+    var lay = layout(w), B = board(lay.wrap, 16, 10), svg = B.svg;
+    var gO = sv("g", {}, svg), gHelp = sv("g", {}, svg), gK = sv("g", {}, svg), gBad = sv("g", {}, svg);
+    sv("line", { x1: 8 * U, y1: 4, x2: 8 * U, y2: B.H - 4, style: "stroke:#dc2626;stroke-width:5;stroke-dasharray:14 9;stroke-linecap:round", "pointer-events": "none" }, svg);
+    var fi = 0, F = [], placed = [], bad = {}, help = true, done = false;
+    var title = h("div", { class: "game-q" }, lay.side), info = h("div", { class: "step-text" }, lay.side), fb = h("div", { class: "feedback" }, lay.side);
+    function lab(i) { return "ABCDEFGHIJKLMNOP"[i]; }
+    function exp(i) { return P(16 - F[i].p.x, F[i].p.y); }
+    function same(a, b) { return a.x === b.x && a.y === b.y; }
+    function load() {
+      var fg = SDRAW[fi]; F = [];
+      fg.polys.forEach(function (poly, pi) { poly.forEach(function (p, k) { F.push({ p: p, pi: pi, k: k, last: k === poly.length - 1 }); }); });
+      placed = []; bad = {}; done = false; fb.textContent = ""; fb.className = "feedback";
+      clear(gO);
+      fg.polys.forEach(function (poly) {
+        var px = pxs(poly), cen = centroid(px);
+        sv("polygon", { points: ptsAttr(px), style: "fill:#fed7aa;fill-opacity:.85;stroke:#f97316;stroke-width:4;stroke-linejoin:round" }, gO);
+        px.forEach(function (q) { sv("circle", { cx: q.x, cy: q.y, r: 6, style: "fill:#f97316;stroke:var(--paper);stroke-width:2" }, gO); poly.cen = cen; });
+      });
+      F.forEach(function (f, i) {
+        var q = P(f.p.x * U, f.p.y * U), cen = SDRAW[fi].polys[f.pi].cen, l = add(q, mul(unit(sub(q, cen)), 22));
+        sv("text", { x: l.x, y: l.y + 7, "text-anchor": "middle", class: "lab" }, gO, lab(i));
+      });
+      paint();
+    }
+    function paint() {
+      clear(gK); clear(gHelp);
+      var n = placed.length, i;
+      // línies que uneixen els punts marcats (i figura tancada quan s'acaba)
+      for (i = 0; i < n; i++) {
+        var f = F[i], q = P(placed[i].x * U, placed[i].y * U);
+        if (i > 0 && F[i - 1].pi === f.pi) { var o = P(placed[i - 1].x * U, placed[i - 1].y * U); sv("line", { x1: o.x, y1: o.y, x2: q.x, y2: q.y, style: "stroke:#2563eb;stroke-width:4;stroke-linecap:round" }, gK); }
+        if (f.last) {
+          var first = i - f.k, pts = placed.slice(first, i + 1).map(function (p) { return P(p.x * U, p.y * U); });
+          sv("polygon", { points: ptsAttr(pts), style: "fill:#bfdbfe;fill-opacity:.7;stroke:#2563eb;stroke-width:4;stroke-linejoin:round" }, gK);
+        }
+      }
+      for (i = 0; i < n; i++) {
+        var p = P(placed[i].x * U, placed[i].y * U), col = bad[i] ? "#dc2626" : "#2563eb";
+        sv("circle", { cx: p.x, cy: p.y, r: 7, style: "fill:" + col + ";stroke:var(--paper);stroke-width:2" }, gK);
+        sv("text", { x: p.x + 14, y: p.y - 10, class: "lab", style: "fill:" + col }, gK, lab(i) + "'");
+      }
+      // ajuda: el punt que toca, amb els quadrets fins a l'eix
+      if (n < F.length && !done) {
+        var t = F[n].p, tq = P(t.x * U, t.y * U), d = 8 - t.x;
+        sv("circle", { cx: tq.x, cy: tq.y, r: 15, class: "pulse", style: "fill:none;stroke:#f97316;stroke-width:4" }, gHelp);
+        if (help && d > 0) {
+          sv("line", { x1: tq.x, y1: tq.y, x2: 8 * U, y2: tq.y, style: "stroke:#16a34a;stroke-width:3;stroke-dasharray:6 6" }, gHelp);
+          sv("text", { x: (tq.x + 8 * U) / 2, y: tq.y - 10, "text-anchor": "middle", class: "lab big green" }, gHelp, String(d));
+        }
+      }
+      var fg = SDRAW[fi];
+      title.innerHTML = fg.e + " " + T(fg.n[0], fg.n[1], fg.n[2]) + " <small>(" + (fi + 1) + "/" + SDRAW.length + ")</small>";
+      if (n < F.length) {
+        var nm = lab(n), dd = 8 - F[n].p.x;
+        info.innerHTML = T("Marca el punt <b>" + nm + "'</b>, el simètric de <b>" + nm + "</b>.", "Marca el punto <b>" + nm + "'</b>, el simétrico de <b>" + nm + "</b>.", "Mark point <b>" + nm + "'</b>, the mirror image of <b>" + nm + "</b>.") +
+          (help ? "<br><small>" + (dd === 0 ? T(nm + " és damunt de l'eix: " + nm + "' és al mateix lloc.", nm + " está encima del eje: " + nm + "' está en el mismo sitio.", nm + " is on the line: " + nm + "' is in the same place.")
+            : T(nm + " està a " + dd + " " + quads(dd) + " de l'eix.", nm + " está a " + dd + " " + quads(dd) + " del eje.", nm + " is " + dd + " " + quads(dd) + " from the line.")) + "</small>" : "");
+      } else info.innerHTML = T("Has marcat tots els punts.", "Has marcado todos los puntos.", "You've marked all the points.");
+    }
+    function finish() {
+      var nb = 0; bad = {};
+      F.forEach(function (f, i) { if (!same(placed[i], exp(i))) { bad[i] = true; nb++; } });
+      if (!nb) { done = true; party(); }
+      fb.className = "feedback " + (nb ? "ko" : "ok");
+      fb.innerHTML = nb ? "🤔 " + T("Hi ha " + nb + (nb === 1 ? " punt en roig: desfés-lo" : " punts en roig: desfés-los") + " i torna-ho a provar.", "Hay " + nb + (nb === 1 ? " punto en rojo: deshazlo" : " puntos en rojo: deshazlos") + " y vuelve a intentarlo.", nb + (nb === 1 ? " point is in red: undo it" : " points are in red: undo them") + " and try again.")
+        : "🎉 " + T("Perfecte! La figura és simètrica.", "¡Perfecto! La figura es simétrica.", "Perfect! The shape is symmetric.");
+      paint();
+    }
+    svg.addEventListener("pointerdown", function (e) {
+      if (e.button > 0 || done || placed.length >= F.length) return;
+      e.preventDefault();
+      var p = svgPt(svg, e), x = Math.round(p.x / U), y = Math.round(p.y / U), n = placed.length;
+      if (x < 8) { fb.className = "feedback ko"; fb.innerHTML = "➡️ " + T("Els punts nous van a l'altra banda de l'eix.", "Los puntos nuevos van al otro lado del eje.", "The new points go on the other side of the line."); return; }
+      if (help && !same(P(x, y), exp(n))) {
+        var c = sv("circle", { cx: x * U, cy: y * U, r: 9, style: "fill:#dc2626;opacity:.85" }, gBad);
+        setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 900);
+        var nm = lab(n), d = 8 - F[n].p.x;
+        fb.className = "feedback ko";
+        fb.innerHTML = "🤔 " + T("Ací no. Compta: " + nm + " està a " + d + " " + quads(d) + " de l'eix, i " + nm + "' ha d'estar a " + d + " " + quads(d) + " a l'altra banda, a la mateixa altura.", "Aquí no. Cuenta: " + nm + " está a " + d + " " + quads(d) + " del eje, y " + nm + "' tiene que estar a " + d + " " + quads(d) + " al otro lado, a la misma altura.", "Not there. Count: " + nm + " is " + d + " " + quads(d) + " from the line, so " + nm + "' must be " + d + " " + quads(d) + " on the other side, at the same height.");
+        return;
+      }
+      fb.textContent = ""; fb.className = "feedback";
+      placed.push(P(x, y));
+      if (placed.length === F.length) finish(); else paint();
+    });
+    var tools = h("div", { class: "tools" }, w);
+    btn(tools, "◀", "small ghost", function () { fi = (fi + SDRAW.length - 1) % SDRAW.length; load(); });
+    SDRAW.forEach(function (fg, i) { btn(tools, fg.e, "small ghost", function () { fi = i; load(); }); });
+    btn(tools, "▶", "small ghost", function () { fi = (fi + 1) % SDRAW.length; load(); });
+    btn(tools, "↶ " + L3("Desfés", "Deshaz", "Undo"), "small ghost", function () { if (!placed.length) return; placed.pop(); bad = {}; done = false; fb.textContent = ""; fb.className = "feedback"; paint(); });
+    btn(tools, "🗑️ " + L3("Torna a començar", "Vuelve a empezar", "Start again"), "small ghost", load);
+    var bHelp = btn(tools, "💡 " + L3("Ajuda", "Ayuda", "Help"), "small ghost on", function () { help = !help; bHelp.classList.toggle("on", help); paint(); });
+    btn(tools, "👀 " + L3("Solució", "Solución", "Solution"), "small ghost", function () { placed = F.map(function (f, i) { return exp(i); }); bad = {}; done = true; fb.textContent = ""; paint(); });
+    h("p", { class: "w-hint", style: "margin:0" }, lay.side, L3("💡 Amb l'ajuda activada, cada punt es comprova al moment. Sense ajuda, es comprova tot al final.", "💡 Con la ayuda activada, cada punto se comprueba al momento. Sin ayuda, se comprueba todo al final.", "💡 With help on, each point is checked straight away. Without help, everything is checked at the end."));
+    load(); onLang(paint);
+  };
+
   W["sym-axes"] = function (w) {
     function reg(n, r, a0) { var p = []; for (var i = 0; i < n; i++) { var a = (a0 + 360 * i / n) * PI / 180; p.push(P(100 + r * Math.cos(a), 100 + r * Math.sin(a))); } return p; }
     var FIG = [
