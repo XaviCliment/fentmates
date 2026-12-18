@@ -204,6 +204,20 @@ simetries i translacions). Cada giny té un botó de pantalla completa.
 python3 _eines/apunts/5prim-geometria/build.py
 ```
 
+La fitxa d'exercicis de la unitat 4 (`_eines/fonts-latex/5prim-t4/genera.py`, 42 exercicis en 9 apartats amb ★, ★★ i
+★★★) fa servir la lletra Nunito, el color de cada apartat dels apunts i quadrícula a les simetries, les translacions i els
+quadres per a dibuixar. Al peu només porta el logo de la Generalitat (no és d'un centre concret). Cada exercici va sencer
+en una caixa i no es parteix entre dues pàgines. Tot el text és a `genera.py` en les dues llengües (`T(valencià, castellà)`);
+`genera-es.py` l'executa en castellà. Els PDF es copien a `materials/5prim/`.
+
+```
+cd _eines/fonts-latex/5prim-t4
+python3 genera.py && python3 genera-es.py
+pdflatex t4-fitxa-exercicis.tex && pdflatex t4-fitxa-solucions.tex && pdflatex t4-fitxa-exercicis-es.tex && pdflatex t4-fitxa-solucions-es.tex
+```
+
+(Cada `pdflatex` dues vegades.)
+
 ## Apunts interactius generats
 
 Els apunts de 1r ESO es generen amb `_eines/apunts/1eso-tN/build.py` (contingut), `app.js` (ginys)

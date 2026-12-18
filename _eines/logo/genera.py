@@ -45,6 +45,7 @@ COLORS = {
 COURSES = {
     "1eso": "#e6b84a", "2eso": "#3b82f6", "3eso": "#ff7a50", "4eso-a": "#a78bfa", "4eso-b": "#6d28d9",
     "1batx-mi": "#9b1c1c", "1batx-ccss": "#ef6b6b", "2batx-mii": "#1e6b47", "2batx-ccss": "#2bb3a3",
+    "5prim": "#ec4899",
 }
 
 # ---------- la marca (unitats SVG; claudàtors de y = 12 a 88) ----------
