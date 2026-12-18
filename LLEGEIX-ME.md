@@ -218,6 +218,10 @@ pdflatex t4-fitxa-exercicis.tex && pdflatex t4-fitxa-solucions.tex && pdflatex t
 
 (Cada `pdflatex` dues vegades.)
 
+L'esquema per a repassar (`esquema.py`, PDF `t4-esquema.pdf`) és un mapa conceptual de la unitat en dues pàgines A4
+apaïsades: les figures (triangles, quadrilàters, circumferència i com es construeixen) i les posicions i els moviments.
+Té els textos en les dues llengües com les fitxes; `esquema-es.py` el fa en castellà. A la targeta va com a apunts.
+
 ## Apunts interactius generats
 
 Els apunts de 1r ESO es generen amb `_eines/apunts/1eso-tN/build.py` (contingut), `app.js` (ginys)
