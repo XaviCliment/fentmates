@@ -101,7 +101,7 @@
     var h = el("site-header");
     if (!h) return;
     var links = navLink("index.html", t("nav.home"), page === "home");
-    var sub = ["eso", "batx"].map(function (st) {
+    var sub = ["prim", "eso", "batx"].map(function (st) {
       var ks = levelKeys(st);
       if (!ks.length) return "";
       return '<li class="sub-group"><span class="sub-head">' + esc(t("stage." + st)) + "</span><ul>" +
@@ -275,9 +275,10 @@
     var n = 0;
     L.units.forEach(function (u) { n += visible(u.items).length; });
     var soon = !L.units.length;
+    var nu = L.units.filter(function (u) { return !u.num || /^\d+$/.test(u.num); }).length;
     var tag = soon
       ? '<span class="tag">' + esc(t("level.comingsoon")) + "</span>"
-      : '<span class="tag">' + L.units.filter(function (u) { return !u.num || /^\d+$/.test(u.num); }).length + " " + esc(t("level.units")) + " · " + n + " " + esc(t("level.items")) + "</span>";
+      : '<span class="tag">' + nu + " " + esc(t(nu === 1 ? "level.unit1" : "level.units")) + " · " + n + " " + esc(t(n === 1 ? "level.item1" : "level.items")) + "</span>";
     return '<a class="level-card' + (soon ? " soon" : "") + '" href="' + k + '.html" style="--c:' + L.color + '">' +
       '<span class="symbol" aria-hidden="true">' + esc(L.symbol || "") + "</span>" +
       '<span class="tags">' + tag + "</span>" +
@@ -289,7 +290,7 @@
   function renderLevelCards() {
     var box = el("level-cards");
     if (!box) return;
-    box.innerHTML = ["eso", "batx"].map(function (st) {
+    box.innerHTML = ["prim", "eso", "batx"].map(function (st) {
       var ks = levelKeys(st);
       if (!ks.length) return "";
       return '<div class="level-group"><h3 class="group-title">' + esc(t("stage." + st)) + '</h3><div class="levels">' +
