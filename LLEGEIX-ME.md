@@ -188,10 +188,11 @@ python3 _eines/pau/castella/tradueix.py materials/2batx-ccss/pau-u1-matrius.html
 escriu a `<curs>-<pàgina>.falten.json` les frases noves que encara no tenen traducció: tradueix-les, afig-les al
 `.json` del diccionari i torna a executar l'ordre sense `--falten` (o `--totes` per a totes les pàgines).
 
-## Primària (5é)
+## Primària (5é i 6é)
 
 Els cursos de Primària porten `stage: "prim"` a `assets/js/materials.js` i surten a l'inici i al menú en un grup
-«Primària», abans de l'ESO. El primer és 5é de Primària (`5prim.html`, color rosa `#ec4899`).
+«Primària», abans de l'ESO. De moment hi ha 5é de Primària (`5prim.html`, color rosa `#ec4899`) i 6é de Primària (`6prim.html`,
+color marró `#9a6033`, encara sense unitats: la targeta diu «Pròximament»).
 
 Els apunts de Geometria (`materials/5prim/geometria.html`) són una prova per a la pissarra digital, amb un estil propi més
 visual (no enllacen el tema comú `fm-materials`). Es generen amb `_eines/apunts/5prim-geometria/build.py` a partir de

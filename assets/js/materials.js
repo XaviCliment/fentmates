@@ -62,6 +62,21 @@ window.LEVELS = {
     ]
   },
 
+  "6prim": {
+    color: "#9a6033",
+    symbol: "◇",
+    stage: "prim",
+    cards: true,
+    sections: true,
+    name: { va: "6é de Primària", es: "6º de Primaria", en: "6th Primary (Year 7)" },
+    desc: {
+      va: "Matemàtiques per a veure i tocar: apunts interactius per a la pissarra digital i fitxes d'exercicis.",
+      es: "Matemáticas para ver y tocar: apuntes interactivos para la pizarra digital y fichas de ejercicios.",
+      en: "Maths to see and touch: interactive notes for the whiteboard and exercise sheets."
+    },
+    units: []
+  },
+
   "1eso": {
     color: "#e6b84a",
     symbol: "½",
