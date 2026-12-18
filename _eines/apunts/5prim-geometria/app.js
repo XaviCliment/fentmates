@@ -135,7 +135,10 @@
   function rightMark(g, V, A, B, size) {
     var s = size || 18, u = unit(sub(A, V)), v = unit(sub(B, V));
     var p1 = add(V, mul(u, s)), p2 = add(add(V, mul(u, s)), mul(v, s)), p3 = add(V, mul(v, s));
-    return sv("path", { d: "M" + p1.x + " " + p1.y + "L" + p2.x + " " + p2.y + "L" + p3.x + " " + p3.y, style: "fill:rgba(245,158,11,.25);stroke:#f59e0b;stroke-width:3" }, g);
+    var gg = sv("g", {}, g);
+    sv("path", { d: "M" + V.x + " " + V.y + "L" + p1.x + " " + p1.y + "L" + p2.x + " " + p2.y + "L" + p3.x + " " + p3.y + "Z", style: "fill:rgba(245,158,11,.3);stroke:none" }, gg);
+    sv("path", { d: "M" + p1.x + " " + p1.y + "L" + p2.x + " " + p2.y + "L" + p3.x + " " + p3.y, style: "fill:none;stroke:#f59e0b;stroke-width:3" }, gg);
+    return gg;
   }
   function angleMark(g, V, A, B, r) {
     var u = unit(sub(A, V)), v = unit(sub(B, V)), p1 = add(V, mul(u, r)), p2 = add(V, mul(v, r));
@@ -228,16 +231,66 @@
   Ruler.prototype.world = function (lx) { var d = dirv(this.ang); return P(this.x + d.x * lx, this.y + d.y * lx); };
   Ruler.prototype.show = function (on) { this.g.style.display = on ? "" : "none"; };
 
+  /* escaire: vèrtex de l'angle recte a l'origen, un catet cap a +x i l'altre cap amunt (-y) */
+  function SetSq(parent, interactive) {
+    var g = sv("g", { class: "setsq" }, parent), Lx = 5 * U, Ly = 9 * U;
+    this.g = g; this.Lx = Lx; this.Ly = Ly; this.x = 0; this.y = 0; this.ang = 0;
+    var hole = "52,-52 " + (Lx - 52 - 52 * Lx / Ly).toFixed(1) + ",-52 52," + (-(Ly - 52 - 52 * Ly / Lx)).toFixed(1);
+    this.body = sv("path", { d: "M0 0L" + Lx + " 0L0 " + (-Ly) + "Z M" + hole.split(" ").join("L") + "Z", "fill-rule": "evenodd", class: "ruler-body", style: "fill:#93c5fd;fill-opacity:.6;stroke:#2563eb;stroke-width:2.5;stroke-linejoin:round" }, g);
+    var d = "";
+    for (var i = 1; i <= 8; i++) d += "M0 " + (-i * U) + "h" + (i % 5 === 0 ? 14 : 10);
+    for (var j = 1; j <= 4; j++) d += "M" + j * U + " 0v-10";
+    sv("path", { d: d, "pointer-events": "none", style: "stroke:#1e40af;stroke-width:1.5" }, g);
+    sv("path", { d: "M0 -20H20V0", "pointer-events": "none", style: "fill:none;stroke:#1e40af;stroke-width:2" }, g);
+    var m = P(Lx / 2, -Ly / 2), nn = unit(P(Ly, -Lx));
+    this.kp = add(m, mul(nn, 30));
+    if (interactive) {
+      this.knob = sv("g", { class: "drag-pt" }, g);
+      sv("circle", { cx: this.kp.x, cy: this.kp.y, r: 20, style: "fill:#fff;stroke:#2563eb;stroke-width:3" }, this.knob);
+      sv("text", { x: this.kp.x, y: this.kp.y + 8, "text-anchor": "middle", style: "font:700 22px Nunito,sans-serif;fill:#1d4ed8" }, this.knob, "⟳");
+    }
+  }
+  SetSq.prototype.set = Ruler.prototype.set;
+  SetSq.prototype.show = Ruler.prototype.show;
+
+  /* transportador: centre a l'origen, base sobre l'eix x i semicercle cap amunt; dues escales (0° a la dreta i 0° a l'esquerra) */
+  var PR = 3.6 * U;
+  function Prot(parent) {
+    var g = sv("g", { class: "prot" }, parent), R = PR;
+    this.g = g;
+    sv("path", { d: "M" + (-R - 10) + " 0A" + (R + 10) + " " + (R + 10) + " 0 0 1 " + (R + 10) + " 0Z", style: "fill:#bbf7d0;fill-opacity:.7;stroke:#16a34a;stroke-width:2.5" }, g);
+    var d = "";
+    for (var k = 0; k <= 180; k += 5) {
+      var a = k * PI / 180, l = k % 10 === 0 ? 15 : 8, c = Math.cos(a), s = -Math.sin(a);
+      d += "M" + (R * c).toFixed(1) + " " + (R * s).toFixed(1) + "L" + ((R - l) * c).toFixed(1) + " " + ((R - l) * s).toFixed(1);
+    }
+    sv("path", { d: d + "M" + (-R - 10) + " 0H" + (R + 10) + "M0 -12V4M-8 0H8", style: "stroke:#14532d;stroke-width:1.5;fill:none" }, g);
+    for (var t = 0; t <= 180; t += 30) {
+      var b = t * PI / 180;
+      sv("text", { x: ((R - 28) * Math.cos(b)).toFixed(1), y: (-(R - 28) * Math.sin(b) + 5).toFixed(1), "text-anchor": "middle", style: "font:700 13px Fredoka,sans-serif;fill:#14532d" }, g, String(t));
+      sv("text", { x: ((R - 48) * Math.cos(b)).toFixed(1), y: (-(R - 48) * Math.sin(b) + 4).toFixed(1), "text-anchor": "middle", style: "font:600 11px Fredoka,sans-serif;fill:#15803d;opacity:.75" }, g, String(180 - t));
+    }
+  }
+  Prot.prototype.set = function (x, y) { this.x = x; this.y = y; this.g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); };
+  Prot.prototype.show = Ruler.prototype.show;
+
   var LEG = 240;
   function Compass(parent, interactive) {
     var g = sv("g", { class: "compass" }, parent);
     this.g = g; this.c = P(0, 0); this.r = 100; this.ang = 0; this.side = 1;
-    this.legA = sv("line", { style: "stroke:#64748b;stroke-width:10;stroke-linecap:round" }, g);
-    this.needle = sv("path", { style: "fill:#334155" }, g);
-    this.legB = sv("line", { style: "stroke:#7c3aed;stroke-width:10;stroke-linecap:round" }, g);
-    this.lead = sv("line", { style: "stroke:#1f2937;stroke-width:6;stroke-linecap:round" }, g);
-    this.stem = sv("line", { style: "stroke:#7c3aed;stroke-width:7;stroke-linecap:round" }, g);
-    this.hinge = sv("circle", { r: 12, style: "fill:#7c3aed;stroke:#fff;stroke-width:3" }, g);
+    // obertura: línia de punts de la punxa al llapis i etiqueta «x cm»
+    this.span = sv("line", { style: "stroke:#7c3aed;stroke-width:2.5;stroke-dasharray:5 6;opacity:.8", "pointer-events": "none" }, g);
+    this.lab = sv("g", { "pointer-events": "none" }, g);
+    this.labR = sv("rect", { x: -44, y: -16, width: 88, height: 32, rx: 16, style: "fill:#7c3aed;stroke:#fff;stroke-width:2.5" }, this.lab);
+    this.labT = sv("text", { y: 7, "text-anchor": "middle", style: "font:700 18px Fredoka,sans-serif;fill:#fff" }, this.lab);
+    this.body = sv("g", { class: interactive ? "ruler-body" : "" }, g);
+    var gb = this.body;
+    this.legA = sv("line", { style: "stroke:#64748b;stroke-width:12;stroke-linecap:round" }, gb);
+    this.needle = sv("path", { style: "fill:#334155" }, gb);
+    this.legB = sv("line", { style: "stroke:#7c3aed;stroke-width:12;stroke-linecap:round" }, gb);
+    this.lead = sv("line", { style: "stroke:#1f2937;stroke-width:6;stroke-linecap:round" }, gb);
+    this.stem = sv("line", { style: "stroke:#7c3aed;stroke-width:7;stroke-linecap:round" }, gb);
+    this.hinge = sv("circle", { r: 13, style: "fill:#7c3aed;stroke:#fff;stroke-width:3" }, gb);
     this.knob = sv("g", { class: interactive ? "drag-pt" : "" }, g);
     sv("circle", { r: interactive ? 19 : 13, style: "fill:#a78bfa;stroke:#fff;stroke-width:3" }, this.knob);
     if (interactive) {
@@ -266,7 +319,12 @@
     this.hinge.setAttribute("cx", H.x); this.hinge.setAttribute("cy", H.y);
     this.knob.setAttribute("transform", "translate(" + K.x.toFixed(1) + " " + K.y.toFixed(1) + ")");
     if (this.hitC) { this.hitC.setAttribute("transform", "translate(" + C.x + " " + C.y + ")"); this.hitT.setAttribute("transform", "translate(" + Tp.x + " " + Tp.y + ")"); }
+    L(this.span, C, Tp);
+    var lp = sub(mid(C, Tp), mul(n, 30));
+    this.lab.setAttribute("transform", "translate(" + lp.x.toFixed(1) + " " + lp.y.toFixed(1) + ")");
+    this.labT.textContent = fmt(this.r / U) + " cm";
   };
+  Compass.prototype.relabel = function () { this.labT.textContent = fmt(this.r / U) + " cm"; };
   /* posa la frontissa cap amunt (i dins del taulell) abans de girar */
   Compass.prototype.knobAt = function (side) {
     var d = dirv(this.ang), n = mul(P(d.y, -d.x), side), half = this.r / 2;
@@ -502,8 +560,10 @@
     var lay = layout(w), B = board(lay.wrap, 18, 11), svg = B.svg;
     var gDraw = sv("g", {}, svg), gTmp = sv("g", {}, svg), gTools = sv("g", {}, svg), gInfo = sv("g", {}, svg);
     var items = [], mode = "pen", color = INK[0];
-    var ruler = new Ruler(gTools, 15, true), comp = new Compass(gTools, true);
-    ruler.set(40, 330, 0); comp.set(P(470, 190), 120, 0);
+    var ruler = new Ruler(gTools, 15, true), sq = new SetSq(gTools, true), comp = new Compass(gTools, true);
+    ruler.set(40, 330, 0); comp.set(P(470, 190), 120, 0); sq.set(560, 400, 0);
+    var kind = w.getAttribute("data-tasks");
+    sq.show(kind === "quad");
     var info = sv("g", { style: "display:none" }, gInfo), infoT;
     sv("rect", { x: 0, y: 0, width: 130, height: 34, rx: 17, style: "fill:#7c3aed" }, info);
     infoT = sv("text", { x: 65, y: 23, "text-anchor": "middle", style: "font:700 17px Fredoka,sans-serif;fill:#fff" }, info);
@@ -559,12 +619,19 @@
       if (mode === "pt") { var sp = snap(p); push({ t: "pt", p: sp ? P(sp.x, sp.y) : p, label: nextLabel(), color: color }); return; }
       e.preventDefault();
       try { svg.setPointerCapture(e.pointerId); } catch (er) {}
-      var rl = ruler.local(p), straight = ruler.g.style.display !== "none" && rl.x > -12 && rl.x < ruler.L + 12 && rl.y > -26 && rl.y < 6;
+      // vores rectes on el llapis llisca: la del regle i els dos catets de l'escaire
+      var edges = [];
+      if (ruler.g.style.display !== "none") { var dr = dirv(ruler.ang); edges.push({ o: P(ruler.x, ruler.y), d: dr, out: P(dr.y, -dr.x), L: ruler.L }); }
+      if (sq.g.style.display !== "none") { var ds = dirv(sq.ang), ny = P(-ds.y, ds.x); edges.push({ o: P(sq.x, sq.y), d: ds, out: ny, L: sq.Lx }, { o: P(sq.x, sq.y), d: mul(ny, -1), out: mul(ds, -1), L: sq.Ly }); }
+      var edge = null;
+      edges.forEach(function (ed) { var q = sub(p, ed.o), t = dot(q, ed.d), o = dot(q, ed.out); if (!edge && t > -12 && t < ed.L + 12 && o > -6 && o < 26) edge = ed; });
+      var straight = !!edge;
       var tmp = sv("path", { style: "fill:none;stroke:" + color + ";stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round" }, gTmp);
       var pts = [p], a0, a1;
+      function ew(t) { return add(edge.o, mul(edge.d, t)); }
       function edgeX(q) {
-        var lx = clamp(ruler.local(q).x, 0, ruler.L), s = snap(ruler.world(lx), 14);
-        if (s && Math.abs(ruler.local(s).y) < 4) return clamp(ruler.local(s).x, 0, ruler.L);
+        var lx = clamp(dot(sub(q, edge.o), edge.d), 0, edge.L), s = snap(ew(lx), 14);
+        if (s && Math.abs(dot(sub(s, edge.o), edge.out)) < 4) return clamp(dot(sub(s, edge.o), edge.d), 0, edge.L);
         var cm = Math.round(lx / U) * U;
         return Math.abs(lx - cm) < 7 ? cm : Math.round(lx / (U / 10)) * (U / 10);
       }
@@ -573,7 +640,7 @@
         var q = svgPt(svg, ev);
         if (straight) {
           a1 = edgeX(q);
-          var A = ruler.world(a0), Bq = ruler.world(a1);
+          var A = ew(a0), Bq = ew(a1);
           tmp.setAttribute("d", "M" + A.x + " " + A.y + "L" + Bq.x + " " + Bq.y);
           showInfo(Bq, fmt(Math.abs(a1 - a0) / U) + " cm", "#d97706");
         } else { pts.push(q); tmp.setAttribute("d", "M" + pts.map(function (r) { return r.x.toFixed(1) + " " + r.y.toFixed(1); }).join("L")); }
@@ -581,7 +648,7 @@
       function up() {
         svg.removeEventListener("pointermove", mv); svg.removeEventListener("pointerup", up); svg.removeEventListener("pointercancel", up);
         gTmp.removeChild(tmp); hideInfo();
-        if (straight) { if (Math.abs(a1 - a0) > 3) push({ t: "seg", a: ruler.world(a0), b: ruler.world(a1), color: color }); }
+        if (straight) { if (Math.abs(a1 - a0) > 3) push({ t: "seg", a: ew(a0), b: ew(a1), color: color }); }
         else if (pts.length > 1) push({ t: "free", pts: pts, color: color });
       }
       svg.addEventListener("pointermove", mv); svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
@@ -595,6 +662,24 @@
         var o = add(p, off), s = snap(o, 14);
         if (s) o = P(s.x, s.y);
         ruler.set(clamp(o.x, -ruler.L + 40, B.W - 20), clamp(o.y, 10, B.H - 10), ruler.ang);
+      }
+    });
+    /* escaire: moure i girar (pel vèrtex de l'angle recte) */
+    var sOff;
+    draggable(svg, sq.body, {
+      start: function (p) { sOff = sub(P(sq.x, sq.y), p); },
+      move: function (p) {
+        var o = add(p, sOff), s = snap(o, 14);
+        if (s) o = P(s.x, s.y);
+        sq.set(clamp(o.x, 0, B.W), clamp(o.y, 0, B.H), sq.ang);
+      }
+    });
+    var sqOff = Math.atan2(sq.kp.y, sq.kp.x);
+    draggable(svg, sq.knob, {
+      move: function (p) {
+        var a = Math.atan2(p.y - sq.y, p.x - sq.x) - sqOff, deg = a * 180 / PI, near = Math.round(deg / 15) * 15;
+        if (Math.abs(deg - near) < 3) a = near * PI / 180;
+        sq.set(sq.x, sq.y, a);
       }
     });
     var kOff = Math.atan2(29, ruler.L + 46);
@@ -616,11 +701,21 @@
       move: function (p) {
         var s = snap(p, 16); if (s) p = P(s.x, s.y);
         var r = dist(p, comp.c); if (r < 8) return;
+        if (!s) { var cm = Math.round(r / U) * U; r = Math.abs(r - cm) < 6 ? cm : Math.round(r / (U / 10)) * (U / 10); }
         comp.set(comp.c, r, Math.atan2(p.y - comp.c.y, p.x - comp.c.x)); comp.autoSide(B.W, B.H);
-        showInfo(mid(comp.c, comp.tip()), T("obertura ", "abertura ", "opening ") + fmt(comp.r / U) + " cm");
-      },
-      end: hideInfo
+      }
     });
+    /* compàs: arrossegant les potes es mou tot sencer */
+    var cOff;
+    draggable(svg, comp.body, {
+      start: function (p) { cOff = sub(comp.c, p); },
+      move: function (p) {
+        var c = add(p, cOff), s = snap(c, 16);
+        if (s) c = P(s.x, s.y);
+        comp.set(P(clamp(c.x, 0, B.W), clamp(c.y, 0, B.H)), comp.r, comp.ang); comp.autoSide(B.W, B.H);
+      }
+    });
+    onLang(function () { comp.relabel(); });
     var arcTmp, st, last, sweep;
     draggable(svg, comp.knob, {
       start: function (p) {
@@ -646,6 +741,7 @@
     var bPt = btn(tools, "📍 " + L3("Punt", "Punto", "Point"), "small ghost", function () { setMode("pt"); });
     function setMode(m) { mode = m; bPen.classList.toggle("on", m === "pen"); bPt.classList.toggle("on", m === "pt"); }
     var bR = btn(tools, "📏 " + L3("Regle", "Regla", "Ruler"), "small ghost on", function () { var on = ruler.g.style.display === "none"; ruler.show(on); bR.classList.toggle("on", on); });
+    var bS = btn(tools, "📐 " + L3("Escaire", "Escuadra", "Set square"), "small ghost" + (kind === "quad" ? " on" : ""), function () { var on = sq.g.style.display === "none"; sq.show(on); bS.classList.toggle("on", on); });
     var bC = btn(tools, "🧭 " + L3("Compàs", "Compás", "Compass"), "small ghost on", function () { var on = comp.g.style.display === "none"; comp.show(on); bC.classList.toggle("on", on); });
     INK.forEach(function (c, i) {
       var s = h("button", { type: "button", class: "swatch" + (i ? "" : " on"), "aria-label": c }, tools);
@@ -656,16 +752,16 @@
     btn(tools, "🗑️ " + L3("Esborra", "Borra", "Clear"), "small ghost", function () { items = []; render(); });
 
     // tasques
-    var kind = w.getAttribute("data-tasks"), task = h("div", { class: "panel task" }, lay.side);
+    var task = h("div", { class: "panel task" }, lay.side);
     if (kind === "tri") task.innerHTML = "<h4>🎯 " + L3("Repte", "Reto", "Challenge") + "</h4>" + L3(
       "<p>Construeix un triangle de costats <b>6 cm</b>, <b>5 cm</b> i <b>4 cm</b>.</p><ol><li>Amb el regle, dibuixa el segment AB de 6 cm.</li><li>Obri el compàs 5 cm, punxa en A i fes un arc.</li><li>Obri el compàs 4 cm, punxa en B i fes un altre arc.</li><li>Amb 📍, marca el punt C on es tallen.</li><li>Uneix C amb A i amb B.</li></ol>",
       "<p>Construye un triángulo de lados <b>6 cm</b>, <b>5 cm</b> y <b>4 cm</b>.</p><ol><li>Con la regla, dibuja el segmento AB de 6 cm.</li><li>Abre el compás 5 cm, pincha en A y haz un arco.</li><li>Abre el compás 4 cm, pincha en B y haz otro arco.</li><li>Con 📍, marca el punto C donde se cortan.</li><li>Une C con A y con B.</li></ol>",
       "<p>Build a triangle with sides <b>6 cm</b>, <b>5 cm</b> and <b>4 cm</b>.</p><ol><li>With the ruler, draw segment AB, 6 cm long.</li><li>Open the compass to 5 cm, put the needle on A and draw an arc.</li><li>Open it to 4 cm, put the needle on B and draw another arc.</li><li>With 📍, mark point C where they cross.</li><li>Join C to A and to B.</li></ol>");
     else task.innerHTML = "<h4>🎯 " + L3("Repte", "Reto", "Challenge") + "</h4>" + L3(
-      "<p>Construeix un <b>quadrat de 5 cm</b> de costat. Després, un <b>rectangle de 7 cm × 4 cm</b>.</p><p>💡 Recorda: primer la base, després la perpendicular amb el compàs, i al final busca l'últim vèrtex amb dos arcs.</p>",
-      "<p>Construye un <b>cuadrado de 5 cm</b> de lado. Después, un <b>rectángulo de 7 cm × 4 cm</b>.</p><p>💡 Recuerda: primero la base, después la perpendicular con el compás, y al final busca el último vértice con dos arcos.</p>",
-      "<p>Build a <b>5 cm square</b>. Then a <b>7 cm × 4 cm rectangle</b>.</p><p>💡 Remember: first the base, then the perpendicular with the compass, and finally find the last vertex with two arcs.</p>");
-    h("p", { class: "w-hint", style: "margin:0" }, lay.side, L3("🧲 El compàs i el regle s'enganxen als punts i on es tallen les línies.", "🧲 El compás y la regla se enganchan a los puntos y donde se cortan las líneas.", "🧲 The compass and ruler snap to points and to where lines cross."));
+      "<p>Construeix un <b>quadrat de 5 cm</b> de costat. Després, un <b>rectangle de 7 cm × 4 cm</b>.</p><ol><li>Amb el regle, dibuixa la base AB.</li><li>Posa l'escaire damunt de la base amb l'angle recte en A i traça la perpendicular.</li><li>Amb el compàs, marca D a la perpendicular.</li><li>Busca C amb dos arcs (des de B i des de D) i uneix-lo.</li></ol>",
+      "<p>Construye un <b>cuadrado de 5 cm</b> de lado. Después, un <b>rectángulo de 7 cm × 4 cm</b>.</p><ol><li>Con la regla, dibuja la base AB.</li><li>Pon la escuadra sobre la base con el ángulo recto en A y traza la perpendicular.</li><li>Con el compás, marca D en la perpendicular.</li><li>Busca C con dos arcos (desde B y desde D) y únelo.</li></ol>",
+      "<p>Build a <b>5 cm square</b>. Then a <b>7 cm × 4 cm rectangle</b>.</p><ol><li>With the ruler, draw the base AB.</li><li>Put the set square on the base with the right angle at A and draw the perpendicular.</li><li>With the compass, mark D on the perpendicular.</li><li>Find C with two arcs (from B and from D) and join it up.</li></ol>");
+    h("p", { class: "w-hint", style: "margin:0" }, lay.side, L3("🧲 Les eines s'enganxen als punts i on es tallen les línies.", "🧲 Las herramientas se enganchan a los puntos y donde se cortan las líneas.", "🧲 The tools snap to points and to where lines cross."));
     render();
   };
 
@@ -689,8 +785,8 @@
   function Player(w, cols, rows, setup) {
     var lay = layout(w), B = board(lay.wrap, cols, rows), svg = B.svg;
     var gFill = sv("g", {}, svg), gStat = sv("g", {}, svg), gTmp = sv("g", {}, svg), gTools = sv("g", {}, svg);
-    var ruler = new Ruler(gTools, 15, false), comp = new Compass(gTools, false);
-    ruler.show(false); comp.show(false);
+    var ruler = new Ruler(gTools, 15, false), sq = new SetSq(gTools, false), prot = new Prot(gTools), comp = new Compass(gTools, false);
+    ruler.show(false); comp.show(false); sq.show(false); prot.show(false);
     var pencil = sv("text", { style: "font-size:30px;display:none" }, gTools, "✏️");
     var ctl = h("div", { class: "panel" }, lay.side);
     var getParams = setup(ctl, function () { reset(); });
@@ -713,11 +809,21 @@
         sv("text", { x: lp.x, y: lp.y + 6, "text-anchor": "middle", class: "lab " + (it.aux ? "sm muted" : "big") }, g, it.label);
       } else if (it.t === "fill") sv("polygon", { points: ptsAttr(it.pts), class: "pop", style: "fill:var(--c);fill-opacity:.22" }, gFill);
       else if (it.t === "right") rightMark(gStat, it.v, it.a, it.b, 16);
+      else if (it.t === "mk") {
+        var gm = sv("g", { class: "pop" }, gStat), dq = unit(sub(it.p, it.c)), tq = add(it.p, mul(dq, 24));
+        sv("circle", { cx: it.p.x, cy: it.p.y, r: 6, style: "fill:#dc2626;stroke:var(--paper);stroke-width:2" }, gm);
+        if (it.text) sv("text", { x: tq.x, y: tq.y + 6, "text-anchor": "middle", class: "lab", style: "fill:#dc2626" }, gm, it.text);
+      } else if (it.t === "ang") {
+        var ga = sv("g", { class: "pop" }, gStat);
+        angleMark(ga, it.v, it.a, it.b, 30);
+        var bis = unit(add(unit(sub(it.a, it.v)), unit(sub(it.b, it.v)))), qa = add(it.v, mul(bis, 54));
+        sv("text", { x: qa.x, y: qa.y + 6, "text-anchor": "middle", class: "lab sm amber" }, ga, it.text);
+      }
       else if (it.t === "len") { var gl = pill(gStat, it.p.x, it.p.y, it.text); gl.setAttribute("class", "pop"); }
     }
     function staticTo(n) {
       clear(gFill); clear(gStat); clear(gTmp);
-      for (var i = 0; i < n; i++) plan.steps[i].acts.forEach(function (a) { drawItem(a.t === "ruler" ? { t: "seg", a: a.a, b: a.b, thin: a.thin } : a); });
+      for (var i = 0; i < n; i++) plan.steps[i].acts.forEach(function (a) { drawItem(a.t === "ruler" || a.t === "square" ? { t: "seg", a: a.a, b: a.b, thin: a.thin } : a.t === "prot" ? { t: "mk", p: a.mark, c: a.c, text: i === n - 1 ? a.text : "" } : a); });
     }
     function rulerPose(a, b) {
       // el cos del regle queda a la banda contrària de la figura
@@ -726,8 +832,35 @@
       return { o: a, ang: ang };
     }
     async function animAct(a, t) {
+      if (a.t === "prot") {
+        ruler.show(false); comp.show(false); sq.show(false);
+        var p0 = add(a.c, P(0, 70));
+        prot.set(p0.x, p0.y); prot.show(true);
+        if (!await tween(700, function (k) { var q = add(p0, mul(sub(a.c, p0), k)); prot.set(q.x, q.y); }, t)) return false;
+        if (!await wait(300, t)) return false;
+        drawItem({ t: "mk", p: a.mark, c: a.c, text: a.text });
+        return wait(700, t);
+      }
+      if (a.t === "square") {
+        // l'escaire es posa damunt de la base amb l'angle recte en a; el llapis puja per la vora
+        ruler.show(false); comp.show(false);
+        var s0 = add(a.a, P(3 * U, 2 * U));
+        sq.set(s0.x, s0.y, 0); sq.show(true);
+        if (!await tween(700, function (k) { var q = add(s0, mul(sub(a.a, s0), k)); sq.set(q.x, q.y, 0); }, t)) return false;
+        var lnS = sv("line", { x1: a.a.x, y1: a.a.y, x2: a.a.x, y2: a.a.y, style: "stroke:#94a3b8;stroke-width:2.4;stroke-linecap:round" }, gTmp);
+        pencil.style.display = "";
+        var okS = await tween(Math.max(500, dist(a.a, a.b) * 2.2), function (k) {
+          var q = add(a.a, mul(sub(a.b, a.a), k));
+          lnS.setAttribute("x2", q.x); lnS.setAttribute("y2", q.y);
+          pencil.setAttribute("x", q.x - 26); pencil.setAttribute("y", q.y + 2);
+        }, t);
+        pencil.style.display = "none";
+        if (!okS) return false;
+        gTmp.removeChild(lnS); drawItem({ t: "seg", a: a.a, b: a.b, thin: true });
+        return true;
+      }
       if (a.t === "ruler") {
-        comp.show(false);
+        comp.show(false); sq.show(false); prot.show(false);
         var pose = rulerPose(a.a, a.b), was = ruler.g.style.display !== "none";
         var x0 = was ? ruler.x : pose.o.x, y0 = was ? ruler.y : pose.o.y + 40, g0 = was ? ruler.ang : pose.ang;
         var dg = pose.ang - g0; while (dg > PI) dg -= 2 * PI; while (dg < -PI) dg += 2 * PI;
@@ -746,7 +879,7 @@
         return true;
       }
       if (a.t === "arc") {
-        ruler.show(false);
+        ruler.show(false); sq.show(false); prot.show(false);
         var vis = comp.g.style.display !== "none";
         var c0 = vis ? comp.c : add(a.c, P(0, -30)), rr0 = vis ? comp.r : a.r * .3, an0 = vis ? comp.ang : a.a0;
         var da = a.a0 - an0; while (da > PI) da -= 2 * PI; while (da < -PI) da += 2 * PI;
@@ -759,7 +892,7 @@
         gTmp.removeChild(path); drawItem(a);
         return true;
       }
-      if (a.t === "fill") { ruler.show(false); comp.show(false); }
+      if (a.t === "fill") { ruler.show(false); comp.show(false); sq.show(false); prot.show(false); }
       drawItem(a);
       return wait(a.t === "pt" ? 350 : 250, t);
     }
@@ -778,7 +911,7 @@
       tok.dead = true; tok = { dead: false };
       var t = tok;
       cur = n; paint();
-      if (!animate || n === 0) { staticTo(n); ruler.show(false); comp.show(false); pencil.style.display = "none"; return true; }
+      if (!animate || n === 0) { staticTo(n); ruler.show(false); comp.show(false); sq.show(false); prot.show(false); pencil.style.display = "none"; return true; }
       staticTo(n - 1);
       for (var i = 0; i < plan.steps[n - 1].acts.length; i++) if (!await animAct(plan.steps[n - 1].acts[i], t)) return false;
       if (n === plan.steps.length && plan.happy) party();
@@ -794,26 +927,96 @@
     }
     function reset() { plan = setup.plan(getParams()); goTo(0); }
     reset();
-    onLang(function () { plan = setup.plan(getParams()); paint(); });
+    onLang(function () { plan = setup.plan(getParams()); paint(); comp.relabel(); });
     return { B: B };
   }
-  function slider(box, label, min, max, val, onCh) {
+  function slider(box, label, min, max, val, onCh, step, unit) {
+    var un = unit || " cm";
     var row = h("label", { class: "sl" }, box, "<span>" + label + "</span>");
-    var inp = h("input", { type: "range", min: min, max: max, step: 1, value: val }, row);
-    var out = h("output", {}, row, val + " cm");
-    inp.addEventListener("input", function () { out.textContent = inp.value + " cm"; onCh(); });
+    var inp = h("input", { type: "range", min: min, max: max, step: step || 1, value: val }, row);
+    var out = h("output", {}, row, val + un);
+    inp.addEventListener("input", function () { out.textContent = inp.value + un; onCh(); });
     return function () { return +inp.value; };
   }
 
   /* ---------- 2. construcció d'un triangle ---------- */
   W["build-tri"] = function (w) {
+    var mode = "sss";
     var setup = function (box, onCh) {
-      h("h4", {}, box, L3("Mides dels costats", "Medidas de los lados", "Side lengths"));
-      var sl = h("div", { class: "sliders" }, box);
-      var c = slider(sl, "c", 3, 9, 7, onCh), b = slider(sl, "b", 2, 9, 5, onCh), a = slider(sl, "a", 2, 9, 6, onCh);
-      return function () { return { a: a(), b: b(), c: c() }; };
+      var seg = h("div", { class: "seg-ctl", style: "flex-wrap:wrap" }, box);
+      var M = [["sss", L3("3 costats", "3 lados", "3 sides")], ["sas", L3("2 costats i 1 angle", "2 lados y 1 ángulo", "2 sides, 1 angle")], ["asa", L3("1 costat i 2 angles", "1 lado y 2 ángulos", "1 side, 2 angles")]];
+      var mb = M.map(function (m) { var b = h("button", { type: "button" }, seg, m[1]); b.addEventListener("click", function () { mode = m[0]; sync(); onCh(); }); return b; });
+      var sl = h("div", { class: "sliders", style: "margin-top:10px" }, box);
+      var rows = {};
+      function row(k) { rows[k] = h("div", {}, sl); return rows[k]; }
+      var c = slider(row("c"), "c", 3, 9, 7, onCh), b = slider(row("b"), "b", 2, 8, 5, onCh), a = slider(row("a"), "a", 2, 9, 6, onCh);
+      var A = slider(row("A"), "Â", 20, 150, 60, onCh, 5, "°"), Bn = slider(row("B"), "B̂", 20, 140, 50, onCh, 5, "°");
+      var SHOW = { sss: ["c", "b", "a"], sas: ["c", "b", "A"], asa: ["c", "A", "B"] };
+      function sync() {
+        mb.forEach(function (b, i) { b.classList.toggle("on", M[i][0] === mode); });
+        Object.keys(rows).forEach(function (k) { rows[k].style.display = SHOW[mode].indexOf(k) < 0 ? "none" : ""; });
+      }
+      sync();
+      return function () { return { a: a(), b: b(), c: c(), A: A(), B: Bn() }; };
     };
-    setup.plan = function (p) {
+    function T3(va, es, en) { return function () { return T(va, es, en); }; }
+    function finish(A, Bp, C, extra) {
+      var info = triInfo([A, Bp, C]), cen = centroid([A, Bp, C]);
+      function lp(p1, p2) { var m = mid(p1, p2); return add(m, mul(unit(sub(m, cen)), 26)); }
+      function cm(p1, p2) { var d = dist(p1, p2) / U; return (Math.abs(d - Math.round(d)) < .05 ? String(Math.round(d)) : fmt(d)) + " cm"; }
+      return { text: function () { return T("🎉 Ja tenim el triangle! És <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> i <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>.", "🎉 ¡Ya tenemos el triángulo! Es <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> y <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>.", "🎉 There's our triangle! It's <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> and <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>."); },
+        acts: [{ t: "fill", pts: [A, Bp, C] }, { t: "len", p: lp(A, Bp), text: "c = " + cm(A, Bp) }, { t: "len", p: lp(A, C), text: "b = " + cm(A, C) }, { t: "len", p: lp(Bp, C), text: "a = " + cm(Bp, C) }].concat(extra || []) };
+    }
+    function base(c) {
+      return { text: function () { return T("Amb el <b>regle</b>, dibuixem el costat <b>c = " + c + " cm</b>. Els seus extrems són els vèrtexs <b>A</b> i <b>B</b>.", "Con la <b>regla</b>, dibujamos el lado <b>c = " + c + " cm</b>. Sus extremos son los vértices <b>A</b> y <b>B</b>.", "With the <b>ruler</b>, we draw side <b>c = " + c + " cm</b>. Its ends are vertices <b>A</b> and <b>B</b>."); } };
+    }
+    function place(xs, hgt) { var mn = Math.min.apply(null, xs), mx = Math.max.apply(null, xs); return { x0: 8 - (mn + mx) / 2, y0: Math.min(10.4, 6.4 + hgt / 2) }; }
+
+    /* 2 costats i l'angle que formen (amb el transportador) */
+    function planSAS(p) {
+      var c = p.c, b = p.b, al = p.A, ra = al * PI / 180, cx = b * Math.cos(ra), hC = b * Math.sin(ra);
+      var o = place([0, c, cx], hC), A = P(o.x0 * U, o.y0 * U), Bp = P((o.x0 + c) * U, o.y0 * U);
+      var dA = P(Math.cos(ra), -Math.sin(ra)), C = add(A, mul(dA, b * U)), Mk = add(A, mul(dA, PR - 4));
+      var s1 = base(c); s1.acts = [{ t: "ruler", a: A, b: Bp }, { t: "pt", p: A, label: "A", off: P(-14, 22) }, { t: "pt", p: Bp, label: "B", off: P(14, 22) }];
+      var steps = [s1,
+        { text: function () { return T("Posem el <b>transportador</b> amb el centre en <b>A</b> i la línia del 0° damunt del costat AB. Fem una marca als <b>" + al + "°</b>.", "Ponemos el <b>transportador</b> con el centro en <b>A</b> y la línea del 0° encima del lado AB. Hacemos una marca en los <b>" + al + "°</b>.", "We place the <b>protractor</b> with its centre on <b>A</b> and the 0° line along side AB. We make a mark at <b>" + al + "°</b>."); },
+          acts: [{ t: "prot", c: A, mark: Mk, text: al + "°" }] },
+        { text: function () { return T("Amb el regle, tracem una línia des d'<b>A</b> que passe per la marca i hi mesurem <b>b = " + b + " cm</b>. Ací hi ha el vèrtex <b>C</b>.", "Con la regla, trazamos una línea desde <b>A</b> que pase por la marca y medimos <b>b = " + b + " cm</b>. Aquí está el vértice <b>C</b>.", "With the ruler, we draw a line from <b>A</b> through the mark and measure <b>b = " + b + " cm</b> along it. That's vertex <b>C</b>."); },
+          acts: [{ t: "ruler", a: A, b: C }, { t: "pt", p: C, label: "C", off: P(0, -22) }] },
+        { text: T3("Amb el regle, unim <b>C</b> amb <b>B</b>.", "Con la regla, unimos <b>C</b> con <b>B</b>.", "With the ruler, we join <b>C</b> to <b>B</b>."),
+          acts: [{ t: "ruler", a: Bp, b: C }] },
+        finish(A, Bp, C, [{ t: "ang", v: A, a: Bp, b: C, text: al + "°" }])];
+      return { steps: steps, happy: true, center: centroid([A, Bp, C]),
+        intro: function () { return T("Volem un triangle amb els costats <b>c = " + c + " cm</b> i <b>b = " + b + " cm</b>, i l'angle <b>Â = " + al + "°</b> entre els dos. Necessitem regle i <b>transportador</b>!", "Queremos un triángulo con los lados <b>c = " + c + " cm</b> y <b>b = " + b + " cm</b>, y el ángulo <b>Â = " + al + "°</b> entre los dos. ¡Necesitamos regla y <b>transportador</b>!", "We want a triangle with sides <b>c = " + c + " cm</b> and <b>b = " + b + " cm</b>, and angle <b>Â = " + al + "°</b> between them. We need a ruler and a <b>protractor</b>!"); } };
+    }
+
+    /* 1 costat i els 2 angles dels seus extrems (amb el transportador) */
+    function planASA(p) {
+      var c = p.c, al = p.A, be = p.B, ra = al * PI / 180, rb = be * PI / 180, ok = al + be < 180;
+      var AC = ok ? c * Math.sin(rb) / Math.sin(ra + rb) : 0, BC = ok ? c * Math.sin(ra) / Math.sin(ra + rb) : 0;
+      var dA = P(Math.cos(ra), -Math.sin(ra)), dB = P(-Math.cos(rb), -Math.sin(rb));
+      var LA = ok ? Math.min(AC + 1.2, 13) : 6, LB = ok ? Math.min(BC + 1.2, 13) : 6;
+      var hC = ok ? AC * Math.sin(ra) : 6;
+      var o = place([0, c, ok ? AC * Math.cos(ra) : c / 2], Math.min(hC, 9.6)), A = P(o.x0 * U, o.y0 * U), Bp = P((o.x0 + c) * U, o.y0 * U);
+      var C = ok ? add(A, mul(dA, AC * U)) : null;
+      var s1 = base(c); s1.acts = [{ t: "ruler", a: A, b: Bp }, { t: "pt", p: A, label: "A", off: P(-14, 22) }, { t: "pt", p: Bp, label: "B", off: P(14, 22) }];
+      var steps = [s1,
+        { text: function () { return T("Posem el <b>transportador</b> amb el centre en <b>A</b> i el 0° damunt d'AB. Marquem <b>" + al + "°</b> i tracem una línia des d'A que passe per la marca.", "Ponemos el <b>transportador</b> con el centro en <b>A</b> y el 0° encima de AB. Marcamos <b>" + al + "°</b> y trazamos una línea desde A que pase por la marca.", "We place the <b>protractor</b> with its centre on <b>A</b> and 0° along AB. We mark <b>" + al + "°</b> and draw a line from A through the mark."); },
+          acts: [{ t: "prot", c: A, mark: add(A, mul(dA, PR - 4)), text: al + "°" }, { t: "ruler", a: A, b: add(A, mul(dA, LA * U)), thin: true }] },
+        { text: function () { return T("Ara posem el transportador en <b>B</b>, amb el 0° damunt de BA (llegim l'altra escala). Marquem <b>" + be + "°</b> i tracem una altra línia.", "Ahora ponemos el transportador en <b>B</b>, con el 0° encima de BA (leemos la otra escala). Marcamos <b>" + be + "°</b> y trazamos otra línea.", "Now we put the protractor on <b>B</b>, with 0° along BA (we read the other scale). We mark <b>" + be + "°</b> and draw another line."); },
+          acts: [{ t: "prot", c: Bp, mark: add(Bp, mul(dB, PR - 4)), text: be + "°" }, { t: "ruler", a: Bp, b: add(Bp, mul(dB, LB * U)), thin: true }] }
+      ];
+      if (!ok) steps.push({ text: T3("😮 <b>Les línies no es tallen!</b> Els dos angles sumen " + (al + be) + "°, i en un triangle els tres angles sumen 180°. Fes-los més menuts.", "😮 <b>¡Las líneas no se cortan!</b> Los dos ángulos suman " + (al + be) + "°, y en un triángulo los tres ángulos suman 180°. Hazlos más pequeños.", "😮 <b>The lines don't meet!</b> The two angles add up to " + (al + be) + "°, and the three angles of a triangle add up to 180°. Make them smaller."), acts: [] });
+      else {
+        steps.push({ text: T3("On es tallen les dues línies hi ha el tercer vèrtex: <b>C</b>. Repassem els costats AC i BC.", "Donde se cortan las dos líneas está el tercer vértice: <b>C</b>. Repasamos los lados AC y BC.", "Where the two lines meet is the third vertex: <b>C</b>. We go over sides AC and BC."),
+          acts: [{ t: "pt", p: C, label: "C", off: P(0, -22) }, { t: "ruler", a: A, b: C }, { t: "ruler", a: Bp, b: C }] });
+        steps.push(finish(A, Bp, C, [{ t: "ang", v: A, a: Bp, b: C, text: al + "°" }, { t: "ang", v: Bp, a: A, b: C, text: be + "°" }]));
+      }
+      return { steps: steps, happy: ok, center: ok ? centroid([A, Bp, C]) : P((A.x + Bp.x) / 2, A.y - 100),
+        intro: function () { return T("Volem un triangle amb el costat <b>c = " + c + " cm</b> i els angles <b>Â = " + al + "°</b> i <b>B̂ = " + be + "°</b> als seus extrems. Necessitem regle i <b>transportador</b>!", "Queremos un triángulo con el lado <b>c = " + c + " cm</b> y los ángulos <b>Â = " + al + "°</b> y <b>B̂ = " + be + "°</b> en sus extremos. ¡Necesitamos regla y <b>transportador</b>!", "We want a triangle with side <b>c = " + c + " cm</b> and angles <b>Â = " + al + "°</b> and <b>B̂ = " + be + "°</b> at its ends. We need a ruler and a <b>protractor</b>!"); } };
+    }
+    setup.plan = function (p) { return mode === "sas" ? planSAS(p) : mode === "asa" ? planASA(p) : planSSS(p); };
+    function planSSS(p) {
       var a = p.a, b = p.b, c = p.c, x0 = 8 - c / 2;
       var ok = a + b > c && a + c > b && b + c > a;
       var xC = (b * b - a * a + c * c) / (2 * c), hC = ok ? Math.sqrt(Math.max(0, b * b - xC * xC)) : 9, y0 = Math.min(10.4, 6.4 + hC / 2);
@@ -846,7 +1049,7 @@
         steps: steps, happy: ok, center: ok ? centroid([A, Bp, C]) : P(A.x + c * U / 2, A.y - 100),
         intro: function () { return T("Volem un triangle amb els costats <b>a = " + a + " cm</b>, <b>b = " + b + " cm</b> i <b>c = " + c + " cm</b>. Prem «Següent pas»!", "Queremos un triángulo con los lados <b>a = " + a + " cm</b>, <b>b = " + b + " cm</b> y <b>c = " + c + " cm</b>. ¡Pulsa «Siguiente paso»!", "We want a triangle with sides <b>a = " + a + " cm</b>, <b>b = " + b + " cm</b> and <b>c = " + c + " cm</b>. Press “Next step”!"); }
       };
-    };
+    }
     Player(w, 16, 12, setup);
   };
 
@@ -869,20 +1072,13 @@
     setup.plan = function (p) {
       var sq = shape === "sq", wd = p.w, ht = p.h, x0 = Math.max(4, 8.5 - wd / 2), y0 = Math.min(10.4, 6.6 + ht / 2);
       var A = P(x0 * U, y0 * U), Bp = P((x0 + wd) * U, y0 * U), Dp = P(x0 * U, (y0 - ht) * U), C = P((x0 + wd) * U, (y0 - ht) * U);
-      var Pp = P((x0 - 2) * U, y0 * U), Q = P((x0 + 2) * U, y0 * U), R = P(x0 * U, (y0 - Math.sqrt(9 - 4)) * U);
-      var aPR = Math.atan2(R.y - Pp.y, R.x - Pp.x), aQR = Math.atan2(R.y - Q.y, R.x - Q.x);
+      var top = P(x0 * U, (y0 - ht - 1) * U);
       var nm = sq ? T("quadrat", "cuadrado", "square") : T("rectangle", "rectángulo", "rectangle");
       var steps = [
         { text: function () { return T("Amb el regle, dibuixem la base <b>AB = " + wd + " cm</b>.", "Con la regla, dibujamos la base <b>AB = " + wd + " cm</b>.", "With the ruler, we draw the base <b>AB = " + wd + " cm</b>."); },
           acts: [{ t: "ruler", a: A, b: Bp }, { t: "pt", p: A, label: "A", off: P(-4, 24) }, { t: "pt", p: Bp, label: "B", off: P(12, 24) }] },
-        { text: function () { return T("Necessitem una línia <b>perpendicular</b> a la base en el punt A. Primer, allarguem una mica la base cap a l'esquerra.", "Necesitamos una línea <b>perpendicular</b> a la base en el punto A. Primero, alargamos un poco la base hacia la izquierda.", "We need a line <b>perpendicular</b> to the base at point A. First, we extend the base a little to the left."); },
-          acts: [{ t: "ruler", a: A, b: P((x0 - 3.2) * U, y0 * U), thin: true }] },
-        { text: function () { return T("Punxem el compàs en <b>A</b> amb una obertura petita (2 cm) i marquem dos punts a la línia, un a cada costat: <b>P</b> i <b>Q</b>.", "Pinchamos el compás en <b>A</b> con una abertura pequeña (2 cm) y marcamos dos puntos en la línea, uno a cada lado: <b>P</b> y <b>Q</b>.", "We put the compass needle on <b>A</b> with a small opening (2 cm) and mark two points on the line, one on each side: <b>P</b> and <b>Q</b>."); },
-          acts: [{ t: "arc", c: A, r: 2 * U, a0: PI + .3, a1: PI - .3 }, { t: "pt", p: Pp, label: "P", aux: true, off: P(0, 24) }, { t: "arc", c: A, r: 2 * U, a0: .3, a1: -.3 }, { t: "pt", p: Q, label: "Q", aux: true, off: P(0, 24) }] },
-        { text: function () { return T("Obrim més el compàs (3 cm). Punxem en <b>P</b> i fem un arc per dalt. Amb la <b>mateixa obertura</b>, punxem en <b>Q</b> i en fem un altre. Es tallen en <b>R</b>.", "Abrimos más el compás (3 cm). Pinchamos en <b>P</b> y hacemos un arco por arriba. Con la <b>misma abertura</b>, pinchamos en <b>Q</b> y hacemos otro. Se cortan en <b>R</b>.", "We open the compass wider (3 cm). Needle on <b>P</b>, we draw an arc above. With the <b>same opening</b>, needle on <b>Q</b>, another arc. They cross at <b>R</b>."); },
-          acts: [{ t: "arc", c: Pp, r: 3 * U, a0: aPR - .3, a1: aPR + .3 }, { t: "arc", c: Q, r: 3 * U, a0: aQR + .3, a1: aQR - .3 }, { t: "pt", p: R, label: "R", aux: true, off: P(-18, -6) }] },
-        { text: function () { return T("Amb el regle, tracem la línia que passa per <b>A</b> i <b>R</b>. És perpendicular a la base: fa un <b>angle recte</b>! 📐", "Con la regla, trazamos la línea que pasa por <b>A</b> y <b>R</b>. Es perpendicular a la base: ¡forma un <b>ángulo recto</b>! 📐", "With the ruler, we draw the line through <b>A</b> and <b>R</b>. It's perpendicular to the base: a <b>right angle</b>! 📐"); },
-          acts: [{ t: "ruler", a: A, b: P(x0 * U, (y0 - ht - 1) * U), thin: true }, { t: "right", v: A, a: Bp, b: R }] },
+        { text: function () { return T("Ara necessitem una línia <b>perpendicular</b> a la base en A. Posem l'<b>escaire</b> damunt de la base, amb l'angle recte en <b>A</b>, i tracem la línia per la vora. Fa un <b>angle recte</b>! 📐", "Ahora necesitamos una línea <b>perpendicular</b> a la base en A. Ponemos la <b>escuadra</b> sobre la base, con el ángulo recto en <b>A</b>, y trazamos la línea por el borde. ¡Forma un <b>ángulo recto</b>! 📐", "Now we need a line <b>perpendicular</b> to the base at A. We put the <b>set square</b> on the base, with its right angle at <b>A</b>, and draw along its edge. It makes a <b>right angle</b>! 📐"); },
+          acts: [{ t: "square", a: A, b: top }, { t: "right", v: A, a: Bp, b: top }] },
         { text: function () { return sq ? T("Obrim el compàs <b>" + ht + " cm</b> (el costat). Punxem en <b>A</b> i marquem el punt <b>D</b> a la perpendicular.", "Abrimos el compás <b>" + ht + " cm</b> (el lado). Pinchamos en <b>A</b> y marcamos el punto <b>D</b> en la perpendicular.", "We open the compass to <b>" + ht + " cm</b> (the side). Needle on <b>A</b>, we mark point <b>D</b> on the perpendicular.")
             : T("Obrim el compàs <b>" + ht + " cm</b> (l'altura). Punxem en <b>A</b> i marquem el punt <b>D</b> a la perpendicular.", "Abrimos el compás <b>" + ht + " cm</b> (la altura). Pinchamos en <b>A</b> y marcamos el punto <b>D</b> en la perpendicular.", "We open the compass to <b>" + ht + " cm</b> (the height). Needle on <b>A</b>, we mark point <b>D</b> on the perpendicular."); },
           acts: [{ t: "arc", c: A, r: ht * U, a0: -PI / 2 - .32, a1: -PI / 2 + .32 }, { t: "pt", p: Dp, label: "D", off: P(-20, -8) }] },
