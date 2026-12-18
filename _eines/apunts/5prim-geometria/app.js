@@ -176,6 +176,9 @@
   function board(parent, cols, rows) {
     var W = cols * U, H = rows * U;
     var svg = sv("svg", { viewBox: "0 0 " + W + " " + H, class: "board" }, parent);
+    // al mòbil, arrossegar damunt del taulell no ha de desplaçar la pàgina: alguns navegadors (Safari d'iPhone/iPad)
+    // no sempre respecten touch-action en un SVG, així que també cancel·lem el touchmove (no passiu)
+    svg.addEventListener("touchmove", function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });
     var g = sv("g", { "pointer-events": "none" }, svg), d = "";
     for (var i = 1; i < cols; i++) d += "M" + i * U + " 0V" + H;
     for (var j = 1; j < rows; j++) d += "M0 " + j * U + "H" + W;
@@ -574,7 +577,7 @@
   W["bench"] = function (w) {
     var lay = layout(w), B = board(lay.wrap, 18, 11), svg = B.svg;
     var gDraw = sv("g", {}, svg), gTmp = sv("g", {}, svg), gTools = sv("g", {}, svg), gInfo = sv("g", {}, svg);
-    var items = [], mode = "pen", color = INK[0];
+    var items = [], mode = "pen", color = INK[0], magnet = false;  // 🧲 imant: apagat d'entrada (es pot encendre)
     var ruler = new Ruler(gTools, 15, true), sq = new SetSq(gTools, true), prot = new Prot(gTools, true), comp = new Compass(gTools, true);
     ruler.set(40, 330, 0); comp.set(P(470, 190), 120, 0); sq.set(560, 400, 0); prot.set(200, 290, 0); prot.show(false);
     var kind = w.getAttribute("data-tasks");
@@ -597,6 +600,7 @@
       for (k = 0; k < arcs.length; k++) for (j = k + 1; j < arcs.length; j++) circCirc(arcs[k].c, arcs[k].r, arcs[j].c, arcs[j].r).forEach(function (p) { if (onArc(arcs[k], p) && onArc(arcs[j], p)) snaps.push(p); });
     }
     function snap(p, tol) {
+      if (!magnet) return null;
       var best = null, bd = tol || 16;
       snaps.forEach(function (s) { var d = dist(s, p); if (d < bd) { bd = d; best = s; } });
       return best;
@@ -638,8 +642,10 @@
       var edges = [];
       if (ruler.g.style.display !== "none") { var dr = dirv(ruler.ang); edges.push({ o: P(ruler.x, ruler.y), d: dr, out: P(dr.y, -dr.x), L: ruler.L }); }
       if (sq.g.style.display !== "none") { var ds = dirv(sq.ang), ny = P(-ds.y, ds.x); edges.push({ o: P(sq.x, sq.y), d: ds, out: ny, L: sq.Lx }, { o: P(sq.x, sq.y), d: mul(ny, -1), out: mul(ds, -1), L: sq.Ly }); }
-      var edge = null;
-      edges.forEach(function (ed) { var q = sub(p, ed.o), t = dot(q, ed.d), o = dot(q, ed.out); if (!edge && t > -12 && t < ed.L + 12 && o > -6 && o < 26) edge = ed; });
+      var edge = null, ctm = svg.getScreenCTM(), px = ctm ? 1 / Math.abs(ctm.a) : 1;  // unitats del taulell per píxel de pantalla
+      // franja de la vora on el llapis traça recte: almenys 26 unitats, i almenys 34 px a la pantalla (al mòbil el taulell és menut)
+      var inK = Math.max(26, 34 * px), outK = Math.max(6, 10 * px), endK = Math.max(12, 16 * px);
+      edges.forEach(function (ed) { var q = sub(p, ed.o), t = dot(q, ed.d), o = dot(q, ed.out); if (!edge && t > -endK && t < ed.L + endK && o > -outK && o < inK) edge = ed; });
       var straight = !!edge;
       var tmp = sv("path", { style: "fill:none;stroke:" + color + ";stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round" }, gTmp);
       var pts = [p], a0, a1;
@@ -648,7 +654,7 @@
         var lx = clamp(dot(sub(q, edge.o), edge.d), 0, edge.L), s = snap(ew(lx), 14);
         if (s && Math.abs(dot(sub(s, edge.o), edge.out)) < 4) return clamp(dot(sub(s, edge.o), edge.d), 0, edge.L);
         var cm = Math.round(lx / U) * U;
-        return Math.abs(lx - cm) < 7 ? cm : Math.round(lx / (U / 10)) * (U / 10);
+        return magnet && Math.abs(lx - cm) < 7 ? cm : Math.round(lx / (U / 10)) * (U / 10);
       }
       if (straight) { a0 = edgeX(p); a1 = a0; }
       function mv(ev) {
@@ -672,7 +678,7 @@
     /* regle i escaire: amb un dit es mouen; amb dos dits es giren (segueixen els dits) */
     function toL(t, p, ang) { var d = dirv(ang == null ? t.ang : ang), n = P(-d.y, d.x), q = sub(p, P(t.x, t.y)); return P(dot(q, d), dot(q, n)); }
     function rot(l, ang) { var d = dirv(ang), n = P(-d.y, d.x); return add(mul(d, l.x), mul(n, l.y)); }
-    function snapAng(a) { var deg = a * 180 / PI, near = Math.round(deg / 15) * 15; return Math.abs(deg - near) < 3 ? near * PI / 180 : a; }
+    function snapAng(a) { return a; }  // el regle, l'escaire i el transportador giren lliures (sense buscar angles exactes)
     function angInfo(t) { var dg = ((Math.round(-t.ang * 180 / PI) % 360) + 360) % 360; showInfo(P(t.x, t.y), dg + "°", "#d97706"); }
     function keepIn(t, o) { return P(clamp(o.x, -t.reach + 40, B.W + t.reach - 40), clamp(o.y, -t.reach + 40, B.H + t.reach - 40)); }
     ruler.reach = ruler.L; sq.reach = sq.Ly;
@@ -741,7 +747,7 @@
         var r = dist(p, comp.c) * ratio, a = Math.atan2(p.y - comp.c.y, p.x - comp.c.x) + aOff;
         var s = snap(add(comp.c, mul(dirv(a), r)), 16);
         if (s) { r = dist(s, comp.c); a = Math.atan2(s.y - comp.c.y, s.x - comp.c.x); }
-        else { var cm = Math.round(r / U) * U; r = Math.abs(r - cm) < 6 ? cm : Math.round(r / (U / 10)) * (U / 10); }
+        else { var cm = Math.round(r / U) * U; r = magnet && Math.abs(r - cm) < 6 ? cm : Math.round(r / (U / 10)) * (U / 10); }
         if (r < 8) return;
         comp.set(comp.c, r, a); comp.autoSide(B.W, B.H);
       }
@@ -786,6 +792,7 @@
     function setProt(on) { prot.show(on); if (bP) bP.classList.toggle("on", on); }
     var bS = btn(tools, "📐 " + L3("Escaire", "Escuadra", "Set square"), "small ghost" + (kind === "quad" ? " on" : ""), function () { var on = sq.g.style.display === "none"; sq.show(on); bS.classList.toggle("on", on); });
     var bC = btn(tools, "🧭 " + L3("Compàs", "Compás", "Compass"), "small ghost on", function () { var on = comp.g.style.display === "none"; comp.show(on); bC.classList.toggle("on", on); });
+    var bM = btn(tools, "🧲 " + L3("Imant", "Imán", "Snap"), "small ghost", function () { magnet = !magnet; bM.classList.toggle("on", magnet); computeSnaps(); });
     INK.forEach(function (c, i) {
       var s = h("button", { type: "button", class: "swatch" + (i ? "" : " on"), "aria-label": c }, tools);
       s.style.background = c;
@@ -840,9 +847,9 @@
         var k = first ? "r" : pick(["r", "d", "f"].filter(function (x) { return x !== prevK; })), r = first ? 3 : rint(2, 4), d = 2 * r;
         prevK = k; first = false;
         if (k === "r") body.innerHTML = L3(
-          "<p>Dibuixa una circumferència de <b>radi " + r + " cm</b>.</p><ol><li>Amb 📍, marca el centre O.</li><li>Arrossega el compàs fins que la punxa s'enganxe en O.</li><li>Obri'l " + r + " cm amb la pota morada.</li><li>Prem la punta del llapis i fes una volta sencera.</li><li>Amb el regle, dibuixa'n un radi i un diàmetre. Quant fa el diàmetre?</li></ol>",
-          "<p>Dibuja una circunferencia de <b>radio " + r + " cm</b>.</p><ol><li>Con 📍, marca el centro O.</li><li>Arrastra el compás hasta que la punta se enganche en O.</li><li>Ábrelo " + r + " cm con la pata morada.</li><li>Pulsa la punta del lápiz y da una vuelta entera.</li><li>Con la regla, dibuja un radio y un diámetro. ¿Cuánto mide el diámetro?</li></ol>",
-          "<p>Draw a circle with a <b>radius of " + r + " cm</b>.</p><ol><li>With 📍, mark the centre O.</li><li>Drag the compass until the needle snaps onto O.</li><li>Open it to " + r + " cm with the purple leg.</li><li>Press the pencil tip and go all the way round.</li><li>With the ruler, draw a radius and a diameter. How long is the diameter?</li></ol>");
+          "<p>Dibuixa una circumferència de <b>radi " + r + " cm</b>.</p><ol><li>Amb 📍, marca el centre O.</li><li>Arrossega el compàs fins que la punxa quede en O.</li><li>Obri'l " + r + " cm amb la pota morada.</li><li>Prem la punta del llapis i fes una volta sencera.</li><li>Amb el regle, dibuixa'n un radi i un diàmetre. Quant fa el diàmetre?</li></ol>",
+          "<p>Dibuja una circunferencia de <b>radio " + r + " cm</b>.</p><ol><li>Con 📍, marca el centro O.</li><li>Arrastra el compás hasta que la punta quede en O.</li><li>Ábrelo " + r + " cm con la pata morada.</li><li>Pulsa la punta del lápiz y da una vuelta entera.</li><li>Con la regla, dibuja un radio y un diámetro. ¿Cuánto mide el diámetro?</li></ol>",
+          "<p>Draw a circle with a <b>radius of " + r + " cm</b>.</p><ol><li>With 📍, mark the centre O.</li><li>Drag the compass until the needle is on O.</li><li>Open it to " + r + " cm with the purple leg.</li><li>Press the pencil tip and go all the way round.</li><li>With the ruler, draw a radius and a diameter. How long is the diameter?</li></ol>");
         else if (k === "d") body.innerHTML = L3(
           "<p>Dibuixa una circumferència de <b>diàmetre " + d + " cm</b>.</p><ol><li>Pensa: quant fa el radi? (Pista: és la meitat.)</li><li>Marca el centre O amb 📍.</li><li>Obri el compàs amb la mida del radi i fes la volta.</li><li>Comprova-ho: dibuixa un diàmetre amb el regle i mesura'l.</li></ol>",
           "<p>Dibuja una circunferencia de <b>diámetro " + d + " cm</b>.</p><ol><li>Piensa: ¿cuánto mide el radio? (Pista: es la mitad.)</li><li>Marca el centro O con 📍.</li><li>Abre el compás con la medida del radio y da la vuelta.</li><li>Compruébalo: dibuja un diámetro con la regla y mídelo.</li></ol>",
@@ -860,7 +867,7 @@
       "<p>Construeix un <b>quadrat de 5 cm</b> de costat. Després, un <b>rectangle de 7 cm × 4 cm</b>.</p><ol><li>Amb el regle, dibuixa la base AB.</li><li>Posa l'escaire damunt de la base amb l'angle recte en A i traça la perpendicular.</li><li>Amb el compàs, marca D a la perpendicular.</li><li>Busca C amb dos arcs (des de B i des de D) i uneix-lo.</li></ol>",
       "<p>Construye un <b>cuadrado de 5 cm</b> de lado. Después, un <b>rectángulo de 7 cm × 4 cm</b>.</p><ol><li>Con la regla, dibuja la base AB.</li><li>Pon la escuadra sobre la base con el ángulo recto en A y traza la perpendicular.</li><li>Con el compás, marca D en la perpendicular.</li><li>Busca C con dos arcos (desde B y desde D) y únelo.</li></ol>",
       "<p>Build a <b>5 cm square</b>. Then a <b>7 cm × 4 cm rectangle</b>.</p><ol><li>With the ruler, draw the base AB.</li><li>Put the set square on the base with the right angle at A and draw the perpendicular.</li><li>With the compass, mark D on the perpendicular.</li><li>Find C with two arcs (from B and from D) and join it up.</li></ol>");
-    h("p", { class: "w-hint", style: "margin:0" }, lay.side, L3("🧲 Les eines s'enganxen als punts i on es tallen les línies.", "🧲 Las herramientas se enganchan a los puntos y donde se cortan las líneas.", "🧲 The tools snap to points and to where lines cross."));
+    h("p", { class: "w-hint", style: "margin:0" }, lay.side, L3("🧲 Amb l'imant encés, les eines s'enganxen als punts, on es tallen les línies i als centímetres exactes.", "🧲 Con el imán encendido, las herramientas se enganchan a los puntos, donde se cortan las líneas y a los centímetros exactos.", "🧲 With the magnet on, the tools snap to points, to where lines cross and to whole centimetres."));
     render();
   };
 
@@ -2148,7 +2155,9 @@
     var rr = slider(h("div", { class: "sliders" }, pR), L3("radi", "radio", "radius"), 2, 4, 3, function () { R = rr() * U; snapT(); update(); });
     function nrm() { return P(-t.y, t.x); }
     function dist0() { return Math.abs(dot(sub(O, Q), nrm())); }
+    var magnet = false;  // 🧲 imant: quan està encés, la recta s'enganxa en ser tangent
     function snapT() {
+      if (!magnet) return;
       var n = nrm(), s = dot(sub(Q, O), n), d = Math.abs(s);
       if (Math.abs(d - R) < .3 * U) Q = add(Q, mul(n, (s >= 0 ? 1 : -1) * (R - d)));
     }
@@ -2160,14 +2169,13 @@
     });
     draggable(svg, knob, { move: function (p) {
       var v = sub(p, Q); if (len(v) < 20) return;
-      var a = Math.atan2(v.y, v.x), dg = a * 180 / PI, n15 = Math.round(dg / 15) * 15;
-      if (Math.abs(dg - n15) < 4) a = n15 * PI / 180;
-      t = dirv(a); snapT(); update();
+      t = dirv(Math.atan2(v.y, v.x)); snapT(); update();  // gir lliure
     } });
     var tools = h("div", { class: "tools" }, w);
     [["ext", 4.4], ["tan", 3], ["sec", 1.4]].forEach(function (k) {
       btn(tools, L3(POS_L[k[0]].n[0], POS_L[k[0]].n[1], POS_L[k[0]].n[2]), "small ghost", function () { t = P(1, 0); R = rr() * U; Q = P(7 * U, O.y - (k[0] === "tan" ? R : k[0] === "ext" ? R + 1.3 * U : R * .45)); update(); });
     });
+    var bM = btn(tools, "🧲 " + L3("Imant", "Imán", "Snap"), "small ghost", function () { magnet = !magnet; bM.classList.toggle("on", magnet); snapT(); update(); });
     function update() {
       disc.setAttribute("cx", O.x); disc.setAttribute("cy", O.y); disc.setAttribute("r", R);
       var a = sub(Q, mul(t, 30 * U)), b = add(Q, mul(t, 30 * U));
@@ -2206,7 +2214,9 @@
     var hr = [0, 1].map(function (i) { var g = handle(gH, i ? "#93c5fd" : "#fde047"); return g; });
     var pB = h("div", { class: "panel" }, lay.side);
     function fit(i) { C[i] = P(clamp(C[i].x, .5 * U, B.W - .5 * U), clamp(C[i].y, .5 * U, B.H - .5 * U)); }
+    var magnet = false;  // 🧲 imant: quan està encés, les circumferències s'enganxen en ser tangents o concèntriques
     function snapC(i) {
+      if (!magnet) return;
       var j = 1 - i, v = sub(C[i], C[j]), D = len(v), u = D > 1e-6 ? unit(v) : P(1, 0), tol = .3 * U;
       [R[0] + R[1], Math.abs(R[0] - R[1])].forEach(function (tg) { if (tg > 1 && Math.abs(D - tg) < tol) { C[i] = add(C[j], mul(u, tg)); D = tg; } });
       if (D < tol) C[i] = P(C[j].x, C[j].y);
@@ -2231,6 +2241,7 @@
         C = [P(cx * U, 5 * U), P((cx + p[2]) * U, 5 * U)]; update();
       });
     });
+    var bM = btn(tools, "🧲 " + L3("Imant", "Imán", "Snap"), "small ghost", function () { magnet = !magnet; bM.classList.toggle("on", magnet); snapC(1); update(); });
     function update() {
       [0, 1].forEach(function (i) {
         cs[i].setAttribute("cx", C[i].x); cs[i].setAttribute("cy", C[i].y); cs[i].setAttribute("r", R[i]);
