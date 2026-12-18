@@ -47,14 +47,14 @@ window.LEVELS = {
     sections: true,   // dins de cada unitat: columnes Apunts / Exercicis
     name: { va: "5é de Primària", es: "5º de Primaria", en: "5th Primary (Year 6)" },
     desc: {
-      va: "Geometria per a tocar: triangles, quadrilàters, regle i compàs, simetries i translacions.",
-      es: "Geometría para tocar: triángulos, cuadriláteros, regla y compás, simetrías y traslaciones.",
-      en: "Hands-on geometry: triangles, quadrilaterals, ruler and compass, symmetry and translations."
+      va: "Geometria per a tocar: triangles, quadrilàters, circumferències, regle i compàs, simetries i translacions.",
+      es: "Geometría para tocar: triángulos, cuadriláteros, circunferencias, regla y compás, simetrías y traslaciones.",
+      en: "Hands-on geometry: triangles, quadrilaterals, circles, ruler and compass, symmetry and translations."
     },
     units: [
       {
-        ill: "triangles", block: "geo",
-        title: { va: "Geometria", es: "Geometría", en: "Geometry" },
+        num: "4", ill: "triangles", block: "geo",
+        title: { va: "Les figures geomètriques", es: "Las figuras geométricas", en: "Geometric shapes" },
         items: [
           { type: "notes", title: { va: "Apunts interactius de la unitat", es: "Apuntes interactivos de la unidad", en: "Interactive unit notes" }, desc: { va: "Per a la pissarra digital: regle, compàs i figures que es mouen", es: "Para la pizarra digital: regla, compás y figuras que se mueven", en: "For the interactive whiteboard: ruler, compass and shapes you can move" }, url: "materials/5prim/geometria.html", date: "2026-12-18" }
         ]

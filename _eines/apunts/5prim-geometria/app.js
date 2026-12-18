@@ -1,5 +1,5 @@
 /* ==========================================================
-   Geometria · 5é de Primària — ginys interactius
+   Les figures geomètriques (unitat 4) · 5é de Primària — ginys interactius
    Cada <div class="widget" data-w="nom"> es munta amb W["nom"](div).
    Unitat de dibuix: U píxels (del viewBox) = 1 cm = 1 quadret.
    ========================================================== */
@@ -831,7 +831,31 @@
       }
       gen();
     }
+    /* reptes de circumferències: amb el radi, amb el diàmetre o la flor de 6 pètals */
+    function circTasks(box) {
+      h("h4", {}, box, "🎯 " + L3("Repte", "Reto", "Challenge"));
+      var body = h("div", {}, box), first = true, prevK = "";
+      btn(box, "🎲 " + L3("Un altre repte", "Otro reto", "Another challenge"), "small ghost", gen);
+      function gen() {
+        var k = first ? "r" : pick(["r", "d", "f"].filter(function (x) { return x !== prevK; })), r = first ? 3 : rint(2, 4), d = 2 * r;
+        prevK = k; first = false;
+        if (k === "r") body.innerHTML = L3(
+          "<p>Dibuixa una circumferència de <b>radi " + r + " cm</b>.</p><ol><li>Amb 📍, marca el centre O.</li><li>Arrossega el compàs fins que la punxa s'enganxe en O.</li><li>Obri'l " + r + " cm amb la pota morada.</li><li>Prem la punta del llapis i fes una volta sencera.</li><li>Amb el regle, dibuixa'n un radi i un diàmetre. Quant fa el diàmetre?</li></ol>",
+          "<p>Dibuja una circunferencia de <b>radio " + r + " cm</b>.</p><ol><li>Con 📍, marca el centro O.</li><li>Arrastra el compás hasta que la punta se enganche en O.</li><li>Ábrelo " + r + " cm con la pata morada.</li><li>Pulsa la punta del lápiz y da una vuelta entera.</li><li>Con la regla, dibuja un radio y un diámetro. ¿Cuánto mide el diámetro?</li></ol>",
+          "<p>Draw a circle with a <b>radius of " + r + " cm</b>.</p><ol><li>With 📍, mark the centre O.</li><li>Drag the compass until the needle snaps onto O.</li><li>Open it to " + r + " cm with the purple leg.</li><li>Press the pencil tip and go all the way round.</li><li>With the ruler, draw a radius and a diameter. How long is the diameter?</li></ol>");
+        else if (k === "d") body.innerHTML = L3(
+          "<p>Dibuixa una circumferència de <b>diàmetre " + d + " cm</b>.</p><ol><li>Pensa: quant fa el radi? (Pista: és la meitat.)</li><li>Marca el centre O amb 📍.</li><li>Obri el compàs amb la mida del radi i fes la volta.</li><li>Comprova-ho: dibuixa un diàmetre amb el regle i mesura'l.</li></ol>",
+          "<p>Dibuja una circunferencia de <b>diámetro " + d + " cm</b>.</p><ol><li>Piensa: ¿cuánto mide el radio? (Pista: es la mitad.)</li><li>Marca el centro O con 📍.</li><li>Abre el compás con la medida del radio y da la vuelta.</li><li>Compruébalo: dibuja un diámetro con la regla y mídelo.</li></ol>",
+          "<p>Draw a circle with a <b>diameter of " + d + " cm</b>.</p><ol><li>Think: how long is the radius? (Hint: it's half.)</li><li>Mark the centre O with 📍.</li><li>Open the compass to the radius and go round.</li><li>Check it: draw a diameter with the ruler and measure it.</li></ol>");
+        else body.innerHTML = L3(
+          "<p>Fes una <b>flor de 6 pètals</b> 🌸</p><ol><li>Dibuixa una circumferència de 3 cm de radi.</li><li>Sense obrir ni tancar el compàs, punxa en un punt de la circumferència i fes un arc per dins.</li><li>Punxa on l'arc talla la circumferència i fes-ne un altre.</li><li>Repeteix fins a tornar al principi.</li><li>Repassa els pètals amb colors!</li></ol>",
+          "<p>Haz una <b>flor de 6 pétalos</b> 🌸</p><ol><li>Dibuja una circunferencia de 3 cm de radio.</li><li>Sin abrir ni cerrar el compás, pincha en un punto de la circunferencia y haz un arco por dentro.</li><li>Pincha donde el arco corta la circunferencia y haz otro.</li><li>Repite hasta volver al principio.</li><li>¡Repasa los pétalos con colores!</li></ol>",
+          "<p>Make a <b>6-petal flower</b> 🌸</p><ol><li>Draw a circle with a 3 cm radius.</li><li>Without opening or closing the compass, put the needle on a point of the circle and draw an arc inside it.</li><li>Put the needle where the arc crosses the circle and draw another.</li><li>Repeat until you get back to the start.</li><li>Go over the petals in colour!</li></ol>");
+      }
+      gen();
+    }
     if (kind === "tri") triTasks(task);
+    else if (kind === "circ") circTasks(task);
     else task.innerHTML = "<h4>🎯 " + L3("Repte", "Reto", "Challenge") + "</h4>" + L3(
       "<p>Construeix un <b>quadrat de 5 cm</b> de costat. Després, un <b>rectangle de 7 cm × 4 cm</b>.</p><ol><li>Amb el regle, dibuixa la base AB.</li><li>Posa l'escaire damunt de la base amb l'angle recte en A i traça la perpendicular.</li><li>Amb el compàs, marca D a la perpendicular.</li><li>Busca C amb dos arcs (des de B i des de D) i uneix-lo.</li></ol>",
       "<p>Construye un <b>cuadrado de 5 cm</b> de lado. Después, un <b>rectángulo de 7 cm × 4 cm</b>.</p><ol><li>Con la regla, dibuja la base AB.</li><li>Pon la escuadra sobre la base con el ángulo recto en A y traza la perpendicular.</li><li>Con el compás, marca D en la perpendicular.</li><li>Busca C con dos arcos (desde B y desde D) y únelo.</li></ol>",
@@ -895,6 +919,10 @@
         sv("text", { x: qa.x, y: qa.y + 6, "text-anchor": "middle", class: "lab sm amber" }, ga, it.text);
       }
       else if (it.t === "len") { var gl = pill(gStat, it.p.x, it.p.y, it.text); gl.setAttribute("class", "pop"); }
+      else if (it.t === "disc") sv("circle", { cx: it.c.x, cy: it.c.y, r: it.r, class: "pop", style: "fill:var(--c);fill-opacity:.2" }, gFill);
+      else if (it.t === "petal") sv("path", { d: "M" + it.a.x + " " + it.a.y + "A" + it.r + " " + it.r + " 0 0 0 " + it.b.x + " " + it.b.y + "A" + it.r + " " + it.r + " 0 0 0 " + it.a.x + " " + it.a.y + "Z", class: "pop", style: "fill:" + it.col + ";fill-opacity:.6;stroke:none" }, gFill);
+      else if (it.t === "rseg") sv("line", { x1: it.a.x, y1: it.a.y, x2: it.b.x, y2: it.b.y, class: "pop", style: "stroke:" + it.col + ";stroke-width:4;stroke-linecap:round" }, gStat);
+      // "cpos" (posar el compàs) no deixa cap traç
     }
     function staticTo(n) {
       clear(gFill); clear(gStat); clear(gTmp);
@@ -967,7 +995,17 @@
         gTmp.removeChild(path); drawItem(a);
         return true;
       }
-      if (a.t === "fill") { ruler.show(false); comp.show(false); sq.show(false); prot.show(false); }
+      if (a.t === "cpos") {
+        // el compàs es col·loca: punxa en a.c i obertura a.r (sense dibuixar)
+        ruler.show(false); sq.show(false); prot.show(false);
+        var vis2 = comp.g.style.display !== "none";
+        var q0 = vis2 ? comp.c : add(a.c, P(0, -30)), qr0 = vis2 ? comp.r : a.r * .3, qa0 = vis2 ? comp.ang : a.ang;
+        var dq = a.ang - qa0; while (dq > PI) dq -= 2 * PI; while (dq < -PI) dq += 2 * PI;
+        comp.show(true);
+        if (!await tween(900, function (k) { comp.set(add(q0, mul(sub(a.c, q0), k)), qr0 + (a.r - qr0) * k, qa0 + dq * k); comp.autoSide(B.W, B.H); }, t)) return false;
+        return wait(400, t);
+      }
+      if (a.t === "fill" || a.t === "disc" || a.t === "petal") { ruler.show(false); comp.show(false); sq.show(false); prot.show(false); }
       drawItem(a);
       return wait(a.t === "pt" ? 350 : 250, t);
     }
@@ -1794,13 +1832,507 @@
   };
 
   /* =====================================================
+     5. CIRCUMFERÈNCIA I CERCLE
+     ===================================================== */
+  function nAng(a) { while (a > PI) a -= 2 * PI; while (a <= -PI) a += 2 * PI; return a; }
+  function cm1(x) { var r = Math.round(x * 10) / 10; return (Math.abs(r - Math.round(r)) < .05 ? String(Math.round(r)) : fmt(r)) + " cm"; }
+  var CEL = {
+    centre: { n: ["Centre", "Centro", "Centre"], col: "#1f2937",
+      d: ["El punt del mig. Tots els punts de la circumferència estan a la mateixa distància del centre.", "El punto del medio. Todos los puntos de la circunferencia están a la misma distancia del centro.", "The point in the middle. Every point on the circle is the same distance from the centre."] },
+    radi: { n: ["Radi", "Radio", "Radius"], col: "#f59e0b",
+      d: ["Segment que va del centre a un punt de la circumferència.", "Segmento que va del centro a un punto de la circunferencia.", "A segment from the centre to a point on the circle."] },
+    diam: { n: ["Diàmetre", "Diámetro", "Diameter"], col: "#2563eb",
+      d: ["Segment que uneix dos punts de la circumferència passant pel centre. Fa el doble que el radi.", "Segmento que une dos puntos de la circunferencia pasando por el centro. Mide el doble que el radio.", "A segment joining two points on the circle through the centre. It's twice as long as the radius."] },
+    corda: { n: ["Corda", "Cuerda", "Chord"], col: "#16a34a",
+      d: ["Segment que uneix dos punts qualssevol de la circumferència.", "Segmento que une dos puntos cualesquiera de la circunferencia.", "A segment joining any two points on the circle."] },
+    arc: { n: ["Arc", "Arco", "Arc"], col: "#9333ea",
+      d: ["Tros de circumferència comprés entre dos punts. Cada corda talla la circumferència en dos arcs.", "Trozo de circunferencia comprendido entre dos puntos. Cada cuerda corta la circunferencia en dos arcos.", "A piece of the circle between two points. Each chord splits the circle into two arcs."] },
+    circ: { n: ["Circumferència", "Circunferencia", "Circle"], col: "#ef4444",
+      d: ["La línia corba i tancada: només la vora.", "La línea curva y cerrada: solo el borde.", "The closed curved line: just the edge."] },
+    cercle: { n: ["Cercle", "Círculo", "Disc"], col: "#ef4444",
+      d: ["La superfície: la circumferència i tota la part de dins.", "La superficie: la circunferencia y toda la parte de dentro.", "The surface: the circle and everything inside it."] }
+  };
+  function CN(k) { return TN(CEL[k].n); }
+
+  W["circ-lab"] = function (w) {
+    var lay = layout(w), B = board(lay.wrap, 16, 10), svg = B.svg;
+    var O = P(6.5, 5), r = 3.5, aR = -1.05, aD = PI, aC1 = .55, aC2 = 2.35, focus = "all";
+    var gDisc = sv("g", {}, svg), disc = sv("circle", { style: "fill:var(--c)" }, gDisc);
+    var G = {};
+    ["circ", "arc", "corda", "diam", "radi", "centre"].forEach(function (k) { G[k] = sv("g", { style: "transition:opacity .25s" }, svg); });
+    var gH = sv("g", {}, svg);
+    var cLine = sv("circle", { style: "fill:none;stroke:var(--c);stroke-width:5" }, G.circ);
+    var arcP = sv("path", { style: "fill:none;stroke:" + CEL.arc.col + ";stroke-width:11;stroke-linecap:round;opacity:.85" }, G.arc);
+    var chord = sv("line", { style: "stroke:" + CEL.corda.col + ";stroke-width:5;stroke-linecap:round" }, G.corda);
+    var diam = sv("line", { style: "stroke:" + CEL.diam.col + ";stroke-width:5;stroke-linecap:round" }, G.diam);
+    var gDL = sv("g", {}, G.diam);
+    var rad = sv("line", { style: "stroke:" + CEL.radi.col + ";stroke-width:6;stroke-linecap:round" }, G.radi);
+    var gRL = sv("g", {}, G.radi);
+    var cDot = sv("circle", { r: 7, style: "fill:" + CEL.centre.col }, G.centre);
+    var cLab = sv("text", { "text-anchor": "middle", class: "lab big" }, G.centre, "O");
+    var hO = handle(gH, "#1f2937"), hR = handle(gH, CEL.radi.col), hD1 = handle(gH, CEL.diam.col), hD2 = handle(gH, CEL.diam.col), hC1 = handle(gH, CEL.corda.col), hC2 = handle(gH, CEL.corda.col);
+    // panell: noms (per a destacar-ne un) i explicació
+    var pN = h("div", { class: "panel" }, lay.side);
+    h("h4", {}, pN, L3("Toca un nom", "Toca un nombre", "Tap a name"));
+    var chips = h("div", { class: "chips" }, pN);
+    var keys = ["all", "centre", "radi", "diam", "corda", "arc", "circ", "cercle"], cb = {};
+    keys.forEach(function (k) {
+      var b = h("button", { type: "button", class: "opt" + (k === "all" ? " sel" : "") }, chips,
+        k === "all" ? "✨ " + L3("Tots", "Todos", "All") : '<i style="background:' + CEL[k].col + (k === "circ" ? ";background:none;border:3px solid " + CEL[k].col : "") + '"></i>' + L3(CEL[k].n[0], CEL[k].n[1], CEL[k].n[2]));
+      b.addEventListener("click", function () { focus = k; keys.forEach(function (x) { cb[x].classList.toggle("sel", x === k); }); update(); });
+      cb[k] = b;
+    });
+    var pI = h("div", { class: "panel" }, lay.side);
+    function fits() { O = P(clamp(O.x, r + .25, 16 - r - .25), clamp(O.y, r + .25, 10 - r - .25)); }
+    function snapA(a) { var dg = a * 180 / PI, n = Math.round(dg / 15) * 15; return Math.abs(dg - n) < 4 ? n * PI / 180 : a; }
+    var off;
+    draggable(svg, hO, {
+      start: function (p) { off = sub(O, P(p.x / U, p.y / U)); },
+      move: function (p) { var q = add(P(p.x / U, p.y / U), off); O = P(Math.round(q.x * 2) / 2, Math.round(q.y * 2) / 2); fits(); update(); }
+    });
+    draggable(svg, hR, { move: function (p) {
+      var q = sub(P(p.x / U, p.y / U), O);
+      r = clamp(Math.round(len(q) * 2) / 2, 1.5, 4.5); aR = snapA(Math.atan2(q.y, q.x)); fits(); update();
+    } });
+    function angOf(p) { return Math.atan2(p.y / U - O.y, p.x / U - O.x); }
+    draggable(svg, hD1, { move: function (p) { aD = snapA(angOf(p)); update(); } });
+    draggable(svg, hD2, { move: function (p) { aD = snapA(angOf(p) + PI); update(); } });
+    function chordSnap() { var d = nAng(aC2 - aC1); if (Math.abs(Math.abs(d) - PI) < 6 * PI / 180) aC2 = aC1 + (d > 0 ? PI : -PI); }
+    draggable(svg, hC1, { move: function (p) { aC1 = angOf(p); chordSnap(); update(); } });
+    draggable(svg, hC2, { move: function (p) { aC2 = angOf(p); chordSnap(); update(); } });
+    var tools = h("div", { class: "tools" }, w);
+    btn(tools, "↺ " + L3("Torna a començar", "Vuelve a empezar", "Start again"), "small ghost", function () { O = P(6.5, 5); r = 3.5; aR = -1.05; aD = PI; aC1 = .55; aC2 = 2.35; update(); });
+    btn(tools, "🎲 " + L3("Una corda qualsevol", "Una cuerda cualquiera", "Random chord"), "small ghost", function () { aC1 = rnd(-PI, PI); aC2 = aC1 + rnd(.8, 2.6) * (Math.random() < .5 ? 1 : -1); update(); });
+    function update() {
+      var o = P(O.x * U, O.y * U), R = r * U;
+      function at(a) { return add(o, mul(dirv(a), R)); }
+      cLine.setAttribute("cx", o.x); cLine.setAttribute("cy", o.y); cLine.setAttribute("r", R);
+      disc.setAttribute("cx", o.x); disc.setAttribute("cy", o.y); disc.setAttribute("r", R);
+      disc.style.fillOpacity = focus === "cercle" ? .38 : focus === "all" ? .08 : 0;
+      var pR = at(aR), d1 = at(aD), d2 = at(aD + PI), c1 = at(aC1), c2 = at(aC2), dc = nAng(aC2 - aC1);
+      rad.setAttribute("x1", o.x); rad.setAttribute("y1", o.y); rad.setAttribute("x2", pR.x); rad.setAttribute("y2", pR.y);
+      diam.setAttribute("x1", d1.x); diam.setAttribute("y1", d1.y); diam.setAttribute("x2", d2.x); diam.setAttribute("y2", d2.y);
+      chord.setAttribute("x1", c1.x); chord.setAttribute("y1", c1.y); chord.setAttribute("x2", c2.x); chord.setAttribute("y2", c2.y);
+      arcP.setAttribute("d", arcD(o, R, aC1, aC1 + dc));
+      cDot.setAttribute("cx", o.x); cDot.setAttribute("cy", o.y);
+      var lo = add(o, mul(dirv(aR + PI * .72), 26)); cLab.setAttribute("x", lo.x); cLab.setAttribute("y", lo.y + 8);
+      clear(gRL); clear(gDL);
+      var nr = P(-Math.sin(aR), Math.cos(aR)), mr = add(mid(o, pR), mul(nr, 24));
+      pill(gRL, mr.x, mr.y, "r = " + cm1(r), CEL.radi.col);
+      var nd = P(-Math.sin(aD), Math.cos(aD)), md = add(add(o, mul(dirv(aD), R * .55)), mul(nd, 24));
+      pill(gDL, md.x, md.y, "d = " + cm1(2 * r), CEL.diam.col);
+      hO.place(o); hR.place(pR); hD1.place(d1); hD2.place(d2); hC1.place(c1); hC2.place(c2);
+      Object.keys(G).forEach(function (k) { G[k].style.opacity = focus === "all" || focus === k || (focus === "cercle" && k === "circ") ? 1 : .12; });
+      var hv = { centre: [hO], radi: [hR], diam: [hD1, hD2], corda: [hC1, hC2], arc: [hC1, hC2] };
+      [hO, hR, hD1, hD2, hC1, hC2].forEach(function (x) { x.style.opacity = .35; });
+      (focus === "all" || focus === "circ" || focus === "cercle" ? [hO, hR, hD1, hD2, hC1, hC2] : hv[focus]).forEach(function (x) { x.style.opacity = 1; });
+      var isD = Math.abs(Math.abs(dc) - PI) < 1e-6, cl = dist(c1, c2) / U;
+      var m = "";
+      if (focus === "all") {
+        m = "<h4>" + T("Les mesures", "Las medidas", "The measurements") + '</h4><div class="meas"><span>' + CN("radi") + "</span><b>" + cm1(r) + "</b><span>" + CN("diam") + "</span><b>" + cm1(2 * r) + "</b><span>" + CN("corda") + "</span><b>" + cm1(cl) + "</b></div>" +
+          '<p style="margin:6px 0 0"><b>d = 2 × r</b> → ' + cm1(2 * r) + " = 2 × " + cm1(r) + "</p>";
+      } else {
+        m = '<p class="el-def"><b class="nm" style="color:' + (CEL[focus].col) + '">' + CN(focus) + "</b><br>" + TN(CEL[focus].d) + "</p>";
+        if (focus === "radi") m += '<p style="margin:8px 0 0">r = <b>' + cm1(r) + "</b></p>";
+        if (focus === "diam") m += '<p style="margin:8px 0 0">d = 2 × ' + cm1(r) + " = <b>" + cm1(2 * r) + "</b></p>";
+        if (focus === "corda") m += '<p style="margin:8px 0 0">' + T("Aquesta corda fa", "Esta cuerda mide", "This chord is") + " <b>" + cm1(cl) + "</b>.</p>";
+      }
+      if (isD && (focus === "all" || focus === "corda")) m += '<span class="badge" style="background:' + CEL.corda.col + '">🎉 ' + T("La corda passa pel centre: és un diàmetre!", "La cuerda pasa por el centro: ¡es un diámetro!", "The chord goes through the centre: it's a diameter!") + "</span>";
+      pI.innerHTML = m;
+    }
+    update(); onLang(update);
+  };
+
+  /* ---------- 5b. joc: circumferències i cercles ---------- */
+  W["circ-game"] = function (w) {
+    var lay = layout(w), B = board(lay.wrap, 12, 8), svg = B.svg, g = sv("g", {}, svg);
+    var q = h("div", { class: "game-q" }, lay.side), o = h("div", { class: "opts" }, lay.side), fb = h("div", { class: "feedback" }, lay.side), sc = h("div", { class: "stars" }, lay.side);
+    var tools = h("div", { class: "tools" }, w);
+    btn(tools, "▶ " + L3("Una altra pregunta", "Otra pregunta", "Another question"), "", next);
+    var cur, ok = 0, tot = 0, done = false, prevK = "";
+    var NAMES = ["centre", "radi", "diam", "corda", "arc", "circ", "cercle"];
+    var OBJ = [["💍", "circ"], ["⭕", "circ"], ["🍕", "cercle"], ["🍪", "cercle"], ["🪙", "cercle"]];
+    function gen() {
+      var t = Math.random(), c = P(6 * U, 4 * U), R = 3 * U, a = rnd(-PI, PI);
+      if (t < .55) {
+        var k; do { k = pick(NAMES); } while (k === prevK);
+        prevK = k;
+        var others = shuffle(NAMES.filter(function (x) { return x !== k; })).slice(0, 3);
+        return { kind: "name", k: k, a: a, ans: k, opts: shuffle(others.concat([k])), q: ["Com es diu el que està pintat?", "¿Cómo se llama lo que está pintado?", "What is the coloured part called?"] };
+      }
+      if (t < .85) {
+        var rr = rint(2, 9), fromR = Math.random() < .5, ans = fromR ? 2 * rr : rr;
+        var opts = [ans];
+        [fromR ? rr : 2 * rr, ans + 1, ans - 1, ans + 2, 4 * rr, rr + 2].forEach(function (v) { if (v > 0 && opts.indexOf(v) < 0 && opts.length < 4) opts.push(v); });
+        return { kind: "num", r: rr, fromR: fromR, a: a, ans: String(ans), opts: shuffle(opts.map(String)),
+          q: fromR ? ["El radi fa " + rr + " cm. Quant fa el diàmetre?", "El radio mide " + rr + " cm. ¿Cuánto mide el diámetro?", "The radius is " + rr + " cm. How long is the diameter?"]
+                   : ["El diàmetre fa " + 2 * rr + " cm. Quant fa el radi?", "El diámetro mide " + 2 * rr + " cm. ¿Cuánto mide el radio?", "The diameter is " + 2 * rr + " cm. How long is the radius?"] };
+      }
+      var ob = pick(OBJ);
+      return { kind: "obj", e: ob[0], ans: ob[1], opts: ["circ", "cercle"], q: ["S'assembla més a una circumferència o a un cercle?", "¿Se parece más a una circunferencia o a un círculo?", "Is it more like a circle (a line) or a disc?"] };
+    }
+    function draw() {
+      clear(g);
+      var c = P(6 * U, 4 * U), R = 3 * U, a = cur.a || 0;
+      function at(x) { return add(c, mul(dirv(x), R)); }
+      if (cur.kind === "obj") { sv("text", { x: c.x, y: c.y + 52, "text-anchor": "middle", class: "emoji-q" }, g, cur.e); return; }
+      var k = cur.kind === "name" ? cur.k : "";
+      var hi = "stroke:var(--c);stroke-width:8;stroke-linecap:round;fill:none";
+      sv("circle", { cx: c.x, cy: c.y, r: R, style: k === "cercle" ? "fill:var(--c);fill-opacity:.35;stroke:var(--c);stroke-width:5" : k === "circ" ? "fill:none;stroke:var(--c);stroke-width:9" : "fill:none;stroke:#94a3b8;stroke-width:4" }, g);
+      if (cur.kind === "num") {
+        var e = at(a), e1 = at(a + PI);
+        if (cur.fromR) {
+          sv("line", { x1: e1.x, y1: e1.y, x2: e.x, y2: e.y, style: "stroke:#2563eb;stroke-width:4;stroke-dasharray:8 8;stroke-linecap:round" }, g);
+          sv("line", { x1: c.x, y1: c.y, x2: e.x, y2: e.y, style: "stroke:#f59e0b;stroke-width:7;stroke-linecap:round" }, g);
+          pill(g, (c.x + e.x) / 2 - Math.sin(a) * 24, (c.y + e.y) / 2 + Math.cos(a) * 24, "r = " + cur.r + " cm", "#f59e0b");
+          pill(g, (c.x + e1.x) / 2 - Math.sin(a) * 24, (c.y + e1.y) / 2 + Math.cos(a) * 24, "d = ?", "#2563eb");
+        } else {
+          var b = at(a + 1.9);
+          sv("line", { x1: e1.x, y1: e1.y, x2: e.x, y2: e.y, style: "stroke:#2563eb;stroke-width:7;stroke-linecap:round" }, g);
+          sv("line", { x1: c.x, y1: c.y, x2: b.x, y2: b.y, style: "stroke:#f59e0b;stroke-width:4;stroke-dasharray:8 8;stroke-linecap:round" }, g);
+          pill(g, c.x - Math.sin(a) * 26 + Math.cos(a) * 60, c.y + Math.cos(a) * 26 + Math.sin(a) * 60, "d = " + 2 * cur.r + " cm", "#2563eb");
+          var mb = mid(c, b); pill(g, mb.x - Math.sin(a + 1.9) * 24, mb.y + Math.cos(a + 1.9) * 24, "r = ?", "#f59e0b");
+        }
+        sv("circle", { cx: c.x, cy: c.y, r: 6, style: "fill:var(--ink)" }, g);
+        return;
+      }
+      if (k === "radi") { var p = at(a); sv("line", { x1: c.x, y1: c.y, x2: p.x, y2: p.y, style: hi }, g); }
+      if (k === "diam") { var p1 = at(a), p2 = at(a + PI); sv("line", { x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y, style: hi }, g); }
+      if (k === "corda") { var q1 = at(a), q2 = at(a + rnd(1.2, 2.3)); sv("line", { x1: q1.x, y1: q1.y, x2: q2.x, y2: q2.y, style: hi }, g); }
+      if (k === "arc") sv("path", { d: arcD(c, R, a, a + rnd(1, 2.2)), style: hi + ";stroke-width:11" }, g);
+      sv("circle", { cx: c.x, cy: c.y, r: k === "centre" ? 11 : 5, class: k === "centre" ? "pulse" : "", style: "fill:" + (k === "centre" ? "var(--c)" : "#94a3b8") }, g);
+    }
+    function label(x) { return cur.kind === "num" ? x + " cm" : L3(CEL[x].n[0], CEL[x].n[1], CEL[x].n[2]); }
+    function next() {
+      cur = gen(); done = false; fb.textContent = ""; fb.className = "feedback";
+      q.innerHTML = L3(cur.q[0], cur.q[1], cur.q[2]);
+      clear(o);
+      cur.opts.forEach(function (x) {
+        var b = h("button", { type: "button", class: "opt" }, o, label(x));
+        b.dataset.k = x;
+        b.addEventListener("click", function () {
+          if (done) return;
+          done = true; tot++;
+          var good = x === cur.ans;
+          o.querySelectorAll(".opt").forEach(function (y) { if (y.dataset.k === cur.ans) y.classList.add("good"); else if (y === b) y.classList.add("badx"); });
+          if (good) { ok++; party(); }
+          fb.className = "feedback " + (good ? "ok" : "ko");
+          fb.innerHTML = good ? "🎉 " + L3("Molt bé!", "¡Muy bien!", "Well done!") : "🤔 " + L3("Gairebé! Mira la resposta en verd.", "¡Casi! Mira la respuesta en verde.", "Nearly! Look at the answer in green.");
+          sc.textContent = "⭐ " + ok + " / " + tot;
+        });
+      });
+      draw();
+    }
+    next();
+  };
+
+  /* =====================================================
+     6. DIBUIXEM UNA CIRCUMFERÈNCIA (pas a pas)
+     ===================================================== */
+  W["build-circ"] = function (w) {
+    var mode = "r";
+    function T3(va, es, en) { return function () { return T(va, es, en); }; }
+    var setup = function (box, onCh) {
+      var seg = h("div", { class: "seg-ctl", style: "flex-wrap:wrap" }, box);
+      var M = [["r", L3("Amb el radi", "Con el radio", "From the radius")], ["d", L3("Amb el diàmetre", "Con el diámetro", "From the diameter")], ["f", "🌸 " + L3("Flor", "Flor", "Flower")]];
+      var mb = M.map(function (m) { var b = h("button", { type: "button" }, seg, m[1]); b.addEventListener("click", function () { mode = m[0]; sync(); onCh(); }); return b; });
+      var sl = h("div", { class: "sliders", style: "margin-top:10px" }, box), rows = {};
+      function row(k) { rows[k] = h("div", {}, sl); return rows[k]; }
+      var r = slider(row("r"), L3("radi", "radio", "radius"), 2, 5, 3, onCh), d = slider(row("d"), L3("diàm.", "diám.", "diam."), 4, 10, 8, onCh, 2), f = slider(row("f"), L3("radi", "radio", "radius"), 2, 4, 3, onCh);
+      function sync() {
+        mb.forEach(function (b, i) { b.classList.toggle("on", M[i][0] === mode); });
+        Object.keys(rows).forEach(function (k) { rows[k].style.display = k === mode ? "" : "none"; });
+      }
+      sync();
+      return function () { return { r: r(), d: d(), f: f() }; };
+    };
+    var O = P(8 * U, 6 * U);
+    function circleSteps(rc, withRuler) {
+      var Rr = rc * U, Rp = add(O, P(Rr, 0)), st = [];
+      st.push({ text: T3("Marquem un punt amb el llapis: serà el <b>centre O</b>.", "Marcamos un punto con el lápiz: será el <b>centro O</b>.", "We mark a dot with the pencil: it will be the <b>centre O</b>."),
+        acts: [{ t: "pt", p: O, label: "O", off: P(-18, -14) }] });
+      if (withRuler) {
+        st.push({ text: T3("Posem el <b>regle</b> amb el 0 en O i fem una marca als <b>" + rc + " cm</b>.", "Ponemos la <b>regla</b> con el 0 en O y hacemos una marca en los <b>" + rc + " cm</b>.", "We put the <b>ruler</b> with 0 on O and make a mark at <b>" + rc + " cm</b>."),
+          acts: [{ t: "ruler", a: O, b: Rp, thin: true }, { t: "pt", p: Rp, label: "", aux: true }] });
+        st.push({ text: T3("Obrim el <b>compàs</b>: la <b>punxa</b> en O i el <b>llapis</b> a la marca. L'obertura és el radi: <b>" + rc + " cm</b>.", "Abrimos el <b>compás</b>: la <b>punta</b> en O y el <b>lápiz</b> en la marca. La abertura es el radio: <b>" + rc + " cm</b>.", "We open the <b>compass</b>: <b>needle</b> on O and <b>pencil</b> on the mark. The opening is the radius: <b>" + rc + " cm</b>."),
+          acts: [{ t: "cpos", c: O, r: Rr, ang: 0 }] });
+      } else st[0].acts.push({ t: "cpos", c: O, r: Rr, ang: -PI / 2 });
+      st.push({ text: T3("Girem el compàs <b>una volta sencera</b>, sense moure la punxa i sense obrir-lo ni tancar-lo.", "Giramos el compás <b>una vuelta entera</b>, sin mover la punta y sin abrirlo ni cerrarlo.", "We turn the compass <b>all the way round</b>, without moving the needle or opening or closing it."),
+        acts: [{ t: "arc", c: O, r: Rr, a0: withRuler ? 0 : -PI / 2, a1: (withRuler ? 0 : -PI / 2) - 2 * PI }] });
+      return st;
+    }
+    function planCirc(rc, dd) {
+      var Rr = rc * U, st = circleSteps(rc, true);
+      if (dd) st.unshift({ text: T3("Ens diuen que el <b>diàmetre</b> fa <b>" + dd + " cm</b>. El compàs s'obri amb el radi, que és la meitat: <b>" + dd + " ÷ 2 = " + rc + " cm</b>.", "Nos dicen que el <b>diámetro</b> mide <b>" + dd + " cm</b>. El compás se abre con el radio, que es la mitad: <b>" + dd + " : 2 = " + rc + " cm</b>.", "We're told the <b>diameter</b> is <b>" + dd + " cm</b>. We open the compass to the radius, which is half of it: <b>" + dd + " ÷ 2 = " + rc + " cm</b>."), acts: [] });
+      var top = P(O.x, O.y - Rr), bot = P(O.x, O.y + Rr);
+      st.push({ text: T3("🎉 Ja tenim la circumferència de centre O i <b>radi " + rc + " cm</b>. El seu <b>diàmetre</b> fa <b>" + 2 * rc + " cm</b>.", "🎉 Ya tenemos la circunferencia de centro O y <b>radio " + rc + " cm</b>. Su <b>diámetro</b> mide <b>" + 2 * rc + " cm</b>.", "🎉 There's our circle with centre O and <b>radius " + rc + " cm</b>. Its <b>diameter</b> is <b>" + 2 * rc + " cm</b>."),
+        acts: [{ t: "disc", c: O, r: Rr }, { t: "rseg", a: O, b: add(O, P(Rr, 0)), col: "#f59e0b" }, { t: "rseg", a: top, b: bot, col: "#2563eb" },
+          { t: "len", p: add(O, P(Rr / 2, -20)), text: "r = " + rc + " cm" }, { t: "len", p: P(O.x - 58, O.y + Rr / 2), text: "d = " + 2 * rc + " cm" }] });
+      return { steps: st, happy: true, center: O,
+        intro: dd ? T3("Volem una circumferència de <b>diàmetre " + dd + " cm</b>. Necessitem el regle i el compàs.", "Queremos una circunferencia de <b>diámetro " + dd + " cm</b>. Necesitamos la regla y el compás.", "We want a circle with a <b>diameter of " + dd + " cm</b>. We need a ruler and a compass.")
+          : T3("Volem una circumferència de <b>radi " + rc + " cm</b>. Necessitem el regle i el compàs.", "Queremos una circunferencia de <b>radio " + rc + " cm</b>. Necesitamos la regla y el compás.", "We want a circle with a <b>radius of " + rc + " cm</b>. We need a ruler and a compass.") };
+    }
+    function planFlower(rc) {
+      var Rr = rc * U, st = circleSteps(rc, false);
+      st[0].text = T3("Marquem el <b>centre O</b> i obrim el compàs <b>" + rc + " cm</b>.", "Marcamos el <b>centro O</b> y abrimos el compás <b>" + rc + " cm</b>.", "We mark the <b>centre O</b> and open the compass to <b>" + rc + " cm</b>.");
+      var Pk = [], th = [];
+      for (var k = 0; k < 6; k++) { th.push(-PI / 2 + k * PI / 3); Pk.push(add(O, mul(dirv(th[k]), Rr))); }
+      function arcK(k) { return { t: "arc", c: Pk[k], r: Rr, a0: th[k] + PI - PI / 3, a1: th[k] + PI + PI / 3 }; }
+      function ptK(k) { return { t: "pt", p: Pk[k], label: String(k + 1), aux: true, off: mul(dirv(th[k]), 20) }; }
+      st.push({ text: T3("<b>Sense canviar l'obertura</b>, punxem en un punt de la circumferència (el 1) i fem un arc per dins. Mira: passa pel centre!", "<b>Sin cambiar la abertura</b>, pinchamos en un punto de la circunferencia (el 1) y hacemos un arco por dentro. ¡Mira: pasa por el centro!", "<b>Without changing the opening</b>, we put the needle on a point of the circle (point 1) and draw an arc inside. Look: it goes through the centre!"),
+        acts: [ptK(0), arcK(0)] });
+      st.push({ text: T3("L'arc talla la circumferència en el punt 2. Punxem allí i fem un altre arc.", "El arco corta la circunferencia en el punto 2. Pinchamos allí y hacemos otro arco.", "The arc crosses the circle at point 2. We put the needle there and draw another arc."),
+        acts: [ptK(1), arcK(1)] });
+      st.push({ text: T3("Fem el mateix amb cada punt nou (3, 4, 5 i 6) fins a tornar al principi.", "Hacemos lo mismo con cada punto nuevo (3, 4, 5 y 6) hasta volver al principio.", "We do the same with each new point (3, 4, 5 and 6) until we get back to the start."),
+        acts: [ptK(2), arcK(2), ptK(3), arcK(3), ptK(4), arcK(4), ptK(5), arcK(5)] });
+      var COLS = ["#f472b6", "#fb923c", "#facc15", "#4ade80", "#60a5fa", "#a78bfa"];
+      st.push({ text: T3("🌸 Pintem els pètals. Quina flor més bonica! Tots els arcs tenen el mateix radi que la circumferència.", "🌸 Pintamos los pétalos. ¡Qué flor más bonita! Todos los arcos tienen el mismo radio que la circunferencia.", "🌸 We colour the petals. What a lovely flower! Every arc has the same radius as the circle."),
+        acts: Pk.map(function (p, k) { return { t: "petal", a: O, b: p, r: Rr, col: COLS[k] }; }) });
+      return { steps: st, happy: true, center: O,
+        intro: T3("Amb el compàs també podem fer dibuixos. Fem una <b>flor de 6 pètals</b>!", "Con el compás también podemos hacer dibujos. ¡Hagamos una <b>flor de 6 pétalos</b>!", "We can also make pictures with a compass. Let's make a <b>6-petal flower</b>!") };
+    }
+    setup.plan = function (p) { return mode === "f" ? planFlower(p.f) : mode === "d" ? planCirc(p.d / 2, p.d) : planCirc(p.r, 0); };
+    Player(w, 16, 12, setup);
+  };
+
+  /* =====================================================
+     7. POSICIONS RELATIVES
+     ===================================================== */
+  var POS_L = {
+    ext: { n: ["Exterior", "Exterior", "Outside"], k: 0 },
+    tan: { n: ["Tangent", "Tangente", "Tangent"], k: 1 },
+    sec: { n: ["Secant", "Secante", "Secant"], k: 2 }
+  };
+  var POS_C = {
+    ext: { n: ["Exteriors", "Exteriores", "Separate"], k: 0 },
+    tanE: { n: ["Tangents exteriors", "Tangentes exteriores", "Touching outside"], k: 1 },
+    sec: { n: ["Secants", "Secantes", "Intersecting"], k: 2 },
+    tanI: { n: ["Tangents interiors", "Tangentes interiores", "Touching inside"], k: 1 },
+    int: { n: ["Interiors", "Interiores", "One inside the other"], k: 0 },
+    conc: { n: ["Concèntriques", "Concéntricas", "Concentric"], k: 0 }
+  };
+  function nPts(n) { return n + " " + (n === 1 ? T("punt en comú", "punto en común", "point in common") : T("punts en comú", "puntos en común", "points in common")); }
+  function redDot(g, p) { sv("circle", { cx: p.x, cy: p.y, r: 8, class: "pop", style: "fill:#dc2626;stroke:var(--paper);stroke-width:3" }, g); }
+  function lineCirc(Q, t, c, R) { var L = 30 * U; return segCirc(sub(Q, mul(t, L)), add(Q, mul(t, L)), c, R); }
+  function classLine(d, R) { return Math.abs(d - R) < .5 ? "tan" : d > R ? "ext" : "sec"; }
+  function classCirc(D, r1, r2) {
+    var e = .5;
+    if (Math.abs(D - (r1 + r2)) < e) return "tanE";
+    if (D > r1 + r2) return "ext";
+    if (D < e) return Math.abs(r1 - r2) < e ? "same" : "conc";
+    if (Math.abs(D - Math.abs(r1 - r2)) < e) return "tanI";
+    if (D < Math.abs(r1 - r2)) return "int";
+    return "sec";
+  }
+  function circPts(c1, r1, c2, r2, k) {
+    var u = unit(sub(c2, c1));
+    if (k === "tanE") return [add(c1, mul(u, r1))];
+    if (k === "tanI") return r1 >= r2 ? [add(c1, mul(u, r1))] : [add(c2, mul(u, -r2))];
+    if (k === "sec") return circCirc(c1, r1, c2, r2);
+    return [];
+  }
+
+  W["pos-line"] = function (w) {
+    var lay = layout(w), B = board(lay.wrap, 16, 10), svg = B.svg;
+    var O = P(7 * U, 5 * U), R = 3 * U, Q = P(7 * U, 1.2 * U), t = P(1, 0);
+    var gC = sv("g", {}, svg), gD = sv("g", {}, svg), gL = sv("g", {}, svg), gP = sv("g", {}, svg), gH = sv("g", {}, svg);
+    var disc = sv("circle", { style: "fill:var(--c-soft);stroke:var(--c);stroke-width:5" }, gC);
+    sv("circle", { cx: O.x, cy: O.y, r: 6, style: "fill:var(--ink)" }, gC);
+    sv("text", { x: O.x - 18, y: O.y + 26, class: "lab big" }, gC, "O");
+    var line = sv("line", { style: "stroke:var(--ink);stroke-width:5;stroke-linecap:round" }, gL);
+    var hit = sv("line", { class: "line-hit", style: "stroke:transparent;stroke-width:44" }, gL);
+    var knob = sv("g", { class: "drag-pt" }, gH);
+    sv("circle", { r: 20, style: "fill:#fff;stroke:var(--c);stroke-width:3" }, knob);
+    sv("text", { y: 8, "text-anchor": "middle", style: "font:700 22px Nunito,sans-serif;fill:var(--c)" }, knob, "⟳");
+    var pR = h("div", { class: "panel" }, lay.side), pB = h("div", { class: "panel" }, lay.side);
+    var rr = slider(h("div", { class: "sliders" }, pR), L3("radi", "radio", "radius"), 2, 4, 3, function () { R = rr() * U; snapT(); update(); });
+    function nrm() { return P(-t.y, t.x); }
+    function dist0() { return Math.abs(dot(sub(O, Q), nrm())); }
+    function snapT() {
+      var n = nrm(), s = dot(sub(Q, O), n), d = Math.abs(s);
+      if (Math.abs(d - R) < .3 * U) Q = add(Q, mul(n, (s >= 0 ? 1 : -1) * (R - d)));
+    }
+    function keep() { Q = P(clamp(Q.x, .6 * U, B.W - .6 * U), clamp(Q.y, .6 * U, B.H - .6 * U)); }
+    var off;
+    draggable(svg, hit, {
+      start: function (p) { off = sub(Q, p); },
+      move: function (p) { Q = add(p, off); keep(); snapT(); update(); }
+    });
+    draggable(svg, knob, { move: function (p) {
+      var v = sub(p, Q); if (len(v) < 20) return;
+      var a = Math.atan2(v.y, v.x), dg = a * 180 / PI, n15 = Math.round(dg / 15) * 15;
+      if (Math.abs(dg - n15) < 4) a = n15 * PI / 180;
+      t = dirv(a); snapT(); update();
+    } });
+    var tools = h("div", { class: "tools" }, w);
+    [["ext", 4.4], ["tan", 3], ["sec", 1.4]].forEach(function (k) {
+      btn(tools, L3(POS_L[k[0]].n[0], POS_L[k[0]].n[1], POS_L[k[0]].n[2]), "small ghost", function () { t = P(1, 0); R = rr() * U; Q = P(7 * U, O.y - (k[0] === "tan" ? R : k[0] === "ext" ? R + 1.3 * U : R * .45)); update(); });
+    });
+    function update() {
+      disc.setAttribute("cx", O.x); disc.setAttribute("cy", O.y); disc.setAttribute("r", R);
+      var a = sub(Q, mul(t, 30 * U)), b = add(Q, mul(t, 30 * U));
+      [line, hit].forEach(function (l) { l.setAttribute("x1", a.x); l.setAttribute("y1", a.y); l.setAttribute("x2", b.x); l.setAttribute("y2", b.y); });
+      // el botó de girar va sobre la recta, dins del taulell i lluny de la circumferència (per no tapar els punts)
+      var kp = null;
+      [6, 5, 4.2, 3.4, 2.6].some(function (sd) { return [1, -1].some(function (sg) {
+        var c = add(Q, mul(t, sd * U * sg));
+        if (c.x > 24 && c.x < B.W - 24 && c.y > 24 && c.y < B.H - 24 && dist(c, O) > R + 30) { kp = c; return true; }
+        return false;
+      }); });
+      if (!kp) kp = add(Q, mul(t, 3.2 * U));
+      knob.setAttribute("transform", "translate(" + kp.x.toFixed(1) + " " + kp.y.toFixed(1) + ")");
+      var d = dist0(), k = classLine(d, R), n = nrm(), F = sub(O, mul(n, dot(sub(O, Q), n)));
+      clear(gD); clear(gP);
+      if (d > 4) {
+        sv("line", { x1: O.x, y1: O.y, x2: F.x, y2: F.y, style: "stroke:#9333ea;stroke-width:3;stroke-dasharray:6 6" }, gD);
+        if (k === "tan") rightMark(gD, F, O, add(F, t), 16);
+      }
+      var pts = k === "tan" ? [F] : k === "sec" ? lineCirc(Q, t, O, R) : [];
+      pts.forEach(function (p) { redDot(gP, p); });
+      pB.innerHTML = '<h4>' + T("La recta és…", "La recta es…", "The line is…") + '</h4><span class="badge">' + TN(POS_L[k].n) + "</span><p style=\"margin:6px 0 0\"><b>" + nPts(pts.length) + "</b></p>" +
+        '<div class="meas" style="margin-top:6px"><span>' + T("Distància d'O a la recta", "Distancia de O a la recta", "Distance from O to the line") + "</span><b style=\"color:#9333ea\">" + cm1(d / U) + "</b><span>" + T("Radi", "Radio", "Radius") + "</span><b>" + cm1(R / U) + "</b></div>";
+    }
+    update(); onLang(update);
+  };
+
+  W["pos-circ"] = function (w) {
+    var lay = layout(w), B = board(lay.wrap, 16, 10), svg = B.svg;
+    var C = [P(5 * U, 5 * U), P(11 * U, 5 * U)], R = [3 * U, 2 * U], A = [-PI / 4, -PI / 4];
+    var COL = ["var(--c)", "#2563eb"], FILL = ["var(--c-soft)", "rgba(37,99,235,.1)"];
+    var gC = sv("g", {}, svg), gP = sv("g", {}, svg), gH = sv("g", {}, svg);
+    var cs = [0, 1].map(function (i) { return sv("circle", { style: "fill:" + FILL[i] + ";fill-opacity:.6;stroke:" + COL[i] + ";stroke-width:5" }, gC); });
+    var labs = [0, 1].map(function (i) { return sv("text", { "text-anchor": "middle", class: "lab" }, gC, ""); });
+    var hc = [0, 1].map(function (i) { return handle(gH, i ? "#2563eb" : "#ca8a04"); });
+    var hr = [0, 1].map(function (i) { var g = handle(gH, i ? "#93c5fd" : "#fde047"); return g; });
+    var pB = h("div", { class: "panel" }, lay.side);
+    function fit(i) { C[i] = P(clamp(C[i].x, .5 * U, B.W - .5 * U), clamp(C[i].y, .5 * U, B.H - .5 * U)); }
+    function snapC(i) {
+      var j = 1 - i, v = sub(C[i], C[j]), D = len(v), u = D > 1e-6 ? unit(v) : P(1, 0), tol = .3 * U;
+      [R[0] + R[1], Math.abs(R[0] - R[1])].forEach(function (tg) { if (tg > 1 && Math.abs(D - tg) < tol) { C[i] = add(C[j], mul(u, tg)); D = tg; } });
+      if (D < tol) C[i] = P(C[j].x, C[j].y);
+    }
+    [0, 1].forEach(function (i) {
+      var off;
+      draggable(svg, hc[i], {
+        start: function (p) { off = sub(C[i], p); },
+        move: function (p) { C[i] = add(p, off); fit(i); snapC(i); update(); }
+      });
+      draggable(svg, hr[i], { move: function (p) {
+        var v = sub(p, C[i]);
+        R[i] = clamp(Math.round(len(v) / U * 2) / 2, 1, 4.5) * U; A[i] = Math.atan2(v.y, v.x);
+        snapC(1); update();
+      } });
+    });
+    var tools = h("div", { class: "tools" }, w);
+    var PRE = { ext: [3, 2, 7], tanE: [3, 2, 5], sec: [3, 2, 3.5], tanI: [3.5, 1.5, 2], int: [3.5, 1.5, .8], conc: [3.5, 1.5, 0] };
+    Object.keys(PRE).forEach(function (k) {
+      btn(tools, L3(POS_C[k].n[0], POS_C[k].n[1], POS_C[k].n[2]), "small ghost", function () {
+        var p = PRE[k]; R = [p[0] * U, p[1] * U]; var cx = 8 - p[2] / 2;
+        C = [P(cx * U, 5 * U), P((cx + p[2]) * U, 5 * U)]; update();
+      });
+    });
+    function update() {
+      [0, 1].forEach(function (i) {
+        cs[i].setAttribute("cx", C[i].x); cs[i].setAttribute("cy", C[i].y); cs[i].setAttribute("r", R[i]);
+        hc[i].place(C[i]); hr[i].place(add(C[i], mul(dirv(A[i]), R[i])));
+        labs[i].textContent = "r = " + cm1(R[i] / U);
+        var lp = add(C[i], P(0, R[i] + 24));
+        if (lp.y > B.H - 6) lp = sub(C[i], P(0, R[i] + 12));
+        labs[i].setAttribute("x", lp.x); labs[i].setAttribute("y", lp.y);
+        labs[i].style.fill = i ? "#2563eb" : "#a16207";
+      });
+      var D = dist(C[0], C[1]), k = classCirc(D, R[0], R[1]);
+      clear(gP);
+      var pts = k === "same" ? [] : circPts(C[0], R[0], C[1], R[1], k);
+      pts.forEach(function (p) { redDot(gP, p); });
+      pB.innerHTML = '<h4>' + T("Les circumferències són…", "Las circunferencias son…", "The circles are…") + "</h4>" +
+        (k === "same" ? "<p>😮 " + T("Són la mateixa circumferència! Fes-ne una més gran.", "¡Son la misma circunferencia! Haz una más grande.", "They're the same circle! Make one of them bigger.") + "</p>"
+          : '<span class="badge">' + TN(POS_C[k].n) + '</span><p style="margin:6px 0 0"><b>' + nPts(pts.length) + "</b></p>") +
+        '<div class="meas" style="margin-top:6px"><span>' + T("Distància entre els centres", "Distancia entre los centros", "Distance between the centres") + "</span><b>" + cm1(D / U) + "</b></div>";
+    }
+    update(); onLang(update);
+  };
+
+  /* ---------- 7b. joc: quina posició és? ---------- */
+  W["pos-game"] = function (w) {
+    var lay = layout(w), B = board(lay.wrap, 12, 8), svg = B.svg, g = sv("g", {}, svg), gP = sv("g", {}, svg);
+    var q = h("div", { class: "game-q" }, lay.side), o = h("div", { class: "opts" }, lay.side), fb = h("div", { class: "feedback" }, lay.side), sc = h("div", { class: "stars" }, lay.side);
+    var tools = h("div", { class: "tools" }, w);
+    btn(tools, "▶ " + L3("Un altre", "Otro", "Another one"), "", next);
+    var bHint = btn(tools, "💡 " + L3("Pista: marca els punts en comú", "Pista: marca los puntos en común", "Hint: show the points in common"), "ghost", function () { showPts(); });
+    var cur, ok = 0, tot = 0, done = false, prev = "";
+    function gen() {
+      var M = P(6 * U, 4 * U);
+      if (Math.random() < .4) {
+        var k; do { k = pick(Object.keys(POS_L)); } while (k === prev); prev = k;
+        var R = rnd(2, 2.6) * U, d = k === "tan" ? R : k === "ext" ? R + rnd(.5, .8) * U : R * rnd(0, .65);
+        var a = rnd(-PI, PI), n = dirv(a), t = P(-n.y, n.x), Q = add(M, mul(n, d));
+        return { type: "line", k: k, O: M, R: R, Q: Q, t: t, pts: k === "tan" ? [Q] : k === "sec" ? lineCirc(Q, t, M, R) : [] };
+      }
+      var kk; do { kk = pick(Object.keys(POS_C)); } while (kk === prev); prev = kk;
+      var r1, r2, D;
+      if (kk === "ext" || kk === "tanE" || kk === "sec") {
+        r1 = rnd(1.5, 2.2) * U; r2 = rnd(1, 1.7) * U;
+        D = kk === "ext" ? r1 + r2 + rnd(.6, 1.2) * U : kk === "tanE" ? r1 + r2 : rnd(Math.abs(r1 - r2) + .7 * U, r1 + r2 - .7 * U);
+      } else {
+        r1 = rnd(2.6, 3.1) * U; r2 = rnd(1, 1.6) * U;
+        D = kk === "tanI" ? r1 - r2 : kk === "int" ? rnd(.4, r1 - r2 - .5 * U) : 0;
+      }
+      var b = rnd(-.45, .45) + (Math.random() < .5 ? PI : 0), u = dirv(b);
+      var c1 = kk === "ext" || kk === "tanE" || kk === "sec" ? sub(M, mul(u, D / 2)) : sub(M, mul(u, D * .3)), c2 = add(c1, mul(u, D));
+      return { type: "circ", k: kk, c1: c1, r1: r1, c2: c2, r2: r2, pts: circPts(c1, r1, c2, r2, kk) };
+    }
+    function showPts() {
+      clear(gP);
+      cur.pts.forEach(function (p) { redDot(gP, p); });
+      if (!cur.pts.length) sv("text", { x: B.W / 2, y: B.H - 14, "text-anchor": "middle", class: "lab" }, gP, T("Cap punt en comú!", "¡Ningún punto en común!", "No points in common!"));
+    }
+    function draw() {
+      clear(g); clear(gP);
+      if (cur.type === "line") {
+        sv("circle", { cx: cur.O.x, cy: cur.O.y, r: cur.R, style: "fill:var(--c-soft);stroke:var(--c);stroke-width:5" }, g);
+        var a = sub(cur.Q, mul(cur.t, 30 * U)), b = add(cur.Q, mul(cur.t, 30 * U));
+        sv("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, style: "stroke:var(--ink);stroke-width:5;stroke-linecap:round" }, g);
+      } else {
+        sv("circle", { cx: cur.c1.x, cy: cur.c1.y, r: cur.r1, style: "fill:var(--c-soft);fill-opacity:.6;stroke:var(--c);stroke-width:5" }, g);
+        sv("circle", { cx: cur.c2.x, cy: cur.c2.y, r: cur.r2, style: "fill:rgba(37,99,235,.1);stroke:#2563eb;stroke-width:5" }, g);
+        if (cur.k === "conc" || cur.k === "int") sv("circle", { cx: cur.c1.x, cy: cur.c1.y, r: 5, style: "fill:var(--c)" }, g);
+        if (cur.k === "conc" || cur.k === "int") sv("circle", { cx: cur.c2.x, cy: cur.c2.y, r: 4, style: "fill:#2563eb" }, g);
+      }
+    }
+    function next() {
+      cur = gen(); done = false; fb.textContent = ""; fb.className = "feedback";
+      var N = cur.type === "line" ? POS_L : POS_C;
+      q.innerHTML = cur.type === "line" ? L3("La recta i la circumferència són…", "La recta y la circunferencia son…", "The line and the circle are…") : L3("Les dues circumferències són…", "Las dos circunferencias son…", "The two circles are…");
+      clear(o);
+      Object.keys(N).forEach(function (x) {
+        var b = h("button", { type: "button", class: "opt" }, o, L3(N[x].n[0], N[x].n[1], N[x].n[2]));
+        b.dataset.k = x;
+        b.addEventListener("click", function () {
+          if (done) return;
+          done = true; tot++;
+          var good = x === cur.k;
+          o.querySelectorAll(".opt").forEach(function (y) { if (y.dataset.k === cur.k) y.classList.add("good"); else if (y === b) y.classList.add("badx"); });
+          if (good) { ok++; party(); }
+          showPts();
+          fb.className = "feedback " + (good ? "ok" : "ko");
+          fb.innerHTML = good ? "🎉 " + L3("Molt bé!", "¡Muy bien!", "Well done!") : "🤔 " + L3("Gairebé! Compta els punts rojos.", "¡Casi! Cuenta los puntos rojos.", "Nearly! Count the red dots.");
+          sc.textContent = "⭐ " + ok + " / " + tot;
+        });
+      });
+      draw();
+    }
+    next(); onLang(function () { if (gP.firstChild) showPts(); });
+  };
+
+  /* =====================================================
      Idioma, tema i muntatge
      ===================================================== */
   var ICON = {
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
     sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
   };
-  var TITLES = { va: "Geometria · 5é de Primària · FentMates", es: "Geometría · 5º de Primaria · FentMates", en: "Geometry · 5th Primary · FentMates" };
+  var TITLES = { va: "Les figures geomètriques · 5é de Primària · FentMates", es: "Las figuras geométricas · 5º de Primaria · FentMates", en: "Geometric shapes · 5th Primary · FentMates" };
   function curTheme() { var t = root.getAttribute("data-theme"); return t || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
   function setLang(l) {
     if (LANGS.indexOf(l) < 0) return;
