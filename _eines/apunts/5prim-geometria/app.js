@@ -258,10 +258,10 @@
 
   /* transportador: centre a l'origen, base sobre l'eix x i semicercle cap amunt; dues escales (0° a la dreta i 0° a l'esquerra) */
   var PR = 3.6 * U;
-  function Prot(parent) {
+  function Prot(parent, interactive) {
     var g = sv("g", { class: "prot" }, parent), R = PR;
-    this.g = g;
-    sv("path", { d: "M" + (-R - 10) + " 0A" + (R + 10) + " " + (R + 10) + " 0 0 1 " + (R + 10) + " 0Z", style: "fill:#bbf7d0;fill-opacity:.7;stroke:#16a34a;stroke-width:2.5" }, g);
+    this.g = g; this.x = 0; this.y = 0; this.ang = 0;
+    this.body = sv("path", { class: interactive ? "ruler-body" : "", d: "M" + (-R - 10) + " 0A" + (R + 10) + " " + (R + 10) + " 0 0 1 " + (R + 10) + " 0Z", style: "fill:#bbf7d0;fill-opacity:.7;stroke:#16a34a;stroke-width:2.5" }, g);
     var d = "";
     for (var k = 0; k <= 180; k += 5) {
       var a = k * PI / 180, l = k % 10 === 0 ? 15 : 8, c = Math.cos(a), s = -Math.sin(a);
@@ -273,8 +273,17 @@
       sv("text", { x: ((R - 28) * Math.cos(b)).toFixed(1), y: (-(R - 28) * Math.sin(b) + 5).toFixed(1), "text-anchor": "middle", style: "font:700 13px Fredoka,sans-serif;fill:#14532d" }, g, String(t));
       sv("text", { x: ((R - 48) * Math.cos(b)).toFixed(1), y: (-(R - 48) * Math.sin(b) + 4).toFixed(1), "text-anchor": "middle", style: "font:600 11px Fredoka,sans-serif;fill:#15803d;opacity:.75" }, g, String(180 - t));
     }
+    if (interactive) {
+      this.kp = P((R + 40) * Math.cos(PI / 6), -(R + 40) * Math.sin(PI / 6));
+      this.knob = sv("g", { class: "drag-pt" }, g);
+      sv("circle", { cx: this.kp.x, cy: this.kp.y, r: 20, style: "fill:#fff;stroke:#16a34a;stroke-width:3" }, this.knob);
+      sv("text", { x: this.kp.x, y: this.kp.y + 8, "text-anchor": "middle", style: "font:700 22px Nunito,sans-serif;fill:#15803d" }, this.knob, "⟳");
+    }
   }
-  Prot.prototype.set = function (x, y) { this.x = x; this.y = y; this.g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")"); };
+  Prot.prototype.set = function (x, y, ang) {
+    this.x = x; this.y = y; this.ang = ang || 0;
+    this.g.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (this.ang * 180 / PI).toFixed(2) + ")");
+  };
   Prot.prototype.show = Ruler.prototype.show;
 
   var LEG = 240;
@@ -566,8 +575,8 @@
     var lay = layout(w), B = board(lay.wrap, 18, 11), svg = B.svg;
     var gDraw = sv("g", {}, svg), gTmp = sv("g", {}, svg), gTools = sv("g", {}, svg), gInfo = sv("g", {}, svg);
     var items = [], mode = "pen", color = INK[0];
-    var ruler = new Ruler(gTools, 15, true), sq = new SetSq(gTools, true), comp = new Compass(gTools, true);
-    ruler.set(40, 330, 0); comp.set(P(470, 190), 120, 0); sq.set(560, 400, 0);
+    var ruler = new Ruler(gTools, 15, true), sq = new SetSq(gTools, true), prot = new Prot(gTools, true), comp = new Compass(gTools, true);
+    ruler.set(40, 330, 0); comp.set(P(470, 190), 120, 0); sq.set(560, 400, 0); prot.set(200, 290, 0); prot.show(false);
     var kind = w.getAttribute("data-tasks");
     sq.show(kind === "quad");
     var info = sv("g", { style: "display:none" }, gInfo), infoT;
@@ -715,7 +724,9 @@
         end: hideInfo
       });
     }
-    rigid(ruler, ruler.body); rigid(sq, sq.body);
+    prot.reach = PR;
+    rigid(ruler, ruler.body); rigid(sq, sq.body); rigid(prot, prot.body);
+    knobRot(prot, prot.knob, prot.kp, P(0, 0));
     knobRot(ruler, ruler.knob, P(ruler.L + 46, 29), P(0, 0));
     knobRot(ruler, ruler.knob2, P(-46, 29), P(ruler.L, 0));
     knobRot(sq, sq.knob, sq.kp, P(0, 0));
@@ -771,6 +782,8 @@
     var bPt = btn(tools, "📍 " + L3("Punt", "Punto", "Point"), "small ghost", function () { setMode("pt"); });
     function setMode(m) { mode = m; bPen.classList.toggle("on", m === "pen"); bPt.classList.toggle("on", m === "pt"); }
     var bR = btn(tools, "📏 " + L3("Regle", "Regla", "Ruler"), "small ghost on", function () { var on = ruler.g.style.display === "none"; ruler.show(on); bR.classList.toggle("on", on); });
+    var bP = kind === "tri" ? btn(tools, "◠ " + L3("Transportador", "Transportador", "Protractor"), "small ghost", function () { setProt(prot.g.style.display === "none"); }) : null;
+    function setProt(on) { prot.show(on); if (bP) bP.classList.toggle("on", on); }
     var bS = btn(tools, "📐 " + L3("Escaire", "Escuadra", "Set square"), "small ghost" + (kind === "quad" ? " on" : ""), function () { var on = sq.g.style.display === "none"; sq.show(on); bS.classList.toggle("on", on); });
     var bC = btn(tools, "🧭 " + L3("Compàs", "Compás", "Compass"), "small ghost on", function () { var on = comp.g.style.display === "none"; comp.show(on); bC.classList.toggle("on", on); });
     INK.forEach(function (c, i) {
@@ -783,10 +796,42 @@
 
     // tasques
     var task = h("div", { class: "panel task" }, lay.side);
-    if (kind === "tri") task.innerHTML = "<h4>🎯 " + L3("Repte", "Reto", "Challenge") + "</h4>" + L3(
-      "<p>Construeix un triangle de costats <b>6 cm</b>, <b>5 cm</b> i <b>4 cm</b>.</p><ol><li>Amb el regle, dibuixa el segment AB de 6 cm.</li><li>Obri el compàs 5 cm, punxa en A i fes un arc.</li><li>Obri el compàs 4 cm, punxa en B i fes un altre arc.</li><li>Amb 📍, marca el punt C on es tallen.</li><li>Uneix C amb A i amb B.</li></ol>",
-      "<p>Construye un triángulo de lados <b>6 cm</b>, <b>5 cm</b> y <b>4 cm</b>.</p><ol><li>Con la regla, dibuja el segmento AB de 6 cm.</li><li>Abre el compás 5 cm, pincha en A y haz un arco.</li><li>Abre el compás 4 cm, pincha en B y haz otro arco.</li><li>Con 📍, marca el punto C donde se cortan.</li><li>Une C con A y con B.</li></ol>",
-      "<p>Build a triangle with sides <b>6 cm</b>, <b>5 cm</b> and <b>4 cm</b>.</p><ol><li>With the ruler, draw segment AB, 6 cm long.</li><li>Open the compass to 5 cm, put the needle on A and draw an arc.</li><li>Open it to 4 cm, put the needle on B and draw another arc.</li><li>With 📍, mark point C where they cross.</li><li>Join C to A and to B.</li></ol>");
+    /* reptes de triangles: 3 costats, 2 costats i l'angle, 1 costat i 2 angles (amb mides noves cada vegada) */
+    function triTasks(box) {
+      var tk = "sss", KS = [["sss", L3("3 costats", "3 lados", "3 sides")], ["sas", L3("2 costats i 1 angle", "2 lados y 1 ángulo", "2 sides, 1 angle")], ["asa", L3("1 costat i 2 angles", "1 lado y 2 ángulos", "1 side, 2 angles")]];
+      h("h4", {}, box, "🎯 " + L3("Tria un repte", "Elige un reto", "Choose a challenge"));
+      var seg = h("div", { class: "seg-ctl", style: "flex-wrap:wrap;margin-bottom:8px" }, box);
+      var bs = KS.map(function (k) { var b = h("button", { type: "button" }, seg, k[1]); b.addEventListener("click", function () { tk = k[0]; gen(); }); return b; });
+      var body = h("div", {}, box);
+      btn(box, "🎲 " + L3("Un altre repte", "Otro reto", "Another challenge"), "small ghost", gen);
+      var first = true;
+      function gen() {
+        bs.forEach(function (b, i) { b.classList.toggle("on", KS[i][0] === tk); });
+        var a, b, c, A, Bg, x;
+        if (tk === "sss") {
+          if (first) { a = 4; b = 5; c = 6; } else do { c = rint(5, 8); b = rint(3, 7); a = rint(3, 7); } while (a + b <= c + 1 || b + c <= a || a + c <= b);
+          x = L3("<p>Construeix un triangle de costats <b>" + c + " cm</b>, <b>" + b + " cm</b> i <b>" + a + " cm</b>.</p><ol><li>Amb el regle, dibuixa el segment AB de " + c + " cm.</li><li>Obri el compàs " + b + " cm, punxa en A i fes un arc.</li><li>Obri el compàs " + a + " cm, punxa en B i fes un altre arc.</li><li>Amb 📍, marca el punt C on es tallen.</li><li>Uneix C amb A i amb B.</li></ol>",
+            "<p>Construye un triángulo de lados <b>" + c + " cm</b>, <b>" + b + " cm</b> y <b>" + a + " cm</b>.</p><ol><li>Con la regla, dibuja el segmento AB de " + c + " cm.</li><li>Abre el compás " + b + " cm, pincha en A y haz un arco.</li><li>Abre el compás " + a + " cm, pincha en B y haz otro arco.</li><li>Con 📍, marca el punto C donde se cortan.</li><li>Une C con A y con B.</li></ol>",
+            "<p>Build a triangle with sides <b>" + c + " cm</b>, <b>" + b + " cm</b> and <b>" + a + " cm</b>.</p><ol><li>With the ruler, draw segment AB, " + c + " cm long.</li><li>Open the compass to " + b + " cm, put the needle on A and draw an arc.</li><li>Open it to " + a + " cm, put the needle on B and draw another arc.</li><li>With 📍, mark point C where they cross.</li><li>Join C to A and to B.</li></ol>");
+        } else if (tk === "sas") {
+          c = rint(5, 8); b = rint(3, 6); A = 5 * rint(6, 24);
+          x = L3("<p>Construeix un triangle amb <b>AB = " + c + " cm</b>, <b>AC = " + b + " cm</b> i l'angle <b>Â = " + A + "°</b>.</p><ol><li>Amb el regle, dibuixa AB de " + c + " cm.</li><li>Posa el transportador amb el centre en A i el 0° damunt d'AB. Amb 📍, marca un punt als " + A + "°.</li><li>Amb el regle, traça una línia des d'A que passe pel punt i mesura " + b + " cm: és el punt C.</li><li>Uneix C amb B.</li></ol>",
+            "<p>Construye un triángulo con <b>AB = " + c + " cm</b>, <b>AC = " + b + " cm</b> y el ángulo <b>Â = " + A + "°</b>.</p><ol><li>Con la regla, dibuja AB de " + c + " cm.</li><li>Pon el transportador con el centro en A y el 0° encima de AB. Con 📍, marca un punto en los " + A + "°.</li><li>Con la regla, traza una línea desde A que pase por el punto y mide " + b + " cm: es el punto C.</li><li>Une C con B.</li></ol>",
+            "<p>Build a triangle with <b>AB = " + c + " cm</b>, <b>AC = " + b + " cm</b> and angle <b>Â = " + A + "°</b>.</p><ol><li>With the ruler, draw AB, " + c + " cm long.</li><li>Put the protractor's centre on A with 0° along AB. With 📍, mark a point at " + A + "°.</li><li>With the ruler, draw a line from A through the point and measure " + b + " cm: that's point C.</li><li>Join C to B.</li></ol>");
+        } else {
+          do { c = rint(5, 8); A = 5 * rint(6, 15); Bg = 5 * rint(6, 15); var ra = A * PI / 180, rb = Bg * PI / 180; } while (c * Math.sin(ra) * Math.sin(rb) / Math.sin(ra + rb) > 6.5);
+          var C3 = 180 - A - Bg;
+          x = L3("<p>Construeix un triangle amb <b>AB = " + c + " cm</b> i els angles <b>Â = " + A + "°</b> i <b>B̂ = " + Bg + "°</b>.</p><ol><li>Amb el regle, dibuixa AB de " + c + " cm.</li><li>Transportador en A (0° damunt d'AB): marca " + A + "° amb 📍 i traça una línia des d'A.</li><li>Transportador en B (0° damunt de BA: llig l'altra escala): marca " + Bg + "° i traça una línia des de B.</li><li>On es tallen les línies, marca C amb 📍.</li></ol><p>💡 Mesura Ĉ: ha de fer " + C3 + "°!</p>",
+            "<p>Construye un triángulo con <b>AB = " + c + " cm</b> y los ángulos <b>Â = " + A + "°</b> y <b>B̂ = " + Bg + "°</b>.</p><ol><li>Con la regla, dibuja AB de " + c + " cm.</li><li>Transportador en A (0° encima de AB): marca " + A + "° con 📍 y traza una línea desde A.</li><li>Transportador en B (0° encima de BA: lee la otra escala): marca " + Bg + "° y traza una línea desde B.</li><li>Donde se cortan las líneas, marca C con 📍.</li></ol><p>💡 Mide Ĉ: ¡tiene que medir " + C3 + "°!</p>",
+            "<p>Build a triangle with <b>AB = " + c + " cm</b> and angles <b>Â = " + A + "°</b> and <b>B̂ = " + Bg + "°</b>.</p><ol><li>With the ruler, draw AB, " + c + " cm long.</li><li>Protractor on A (0° along AB): mark " + A + "° with 📍 and draw a line from A.</li><li>Protractor on B (0° along BA: read the other scale): mark " + Bg + "° and draw a line from B.</li><li>Where the lines cross, mark C with 📍.</li></ol><p>💡 Measure Ĉ: it should be " + C3 + "°!</p>");
+        }
+        first = false;
+        body.innerHTML = x;
+        setProt(tk !== "sss");
+      }
+      gen();
+    }
+    if (kind === "tri") triTasks(task);
     else task.innerHTML = "<h4>🎯 " + L3("Repte", "Reto", "Challenge") + "</h4>" + L3(
       "<p>Construeix un <b>quadrat de 5 cm</b> de costat. Després, un <b>rectangle de 7 cm × 4 cm</b>.</p><ol><li>Amb el regle, dibuixa la base AB.</li><li>Posa l'escaire damunt de la base amb l'angle recte en A i traça la perpendicular.</li><li>Amb el compàs, marca D a la perpendicular.</li><li>Busca C amb dos arcs (des de B i des de D) i uneix-lo.</li></ol>",
       "<p>Construye un <b>cuadrado de 5 cm</b> de lado. Después, un <b>rectángulo de 7 cm × 4 cm</b>.</p><ol><li>Con la regla, dibuja la base AB.</li><li>Pon la escuadra sobre la base con el ángulo recto en A y traza la perpendicular.</li><li>Con el compás, marca D en la perpendicular.</li><li>Busca C con dos arcos (desde B y desde D) y únelo.</li></ol>",
