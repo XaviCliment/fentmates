@@ -1746,7 +1746,7 @@
     var defs = sv("defs", {}, svg), mk = sv("marker", { id: "arrowT", viewBox: "0 0 10 10", refX: 6, refY: 5, markerWidth: 4, markerHeight: 4, orient: "auto-start-reverse" }, defs);
     sv("path", { d: "M0 0L10 5L0 10z", style: "fill:#f59e0b" }, mk);
     var gL = sv("g", {}, svg), gO = sv("g", {}, svg), gI = sv("g", {}, svg), gV = sv("g", {}, svg), gH = sv("g", {}, svg);
-    var sh = "casa", A = P(2, 8), v = P(6, -3);
+    var sh = "casa", A = P(2, 8), v = P(7, 0);
     var polyO = sv("polygon", { class: "drag-pt", style: "fill:#bbf7d0;stroke:#16a34a;stroke-width:4;stroke-linejoin:round;fill-opacity:.9" }, gO);
     var polyI = sv("polygon", { style: "fill:#86efac;stroke:#15803d;stroke-width:4;stroke-linejoin:round" }, gI);
     var arrow = sv("line", { style: "stroke:#f59e0b;stroke-width:7;stroke-linecap:round", "marker-end": "url(#arrowT)" }, gV);
@@ -1758,7 +1758,7 @@
       start: function (p) { off = sub(A, P(p.x / U, p.y / U)); },
       move: function (p) { var n = P(Math.round(p.x / U + off.x), Math.round(p.y / U + off.y)); if (fits(n) && fits(add(n, v))) { A = n; update(); } }
     });
-    draggable(svg, tip, { move: function (p) { var nv = sub(P(Math.round(p.x / U), Math.round(p.y / U)), A); if (fits(add(A, nv))) { v = nv; update(); } } });
+    draggable(svg, tip, { move: function (p) { var g = sub(P(Math.round(p.x / U), Math.round(p.y / U)), A), nv = Math.abs(g.x) >= Math.abs(g.y) ? P(g.x, 0) : P(0, g.y); if (fits(add(A, nv))) { v = nv; update(); } } });
     function update() {
       var shp = TSHAPES[sh], o = shp.map(function (p) { return P((A.x + p.x) * U, (A.y + p.y) * U); }), im = shp.map(function (p) { return P((A.x + v.x + p.x) * U, (A.y + v.y + p.y) * U); });
       polyO.setAttribute("points", ptsAttr(o)); polyI.setAttribute("points", ptsAttr(im));
@@ -1775,7 +1775,7 @@
     }
     var tools = h("div", { class: "tools" }, w);
     [["casa", "🏠"], ["ela", "L"], ["peix", "🐟"], ["tri", "🔺"]].forEach(function (s) {
-      btn(tools, s[1], "small ghost", function () { sh = s[0]; A = P(2, 8); v = P(6, -3); if (!fits(A)) A = P(2, 7); update(); });
+      btn(tools, s[1], "small ghost", function () { sh = s[0]; A = P(2, 8); v = P(7, 0); if (!fits(A)) A = P(2, 7); update(); });
     });
     update(); onLang(update);
   };
@@ -1815,7 +1815,7 @@
     function newGame() {
       sh = pick(Object.keys(TSHAPES));
       for (var i = 0; i < 500; i++) {
-        A = P(rint(0, 16), rint(0, 10)); tgt = P(rint(-7, 7), rint(-5, 5));
+        A = P(rint(0, 16), rint(0, 10)); tgt = Math.random() < .5 ? P(rint(-9, 9), 0) : P(0, rint(-6, 6));
         if (fits(A) && fits(add(A, tgt)) && (tgt.x || tgt.y) && Math.abs(tgt.x) + Math.abs(tgt.y) >= 3) break;
       }
       M = P(A.x, A.y); done = false; polyT.style.display = "none"; fb.textContent = ""; fb.className = "feedback";
@@ -2110,35 +2110,10 @@
     tan: { n: ["Tangent", "Tangente", "Tangent"], k: 1 },
     sec: { n: ["Secant", "Secante", "Secant"], k: 2 }
   };
-  var POS_C = {
-    ext: { n: ["Exteriors", "Exteriores", "Separate"], k: 0 },
-    tanE: { n: ["Tangents exteriors", "Tangentes exteriores", "Touching outside"], k: 1 },
-    sec: { n: ["Secants", "Secantes", "Intersecting"], k: 2 },
-    tanI: { n: ["Tangents interiors", "Tangentes interiores", "Touching inside"], k: 1 },
-    int: { n: ["Interiors", "Interiores", "One inside the other"], k: 0 },
-    conc: { n: ["Concèntriques", "Concéntricas", "Concentric"], k: 0 }
-  };
   function nPts(n) { return n + " " + (n === 1 ? T("punt en comú", "punto en común", "point in common") : T("punts en comú", "puntos en común", "points in common")); }
   function redDot(g, p) { sv("circle", { cx: p.x, cy: p.y, r: 8, class: "pop", style: "fill:#dc2626;stroke:var(--paper);stroke-width:3" }, g); }
   function lineCirc(Q, t, c, R) { var L = 30 * U; return segCirc(sub(Q, mul(t, L)), add(Q, mul(t, L)), c, R); }
   function classLine(d, R) { return Math.abs(d - R) < .5 ? "tan" : d > R ? "ext" : "sec"; }
-  function classCirc(D, r1, r2) {
-    var e = .5;
-    if (Math.abs(D - (r1 + r2)) < e) return "tanE";
-    if (D > r1 + r2) return "ext";
-    if (D < e) return Math.abs(r1 - r2) < e ? "same" : "conc";
-    if (Math.abs(D - Math.abs(r1 - r2)) < e) return "tanI";
-    if (D < Math.abs(r1 - r2)) return "int";
-    return "sec";
-  }
-  function circPts(c1, r1, c2, r2, k) {
-    var u = unit(sub(c2, c1));
-    if (k === "tanE") return [add(c1, mul(u, r1))];
-    if (k === "tanI") return r1 >= r2 ? [add(c1, mul(u, r1))] : [add(c2, mul(u, -r2))];
-    if (k === "sec") return circCirc(c1, r1, c2, r2);
-    return [];
-  }
-
   W["pos-line"] = function (w) {
     var lay = layout(w), B = board(lay.wrap, 16, 10), svg = B.svg;
     var O = P(7 * U, 5 * U), R = 3 * U, Q = P(7 * U, 1.2 * U), t = P(1, 0);
@@ -2203,67 +2178,6 @@
     update(); onLang(update);
   };
 
-  W["pos-circ"] = function (w) {
-    var lay = layout(w), B = board(lay.wrap, 16, 10), svg = B.svg;
-    var C = [P(5 * U, 5 * U), P(11 * U, 5 * U)], R = [3 * U, 2 * U], A = [-PI / 4, -PI / 4];
-    var COL = ["var(--c)", "#2563eb"], FILL = ["var(--c-soft)", "rgba(37,99,235,.1)"];
-    var gC = sv("g", {}, svg), gP = sv("g", {}, svg), gH = sv("g", {}, svg);
-    var cs = [0, 1].map(function (i) { return sv("circle", { style: "fill:" + FILL[i] + ";fill-opacity:.6;stroke:" + COL[i] + ";stroke-width:5" }, gC); });
-    var labs = [0, 1].map(function (i) { return sv("text", { "text-anchor": "middle", class: "lab" }, gC, ""); });
-    var hc = [0, 1].map(function (i) { return handle(gH, i ? "#2563eb" : "#ca8a04"); });
-    var hr = [0, 1].map(function (i) { var g = handle(gH, i ? "#93c5fd" : "#fde047"); return g; });
-    var pB = h("div", { class: "panel" }, lay.side);
-    function fit(i) { C[i] = P(clamp(C[i].x, .5 * U, B.W - .5 * U), clamp(C[i].y, .5 * U, B.H - .5 * U)); }
-    var magnet = false;  // 🧲 imant: quan està encés, les circumferències s'enganxen en ser tangents o concèntriques
-    function snapC(i) {
-      if (!magnet) return;
-      var j = 1 - i, v = sub(C[i], C[j]), D = len(v), u = D > 1e-6 ? unit(v) : P(1, 0), tol = .3 * U;
-      [R[0] + R[1], Math.abs(R[0] - R[1])].forEach(function (tg) { if (tg > 1 && Math.abs(D - tg) < tol) { C[i] = add(C[j], mul(u, tg)); D = tg; } });
-      if (D < tol) C[i] = P(C[j].x, C[j].y);
-    }
-    [0, 1].forEach(function (i) {
-      var off;
-      draggable(svg, hc[i], {
-        start: function (p) { off = sub(C[i], p); },
-        move: function (p) { C[i] = add(p, off); fit(i); snapC(i); update(); }
-      });
-      draggable(svg, hr[i], { move: function (p) {
-        var v = sub(p, C[i]);
-        R[i] = clamp(Math.round(len(v) / U * 2) / 2, 1, 4.5) * U; A[i] = Math.atan2(v.y, v.x);
-        snapC(1); update();
-      } });
-    });
-    var tools = h("div", { class: "tools" }, w);
-    var PRE = { ext: [3, 2, 7], tanE: [3, 2, 5], sec: [3, 2, 3.5], tanI: [3.5, 1.5, 2], int: [3.5, 1.5, .8], conc: [3.5, 1.5, 0] };
-    Object.keys(PRE).forEach(function (k) {
-      btn(tools, L3(POS_C[k].n[0], POS_C[k].n[1], POS_C[k].n[2]), "small ghost", function () {
-        var p = PRE[k]; R = [p[0] * U, p[1] * U]; var cx = 8 - p[2] / 2;
-        C = [P(cx * U, 5 * U), P((cx + p[2]) * U, 5 * U)]; update();
-      });
-    });
-    var bM = btn(tools, "🧲 " + L3("Imant", "Imán", "Snap"), "small ghost", function () { magnet = !magnet; bM.classList.toggle("on", magnet); snapC(1); update(); });
-    function update() {
-      [0, 1].forEach(function (i) {
-        cs[i].setAttribute("cx", C[i].x); cs[i].setAttribute("cy", C[i].y); cs[i].setAttribute("r", R[i]);
-        hc[i].place(C[i]); hr[i].place(add(C[i], mul(dirv(A[i]), R[i])));
-        labs[i].textContent = "r = " + cm1(R[i] / U);
-        var lp = add(C[i], P(0, R[i] + 24));
-        if (lp.y > B.H - 6) lp = sub(C[i], P(0, R[i] + 12));
-        labs[i].setAttribute("x", lp.x); labs[i].setAttribute("y", lp.y);
-        labs[i].style.fill = i ? "#2563eb" : "#a16207";
-      });
-      var D = dist(C[0], C[1]), k = classCirc(D, R[0], R[1]);
-      clear(gP);
-      var pts = k === "same" ? [] : circPts(C[0], R[0], C[1], R[1], k);
-      pts.forEach(function (p) { redDot(gP, p); });
-      pB.innerHTML = '<h4>' + T("Les circumferències són…", "Las circunferencias son…", "The circles are…") + "</h4>" +
-        (k === "same" ? "<p>😮 " + T("Són la mateixa circumferència! Fes-ne una més gran.", "¡Son la misma circunferencia! Haz una más grande.", "They're the same circle! Make one of them bigger.") + "</p>"
-          : '<span class="badge">' + TN(POS_C[k].n) + '</span><p style="margin:6px 0 0"><b>' + nPts(pts.length) + "</b></p>") +
-        '<div class="meas" style="margin-top:6px"><span>' + T("Distància entre els centres", "Distancia entre los centros", "Distance between the centres") + "</span><b>" + cm1(D / U) + "</b></div>";
-    }
-    update(); onLang(update);
-  };
-
   /* ---------- 7b. joc: quina posició és? ---------- */
   W["pos-game"] = function (w) {
     var lay = layout(w), B = board(lay.wrap, 12, 8), svg = B.svg, g = sv("g", {}, svg), gP = sv("g", {}, svg);
@@ -2274,24 +2188,10 @@
     var cur, ok = 0, tot = 0, done = false, prev = "";
     function gen() {
       var M = P(6 * U, 4 * U);
-      if (Math.random() < .4) {
-        var k; do { k = pick(Object.keys(POS_L)); } while (k === prev); prev = k;
-        var R = rnd(2, 2.6) * U, d = k === "tan" ? R : k === "ext" ? R + rnd(.5, .8) * U : R * rnd(0, .65);
-        var a = rnd(-PI, PI), n = dirv(a), t = P(-n.y, n.x), Q = add(M, mul(n, d));
-        return { type: "line", k: k, O: M, R: R, Q: Q, t: t, pts: k === "tan" ? [Q] : k === "sec" ? lineCirc(Q, t, M, R) : [] };
-      }
-      var kk; do { kk = pick(Object.keys(POS_C)); } while (kk === prev); prev = kk;
-      var r1, r2, D;
-      if (kk === "ext" || kk === "tanE" || kk === "sec") {
-        r1 = rnd(1.5, 2.2) * U; r2 = rnd(1, 1.7) * U;
-        D = kk === "ext" ? r1 + r2 + rnd(.6, 1.2) * U : kk === "tanE" ? r1 + r2 : rnd(Math.abs(r1 - r2) + .7 * U, r1 + r2 - .7 * U);
-      } else {
-        r1 = rnd(2.6, 3.1) * U; r2 = rnd(1, 1.6) * U;
-        D = kk === "tanI" ? r1 - r2 : kk === "int" ? rnd(.4, r1 - r2 - .5 * U) : 0;
-      }
-      var b = rnd(-.45, .45) + (Math.random() < .5 ? PI : 0), u = dirv(b);
-      var c1 = kk === "ext" || kk === "tanE" || kk === "sec" ? sub(M, mul(u, D / 2)) : sub(M, mul(u, D * .3)), c2 = add(c1, mul(u, D));
-      return { type: "circ", k: kk, c1: c1, r1: r1, c2: c2, r2: r2, pts: circPts(c1, r1, c2, r2, kk) };
+      var k; do { k = pick(Object.keys(POS_L)); } while (k === prev); prev = k;
+      var R = rnd(2, 2.6) * U, d = k === "tan" ? R : k === "ext" ? R + rnd(.5, .8) * U : R * rnd(0, .65);
+      var a = rnd(-PI, PI), n = dirv(a), t = P(-n.y, n.x), Q = add(M, mul(n, d));
+      return { type: "line", k: k, O: M, R: R, Q: Q, t: t, pts: k === "tan" ? [Q] : k === "sec" ? lineCirc(Q, t, M, R) : [] };
     }
     function showPts() {
       clear(gP);
@@ -2300,21 +2200,14 @@
     }
     function draw() {
       clear(g); clear(gP);
-      if (cur.type === "line") {
-        sv("circle", { cx: cur.O.x, cy: cur.O.y, r: cur.R, style: "fill:var(--c-soft);stroke:var(--c);stroke-width:5" }, g);
-        var a = sub(cur.Q, mul(cur.t, 30 * U)), b = add(cur.Q, mul(cur.t, 30 * U));
-        sv("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, style: "stroke:var(--ink);stroke-width:5;stroke-linecap:round" }, g);
-      } else {
-        sv("circle", { cx: cur.c1.x, cy: cur.c1.y, r: cur.r1, style: "fill:var(--c-soft);fill-opacity:.6;stroke:var(--c);stroke-width:5" }, g);
-        sv("circle", { cx: cur.c2.x, cy: cur.c2.y, r: cur.r2, style: "fill:rgba(37,99,235,.1);stroke:#2563eb;stroke-width:5" }, g);
-        if (cur.k === "conc" || cur.k === "int") sv("circle", { cx: cur.c1.x, cy: cur.c1.y, r: 5, style: "fill:var(--c)" }, g);
-        if (cur.k === "conc" || cur.k === "int") sv("circle", { cx: cur.c2.x, cy: cur.c2.y, r: 4, style: "fill:#2563eb" }, g);
-      }
+      sv("circle", { cx: cur.O.x, cy: cur.O.y, r: cur.R, style: "fill:var(--c-soft);stroke:var(--c);stroke-width:5" }, g);
+      var a = sub(cur.Q, mul(cur.t, 30 * U)), b = add(cur.Q, mul(cur.t, 30 * U));
+      sv("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, style: "stroke:var(--ink);stroke-width:5;stroke-linecap:round" }, g);
     }
     function next() {
       cur = gen(); done = false; fb.textContent = ""; fb.className = "feedback";
-      var N = cur.type === "line" ? POS_L : POS_C;
-      q.innerHTML = cur.type === "line" ? L3("La recta i la circumferència són…", "La recta y la circunferencia son…", "The line and the circle are…") : L3("Les dues circumferències són…", "Las dos circunferencias son…", "The two circles are…");
+      var N = POS_L;
+      q.innerHTML = L3("La recta i la circumferència són…", "La recta y la circunferencia son…", "The line and the circle are…");
       clear(o);
       Object.keys(N).forEach(function (x) {
         var b = h("button", { type: "button", class: "opt" }, o, L3(N[x].n[0], N[x].n[1], N[x].n[2]));

@@ -349,12 +349,12 @@ S_.append(('s6', T('Com dibuixem una circumferència?', '¿Cómo dibujamos una c
 \item Obri'l \textbf{2\,cm} i fes-ne una altra.
 \item Obri'l \textbf{3\,cm} i fes l'última.
 \item Pinta-la de colors!
-\end{enumerate}\par\smallskip{\small Totes tenen el mateix centre: són \textbf{concèntriques}.}''', r'''\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,label=\textbf{\arabic*.}]
+\end{enumerate}''', r'''\begin{enumerate}[leftmargin=1.4em,itemsep=2pt,label=\textbf{\arabic*.}]
 \item Abre el compás \textbf{1\,cm}, pincha en O y da una vuelta.
 \item Ábrelo \textbf{2\,cm} y haz otra.
 \item Ábrelo \textbf{3\,cm} y haz la última.
 \item ¡Píntala de colores!
-\end{enumerate}\par\smallskip{\small Todas tienen el mismo centro: son \textbf{concéntricas}.}'''),
+\end{enumerate}'''),
             area(7.0, 7.0, inner=dots([(3.5, 3.5)], 'navy', '2pt') + lab((3.25, 3.25), 'O'),
                  sol=['\\fill[red!40] (3.5,3.5) circle (3);', '\\fill[white] (3.5,3.5) circle (2);', '\\fill[red!40] (3.5,3.5) circle (1);'] + ['\\draw[solc,line width=1.2pt] (3.5,3.5) circle (%d);' % r for r in (1, 2, 3)]), 0.5)),
  (3, T(r"Fes una \textbf{flor de 6 pètals} seguint aquests passos:", r"Haz una \textbf{flor de 6 pétalos} siguiendo estos pasos:") + costat(T(r'''\begin{enumerate}[leftmargin=1.4em,itemsep=1pt,label=\textbf{\arabic*.}]
@@ -391,42 +391,26 @@ def lines_fig():
     CHK(dd > 1.5, dd)
     o.append('\\fi')
     return tz(o)
-CC = [('sec', (0, 0), 0.8, (1.0, 0), 0.6), ('conc', (0, 0), 0.95, (0, 0), 0.5), ('ext', (-0.25, 0), 0.6, (1.35, 0), 0.5), ('tanI', (0, 0), 0.95, (0.45, 0), 0.5),
-      ('tanE', (0, 0), 0.7, (1.2, 0), 0.5), ('int', (0, 0), 0.95, (-0.2, 0.15), 0.4)]
-CN = T({'ext': 'exteriors', 'tanE': 'tangents exteriors', 'sec': 'secants', 'tanI': 'tangents interiors', 'int': 'interiors', 'conc': 'concèntriques'},
-       {'ext': 'exteriores', 'tanE': 'tangentes exteriores', 'sec': 'secantes', 'tanI': 'tangentes interiores', 'int': 'interiores', 'conc': 'concéntricas'})
-def classC(c1, r1, c2, r2):
-    D = dist(c1, c2); e = 1e-6
-    if abs(D - (r1 + r2)) < e: return 'tanE'
-    if D > r1 + r2: return 'ext'
-    if D < e: return 'conc'
-    if abs(D - abs(r1 - r2)) < e: return 'tanI'
-    if D < abs(r1 - r2): return 'int'
-    return 'sec'
-for k, c1, r1, c2, r2 in CC: CHK(classC(c1, r1, c2, r2) == k, k)
-def ccfig(c1, r1, c2, r2):
-    return tz(['\\filldraw[fill=s7!12,draw=s7,line width=1.3pt] %s circle (%.2f);' % (C(c1), r1), '\\filldraw[fill=blau!10,fill opacity=.8,draw=blau,line width=1.3pt] %s circle (%.2f);' % (C(c2), r2),
-               '\\path (-1.1,-1.05) rectangle (2.0,1.05);'], 1)
-E30 = [(5, 'tanE'), (8, 'ext'), (1, 'tanI'), (0, 'conc'), (4, 'sec')]
-for D, k in E30: CHK(classC((0, 0), 3, (D, 0), 2) == k)
+DL = [(5, 'ext'), (3, 'tan'), (1, 'sec'), (0, 'sec'), (4, 'ext')]
+LN = T({'ext': 'exterior', 'tan': 'tangent', 'sec': 'secant'}, {'ext': 'exterior', 'tan': 'tangente', 'sec': 'secante'})
+for D, k in DL: CHK(k == ('tan' if D == 3 else 'ext' if D > 3 else 'sec'))
 S_.append(('s7', T('Posicions relatives', 'Posiciones relativas'), '\\faGlobe', [
  (1, T(r"Com és cada recta respecte de la circumferència? Escriu \textit{exterior}, \textit{tangent} o \textit{secant} i quants punts tenen en comú.", r"¿Cómo es cada recta respecto a la circunferencia? Escribe \textit{exterior}, \textit{tangente} o \textit{secante} y cuántos puntos tienen en común.")
      + costat(T(r'\renewcommand{\arraystretch}{1.7}\begin{tabular}{|c|c|c|}\hline\rowcolor{sc!18}\textbf{Recta} & \textbf{Posició} & \textbf{Punts en comú}\\\hline', r'\renewcommand{\arraystretch}{1.7}\begin{tabular}{|c|c|c|}\hline\rowcolor{sc!18}\textbf{Recta} & \textbf{Posición} & \textbf{Puntos en común}\\\hline')
               + ''.join(r'\textbf{%s} & %s & %s\\\hline' % (n, R('2.4cm', p), R('1cm', str(k))) for n, p, k in [('r', 'exterior', 0), ('s', T('tangent', 'tangente'), 1), ('t', T('secant', 'secante'), 2), ('u', 'exterior', 0)]) + r'\end{tabular}',
               lines_fig(), 0.52)),
- (1, T(r"Com són aquestes parelles de circumferències?", r"¿Cómo son estas parejas de circunferencias?")
-     + tasks(3, [ccfig(c1, r1, c2, r2) + r'\\[3pt]' + R('3.6cm', CN[k]) for k, c1, r1, c2, r2 in CC], 'after-item-skip=8pt')
-     + recorda(T(r"\textbf{Exteriors}: no es toquen. \textbf{Tangents}: es toquen en 1 punt (per fora o per dins). \textbf{Secants}: es tallen en 2 punts. \textbf{Interiors}: una dins de l'altra sense tocar-se. \textbf{Concèntriques}: tenen el mateix centre.", r"\textbf{Exteriores}: no se tocan. \textbf{Tangentes}: se tocan en 1 punto (por fuera o por dentro). \textbf{Secantes}: se cortan en 2 puntos. \textbf{Interiores}: una dentro de la otra sin tocarse. \textbf{Concéntricas}: tienen el mismo centro."))),
  (2, T(r"Dibuixa amb el regle una recta \textbf{tangent} a la circumferència (en blau), una de \textbf{secant} (en roig) i una d'\textbf{exterior} (en verd).", r"Dibuja con la regla una recta \textbf{tangente} a la circunferencia (en azul), una \textbf{secante} (en rojo) y una \textbf{exterior} (en verde).")
      + centre(tz(['\\filldraw[fill=s7!12,draw=s7,line width=1.4pt] (0,0) circle (1.6);', '\\fill[navy] (0,0) circle (1.8pt);', '\\path (-3.3,-2.4) rectangle (3.3,2.4);',
                 '\\ifsol', '\\draw[blue!80!black,line width=1.3pt] (-3,1.6) -- (3,1.6);', '\\fill[red] (0,1.6) circle (2.4pt);',
                 '\\draw[red!80!black,line width=1.3pt] (-3,-1.6) -- (3,0.2);', '\\draw[green!50!black,line width=1.3pt] (-3.2,-2.3) -- (3.2,-2.0);', '\\fi']))),
  (2, T(r"Completa les frases.", r"Completa las frases.")
-     + tasks(1, [T(r"Dues circumferències \textbf{secants} tenen ", r"Dos circunferencias \textbf{secantes} tienen ") + R('1cm', '2') + T(r" punts en comú.", r" puntos en común."), T(r"Dues circumferències \textbf{tangents} tenen ", r"Dos circunferencias \textbf{tangentes} tienen ") + R('1cm', '1') + T(r" punt en comú.", r" punto en común."),
-                 T(r"Una recta \textbf{exterior} i una circumferència tenen ", r"Una recta \textbf{exterior} y una circunferencia tienen ") + R('1cm', '0') + T(r" punts en comú.", r" puntos en común."), T(r"Dues circumferències \textbf{concèntriques} tenen el mateix ", r"Dos circunferencias \textbf{concéntricas} tienen el mismo ") + R('2cm', T('centre', 'centro')) + '.'])),
- (3, T(r"Dues circumferències tenen radis de \textbf{3\,cm} i \textbf{2\,cm}. Com són si la distància entre els seus centres és…", r"Dos circunferencias tienen radios de \textbf{3\,cm} y \textbf{2\,cm}. ¿Cómo son si la distancia entre sus centros es de…")
-     + tasks(3, [r"%d\,cm?\ \ %s" % (D, R('3.4cm', '{\\small %s}' % CN[k])) for D, k in E30])
-     + T(r"\ifsol\par\solt{3 + 2 = 5: si els centres estan a 5 cm, es toquen per fora; a més de 5 cm, no es toquen. 3 − 2 = 1: a 1 cm, es toquen per dins; entre 1 i 5 cm, es tallen.}\else\par{\small\textit{Pista: fes un dibuix amb el compàs al quadern.}}\fi", r"\ifsol\par\solt{3 + 2 = 5: si los centros están a 5 cm, se tocan por fuera; a más de 5 cm, no se tocan. 3 − 2 = 1: a 1 cm, se tocan por dentro; entre 1 y 5 cm, se cortan.}\else\par{\small\textit{Pista: haz un dibujo con el compás en el cuaderno.}}\fi")),
+     + tasks(1, [T(r"Una recta \textbf{secant} i una circumferència tenen ", r"Una recta \textbf{secante} y una circunferencia tienen ") + R('1cm', '2') + T(r" punts en comú.", r" puntos en común."),
+                 T(r"Una recta \textbf{tangent} i una circumferència tenen ", r"Una recta \textbf{tangente} y una circunferencia tienen ") + R('1cm', '1') + T(r" punt en comú.", r" punto en común."),
+                 T(r"Una recta \textbf{exterior} i una circumferència tenen ", r"Una recta \textbf{exterior} y una circunferencia tienen ") + R('1cm', '0') + T(r" punts en comú.", r" puntos en común."),
+                 T(r"Si una recta travessa la circumferència i passa pel centre, és ", r"Si una recta atraviesa la circunferencia y pasa por el centro, es ") + R('2.2cm', T('secant', 'secante')) + '.'])),
+ (3, T(r"Una circumferència té \textbf{3\,cm} de radi. Com és una recta si la distància del centre a la recta és…", r"Una circunferencia tiene \textbf{3\,cm} de radio. ¿Cómo es una recta si la distancia del centro a la recta es de…")
+     + tasks(3, [r"%d\,cm?\ \ %s" % (D, R('2.6cm', '{\\small %s}' % LN[k])) for D, k in DL])
+     + T(r"\ifsol\par\solt{Si la distància és més gran que el radi (3 cm), la recta no toca la circumferència: és exterior. Si és igual que el radi, la toca en 1 punt: és tangent. Si és més menuda, la travessa: és secant.}\else\par{\small\textit{Pista: dibuixa-ho al quadern amb el compàs i l'escaire.}}\fi", r"\ifsol\par\solt{Si la distancia es mayor que el radio (3 cm), la recta no toca la circunferencia: es exterior. Si es igual que el radio, la toca en 1 punto: es tangente. Si es menor, la atraviesa: es secante.}\else\par{\small\textit{Pista: dibújalo en el cuaderno con el compás y la escuadra.}}\fi")),
 ]))
 
 # =====================================================================
@@ -525,18 +509,17 @@ def moure(dx, dy):
     if dy: p.append('%d%s %s' % (abs(dy), '' if dx else ' quadrets', 'amunt' if dy > 0 else 'avall'))
     return ' i '.join(p)
 def nlab(p, t, col='navy'): return ['\\node[font=\\small\\bfseries,text=%s] at %s {%s};' % (col, C(p), t)]
-F36a = [(1, 5), (4, 5), (1, 7)]; V36a = (9, -4)
-F36b = [(11, 4), (13, 4), (13, 6), (12, 7), (11, 6)]; V36b = (-6, -3)
+F36a = [(1, 5), (4, 5), (1, 7)]; V36a = (0, -4)
+F36b = [(11, 4), (13, 4), (13, 6), (12, 7), (11, 6)]; V36b = (-6, 0)
 F37a = [(1, 1), (3, 1), (3, 3), (2, 4), (1, 3)]; V37a = (6, 0)
-F37b = [(1, 7), (4, 7), (2, 9)]; V37b = (4, -5)
-F38 = [(1, 1), (3, 1), (4, 3), (2, 4)]; V38 = (9, 2)
-F39 = [(2, 3), (4, 3), (2, 5)]; V1, V2 = (5, 2), (-3, -4)
+F37b = [(1, 7), (4, 7), (2, 9)]; V37b = (0, -6)
+F38 = [(1, 1), (3, 1), (4, 3), (2, 4)]; V38 = (9, 0)
+F39 = [(2, 2), (5, 2), (2, 6)]; V39 = (-7, 0)
 MOT = [(0, 0), (2, 0), (2, 2), (1, 3), (0, 2)]
 PEIX = [(0, 3), (2, 5), (4, 5), (5, 4), (6, 5), (6, 1), (5, 2), (4, 1), (2, 1)]
 CHK(simple(PEIX) and on_grid(tr(PEIX, (22, 0)), 34, 6))
 CHK(on_grid(tr(F36a, V36a), 16, 9) and on_grid(tr(F36b, V36b), 16, 9) and on_grid(tr(F37a, V37a), 12, 6) and on_grid(tr(F37b, V37b), 12, 10)
-    and on_grid(tr(F38, V38), 16, 9) and on_grid(tr(F39, V1), 16, 10) and on_grid(tr(tr(F39, V1), V2), 16, 10))
-CHK(add(V1, V2) == (2, -2))
+    and on_grid(tr(F38, V38), 16, 9) and on_grid(tr(F39, mul(V39, -1)), 16, 8))
 def arrow(a, b, col='amb'): return ['\\draw[%s,line width=2.2pt,-{Latex[length=7pt,width=7pt]}] %s -- %s;' % (col, C(a), C(b))]
 S_.append(('s9', T('Translacions', 'Traslaciones'), '\\faLongArrowAltRight', [
  (1, T(r"Quin moviment ha fet cada figura per a passar de la posició 1 a la 2?", r"¿Qué movimiento ha hecho cada figura para pasar de la posición 1 a la 2?")
@@ -554,9 +537,9 @@ S_.append(('s9', T('Translacions', 'Traslaciones'), '\\faLongArrowAltRight', [
      + centre(tz(grid(34, 5) + sum((gpoly(tr(MOT, (1 + 4 * k, 1))) for k in range(2)), []) + ['\\ifsol'] + sum((spoly(tr(MOT, (1 + 4 * k, 1))) for k in range(2, 8)), []) + ['\\fi'], Q))),
  (3, T(r"Continua aquesta altra sanefa: cada peix és l'anterior mogut \textbf{7 quadrets a la dreta}. Compte amb les \textbf{entrades} i les \textbf{eixides}!", r"Continúa esta otra cenefa: cada pez es el anterior movido \textbf{7 cuadraditos a la derecha}. ¡Cuidado con las \textbf{entradas} y las \textbf{salidas}!")
      + centre(tz(grid(34, 6) + sum((gpoly(tr(PEIX, (1 + 7 * k, 0))) for k in range(2)), []) + ['\\ifsol'] + sum((spoly(tr(PEIX, (1 + 7 * k, 0))) for k in range(2, 4)), []) + ['\\fi'], Q))),
- (3, T(r"Fes dues translacions seguides: primer mou el triangle \textbf{5 quadrets a la dreta i 2 amunt}; després mou el nou triangle \textbf{3 quadrets a l'esquerra i 4 avall}.", r"Haz dos traslaciones seguidas: primero mueve el triángulo \textbf{5 cuadraditos a la derecha y 2 hacia arriba}; después mueve el nuevo triángulo \textbf{3 cuadraditos a la izquierda y 4 hacia abajo}.")
-     + costat(T(r"Quin moviment porta directament del primer triangle a l'últim?\\[8pt]", r"¿Qué movimiento lleva directamente del primer triángulo al último?\\[8pt]") + R('6cm', moure(*add(V1, V2))),
-              tz(grid(16, 10) + gpoly(F39) + ['\\ifsol'] + spoly(tr(F39, V1)) + poly(tr(tr(F39, V1), V2), 'solc!40', 'solc', '1.4pt') + arrow(F39[0], tr(tr(F39, V1), V2)[0], 'solc') + ['\\fi'], Q), T(0.42, 0.5))),
+ (3, T(r"Aquest triangle ja s'ha mogut \textbf{7 quadrets a l'esquerra}. Dibuixa on estava \textbf{abans} de moure's.", r"Este triángulo ya se ha movido \textbf{7 cuadraditos a la izquierda}. Dibuja dónde estaba \textbf{antes} de moverse.")
+     + costat(T(r"Quin moviment el fa tornar al lloc on era?\\[8pt]", r"¿Qué movimiento lo devuelve a su sitio?\\[8pt]") + R('6cm', moure(*mul(V39, -1))),
+              tz(grid(16, 8) + gpoly(F39) + ['\\ifsol'] + spoly(tr(F39, mul(V39, -1))) + ['\\fi'], Q), T(0.42, 0.5))),
 ]))
 
 # =====================================================================
@@ -665,8 +648,8 @@ def build(sol):
     out.append(r'''\vspace{8pt}
 
 \begin{tcolorbox}[colback=soft,colframe=soft,arc=2.5mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm]
-\small ''' + (T(r"Les respostes estan escrites en \solt{blau}. Els dibuixos de les construccions són a mida real; els que es fan a mà alçada o al quadriculat poden tindre altres solucions correctes (per exemple, en els exercicis 5, 13 i 28).",
-                    r"Las respuestas están escritas en \solt{azul}. Los dibujos de las construcciones están a tamaño real; los que se hacen a mano alzada o en la cuadrícula pueden tener otras soluciones correctas (por ejemplo, en los ejercicios 5, 13 y 28).")
+\small ''' + (T(r"Les respostes estan escrites en \solt{blau}. Els dibuixos de les construccions són a mida real; els que es fan a mà alçada o al quadriculat poden tindre altres solucions correctes (per exemple, en els exercicis 5, 13 i 27).",
+                    r"Las respuestas están escritas en \solt{azul}. Los dibujos de las construcciones están a tamaño real; los que se hacen a mano alzada o en la cuadrícula pueden tener otras soluciones correctas (por ejemplo, en los ejercicios 5, 13 y 27).")
              if sol else T(r"Exercicis de tres nivells:\quad \estrelles{1}\ fàcil \qquad \estrelles{2}\ mitjà \qquad \estrelles{3}\ repte.\\[2pt] Tin a mà el \textbf{regle}, l'\textbf{escaire}, el \textbf{compàs}, el \textbf{transportador} i colors. Llig bé cada exercici i fes els dibuixos amb cura!",
                            r"Ejercicios de tres niveles:\quad \estrelles{1}\ fácil \qquad \estrelles{2}\ medio \qquad \estrelles{3}\ reto.\\[2pt] Ten a mano la \textbf{regla}, la \textbf{escuadra}, el \textbf{compás}, el \textbf{transportador} y colores. ¡Lee bien cada ejercicio y haz los dibujos con cuidado!")) + r'''
 \end{tcolorbox}

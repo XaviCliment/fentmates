@@ -285,31 +285,28 @@ def pagina2():
     o.append(nom(cx[0], 9.95, T('Exterior', 'Exterior'), T('0 punts:\\\\no es toquen', '0 puntos:\\\\no se tocan'), 2.8))
     o.append(nom(cx[1], 9.95, T('Tangent', 'Tangente'), T('1 punt:\\\\la toca en un punt', '1 punto:\\\\la toca en un punto'), 2.8))
     o.append(nom(cx[2], 9.95, T('Secant', 'Secante'), T('2 punts:\\\\la travessa', '2 puntos:\\\\la atraviesa'), 2.8))
-    o.append(subt(0.3, 8.35, T('Dues circumferències', 'Dos circunferencias'), 's7', 9.1))
-    def parella(c, k, R1, c2, R2, pts):
-        # primer els dos fons i després les dues vores: així no se'n tapa cap tros
-        s = '\\fill[s7!18] %s circle (%.2f);\n\\fill[blau!12] %s circle (%.2f);\n' % (P(c), R1, P(c2), R2)
-        s += '\\draw[s7!85!black,line width=1.2pt] %s circle (%.2f);\n\\draw[blau,line width=1.2pt] %s circle (%.2f);\n' % (P(c), R1, P(c2), R2)
-        return s + ''.join(dot(p, RED, '2.2pt') for p in pts)
-    y1, y2 = 7.2, 3.95
-    def inter(c1, r1, c2, r2):
-        dx, dy = c2[0] - c1[0], c2[1] - c1[1]; d = math.hypot(dx, dy); a_ = (r1 * r1 - r2 * r2 + d * d) / (2 * d); h = math.sqrt(max(r1 * r1 - a_ * a_, 0))
-        m = (c1[0] + a_ * dx / d, c1[1] + a_ * dy / d)
-        return [(m[0] - h * dy / d, m[1] + h * dx / d), (m[0] + h * dy / d, m[1] - h * dx / d)]
-    R1, R2 = 0.62, 0.45
-    o.append(parella((cx[0] - 0.62, y1), 0, R1, (cx[0] + 0.72, y1), R2, []))
-    o.append(parella((cx[1] - 0.5, y1), 0, R1, (cx[1] - 0.5 + R1 + R2, y1), R2, [(cx[1] - 0.5 + R1, y1)]))
-    o.append(parella((cx[2] - 0.35, y1), 0, R1, (cx[2] + 0.45, y1), R2, inter((cx[2] - 0.35, y1), R1, (cx[2] + 0.45, y1), R2)))
-    o.append(nom(cx[0], 6.4, T('Exteriors', 'Exteriores'), T('0 punts:\\\\separades', '0 puntos:\\\\separadas'), 2.8))
-    o.append(nom(cx[1], 6.4, T('Tangents exteriors', 'Tangentes exteriores'), T('1 punt:\\\\es toquen per fora', '1 punto:\\\\se tocan por fuera'), 2.8))
-    o.append(nom(cx[2], 6.4, T('Secants', 'Secantes'), T('2 punts:\\\\es tallen', '2 puntos:\\\\se cortan'), 2.8))
-    R1 = 0.72
-    o.append(parella((cx[0], y2), 0, R1, (cx[0] + R1 - 0.4, y2), 0.4, [(cx[0] + R1, y2)]))
-    o.append(parella((cx[1], y2), 0, R1, (cx[1] + 0.2, y2 + 0.05), 0.35, []))
-    o.append(parella((cx[2], y2), 0, R1, (cx[2], y2), 0.38, []) + dot((cx[2], y2), 'navy', '1.6pt'))
-    o.append(nom(cx[0], 3.05, T('Tangents interiors', 'Tangentes interiores'), T('1 punt:\\\\es toquen per dins', '1 punto:\\\\se tocan por dentro'), 2.8))
-    o.append(nom(cx[1], 3.05, T('Interiors', 'Interiores'), T('0 punts:\\\\una dins de l\'altra', '0 puntos:\\\\una dentro de la otra'), 2.8))
-    o.append(nom(cx[2], 3.05, T('Concèntriques', 'Concéntricas'), T('0 punts:\\\\el mateix centre', '0 puntos:\\\\el mismo centro'), 2.8))
+    o.append(subt(0.3, 8.35, T('Compara la distància amb el radi', 'Compara la distancia con el radio'), 's7', 9.1))
+    # distància del centre a la recta (d) comparada amb el radi (r)
+    cy2, r2 = 6.45, 0.78
+    for k, dd in enumerate((1.22, r2, 0.36)):
+        c = (cx[k] - 0.3, cy2)
+        o.append(circ(c, r2))
+        o.append('\\draw[navy,line width=1.3pt] (%.2f,%.2f) -- (%.2f,%.2f);\n' % (c[0] + dd, cy2 - 1.05, c[0] + dd, cy2 + 1.05))
+        rp = add(c, (r2 * math.cos(math.radians(125)), r2 * math.sin(math.radians(125))))
+        o.append('\\draw[amb!90!black,line width=1.1pt] %s -- %s;\n' % (P(c), P(rp)))
+        o.append(text(mid(c, rp), '\\textbf{r}', 'north east', '\\scriptsize', ',text=amb!80!black,inner sep=1.5pt'))
+        o.append('\\draw[red!80!black,line width=1pt,dash pattern=on 2.5pt off 1.5pt] %s -- (%.2f,%.2f);\n' % (P(c), c[0] + dd, cy2))
+        o.append(text((c[0] + dd / 2, cy2), '\\textbf{d}', 'south', '\\scriptsize', ',text=red!80!black,inner sep=1.5pt'))
+        o.append(dot(c, 'navy', '1.6pt'))
+        if k == 1: o.append(dot((c[0] + dd, cy2), RED, '2.4pt'))
+        if k == 2:
+            hh = math.sqrt(r2 * r2 - dd * dd)
+            o.append(dot((c[0] + dd, cy2 + hh), RED, '2.4pt') + dot((c[0] + dd, cy2 - hh), RED, '2.4pt'))
+    o.append(nom(cx[0], 5.1, T('Exterior', 'Exterior'), T('la distància és\\\\més gran que el radi', 'la distancia es\\\\mayor que el radio'), 2.9))
+    o.append(nom(cx[1], 5.1, T('Tangent', 'Tangente'), T('la distància és\\\\igual que el radi', 'la distancia es\\\\igual que el radio'), 2.9))
+    o.append(nom(cx[2], 5.1, T('Secant', 'Secante'), T('la distància és\\\\més menuda que el radi', 'la distancia es\\\\menor que el radio'), 2.9))
+    o.append(caixa(0.3, 1.85, 9.1, 3.35, 's7', T(r"\textbf{A la vida real}: una roda toca el terra en un sol punt (el terra és \textbf{tangent} a la roda). Un escuradents que travessa una rodanxa de llima és \textbf{secant}.",
+                                                 r"\textbf{En la vida real}: una rueda toca el suelo en un solo punto (el suelo es \textbf{tangente} a la rueda). Un palillo que atraviesa una rodaja de limón es \textbf{secante}."), '\\faLightbulb[regular]', '\\scriptsize'))
     # truc
     o.append('\\draw[s7!55,fill=white,line width=.7pt,rounded corners=2.5mm] (0.3,0.3) rectangle (9.1,1.45);\n')
     for k, (n, t) in enumerate([('0', T('no es tallen', 'no se cortan')), ('1', T('tangents', 'tangentes')), ('2', T('secants', 'secantes'))]):
@@ -367,17 +364,14 @@ def pagina2():
                    'west', '\\footnotesize', ',text width=8cm'))
     gx, gy = 19.4, 7.5
     o.append(grid(gx, gy, 16, 9))
-    H = [(1, 1), (5, 1), (5, 3), (3, 5), (1, 3)]; V = (9, 3)
+    H = [(1, 1), (5, 1), (5, 3), (3, 5), (1, 3)]; V = (9, 0)
     H2 = [(a + V[0], b + V[1]) for a, b in H]
     o.append(poly(G(gx, gy, H), 's9', 30, '1.2pt') + poly(G(gx, gy, H2), 'blau', 22, '1.2pt'))
-    for p, q in zip(G(gx, gy, H), G(gx, gy, H2)):
-        if p != G(gx, gy, H)[3]:
-            o.append('\\draw[amb!80!black,line width=.6pt,dashed,-{Stealth[length=4pt]}] %s -- %s;\n' % (P(p), P(add(q, unit(p, q), -0.08))))
     p, q = G(gx, gy, [H[3]])[0], G(gx, gy, [H2[3]])[0]
     o.append('\\draw[amb!90!black,line width=2pt,-{Stealth[length=8pt]}] %s -- %s;\n' % (P(p), P(add(q, unit(p, q), -0.1))))
-    o.append('\\node[fill=white,draw=amb,rounded corners=1.5mm,font=\\scriptsize\\bfseries,inner sep=2.5pt] at (23.1,11.85) {%s};\n' % T('9 a la dreta i 3 amunt', '9 a la derecha y 3 arriba'))
-    o.append(text((19.4, 6.75), T(r'\textbf{Tots els punts es mouen igual}: la mateixa distància i en la mateixa direcció. Una \textbf{fletxa} ens diu el moviment.',
-                                   r'\textbf{Todos los puntos se mueven igual}: la misma distancia y en la misma dirección. Una \textbf{flecha} nos dice el movimiento.'),
+    o.append('\\node[fill=white,draw=amb,rounded corners=1.5mm,font=\\scriptsize\\bfseries,inner sep=2.5pt] at (%.2f,%.2f) {%s};\n' % (gx + 3.75, gy + 3.2, T('9 quadrets a la dreta', '9 cuadraditos a la derecha')))
+    o.append(text((19.4, 6.75), T(r"\textbf{Tots els punts es mouen igual}: la mateixa distància i en la mateixa direcció. Una \textbf{fletxa} ens diu el moviment: \textbf{a la dreta}, \textbf{a l'esquerra}, \textbf{amunt} o \textbf{avall}.",
+                                   r'\textbf{Todos los puntos se mueven igual}: la misma distancia y en la misma dirección. Una \textbf{flecha} nos dice el movimiento: \textbf{a la derecha}, \textbf{a la izquierda}, \textbf{arriba} o \textbf{abajo}.'),
                   'west', '\\footnotesize', ',text width=8cm'))
     o.append(subt(19.4, 5.55, T('Com es fa?', '¿Cómo se hace?'), 's9', 27.4))
     o.append(passos(19.4, 5.1, 8.0, [T('Llig el moviment: quants quadrets i cap on.', 'Lee el movimiento: cuántos cuadraditos y hacia dónde.'),
