@@ -223,6 +223,32 @@ L'esquema per a repassar (`esquema.py`, PDF `t4-esquema.pdf`) és un mapa concep
 apaïsades: les figures (triangles, quadrilàters, circumferència i com es construeixen) i les posicions i els moviments.
 Té els textos en les dues llengües com les fitxes; `esquema-es.py` el fa en castellà. A la targeta va com a apunts.
 
+La unitat 3, «La divisió. Múltiples i divisors», es fa igual. Els apunts (`materials/5prim/divisio.html`) es generen amb
+`_eines/apunts/5prim-divisio/build.py`, que fa servir el mateix estil. Els ginys són aquests:
+
+- divisions de dues i tres xifres pas a pas, amb les restes escrites o fetes de cap, i pràctica amb pistes;
+- tanteig de la primera xifra del quocient;
+- problemes de diverses operacions, i què fer amb el residu;
+- el tauler i la granota dels múltiples;
+- rectangles de divisors, cerca de divisors i criteris de divisibilitat per 2, 3, 5 i 10.
+
+Les divisions segueixen la disposició de l'escola (dividend | divisor, quocient davall del divisor).
+
+La fitxa (`_eines/fonts-latex/5prim-t3/genera.py`) té 37 exercicis en 5 apartats, amb problemes de la vida real.
+`galera()` dibuixa cada divisió: a la fitxa d'exercicis només hi ha el dividend i el divisor, amb l'espai per a fer-la;
+a les solucions hi ha tots els passos. Els resultats es comproven amb `CHK()`. Es compila com la de la unitat 4, a la
+carpeta `5prim-t3`, i els PDF són `t3-fitxa-*.pdf`.
+
+```
+python3 _eines/apunts/5prim-divisio/build.py
+cd _eines/fonts-latex/5prim-t3 && python3 genera.py && python3 genera-es.py
+```
+
+L'esquema per a repassar de la unitat 3 (`esquema.py`, PDF `t3-esquema.pdf`; `esquema-es.py` el fa en castellà) es fa com
+el de la unitat 4, en dues pàgines A4 apaïsades. La primera és la divisió: divisor de dues i de tres xifres, la prova, els
+zeros del quocient, problemes i què fem amb el residu. La segona són els múltiples, els divisors i els criteris de
+divisibilitat.
+
 ## Apunts interactius generats
 
 Els apunts de 1r ESO es generen amb `_eines/apunts/1eso-tN/build.py` (contingut), `app.js` (ginys)

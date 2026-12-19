@@ -47,11 +47,21 @@ window.LEVELS = {
     sections: true,   // dins de cada unitat: columnes Apunts / Exercicis
     name: { va: "5é de Primària", es: "5º de Primaria", en: "5th Primary (Year 6)" },
     desc: {
-      va: "Geometria per a tocar: triangles, quadrilàters, circumferències, regle i compàs, simetries i translacions.",
-      es: "Geometría para tocar: triángulos, cuadriláteros, circunferencias, regla y compás, simetrías y traslaciones.",
-      en: "Hands-on geometry: triangles, quadrilaterals, circles, ruler and compass, symmetry and translations."
+      va: "La divisió, múltiples i divisors, i geometria per a tocar: triangles, quadrilàters, circumferències, simetries i translacions.",
+      es: "La división, múltiplos y divisores, y geometría para tocar: triángulos, cuadriláteros, circunferencias, simetrías y traslaciones.",
+      en: "Division, multiples and factors, plus hands-on geometry: triangles, quadrilaterals, circles, symmetry and translations."
     },
     units: [
+      {
+        num: "3", ill: "divisio", block: "ari",
+        title: { va: "La divisió. Múltiples i divisors", es: "La división. Múltiplos y divisores", en: "Division. Multiples and factors" },
+        items: [
+          { type: "notes", title: { va: "Apunts interactius de la unitat", es: "Apuntes interactivos de la unidad", en: "Interactive unit notes" }, desc: { va: "Per a la pissarra digital: divisions pas a pas, problemes, la granota dels múltiples i rectangles de divisors", es: "Para la pizarra digital: divisiones paso a paso, problemas, la rana de los múltiplos y rectángulos de divisores", en: "For the interactive whiteboard: step-by-step division, problems, the multiples frog and factor rectangles" }, url: "materials/5prim/divisio.html", date: "2026-12-19" },
+          { type: "notes", title: { va: "Esquema-resum per a repassar", es: "Esquema-resumen para repasar", en: "Revision summary map" }, desc: { va: "PDF · Mapa conceptual de tota la unitat en 2 pàgines", es: "PDF · Mapa conceptual de toda la unidad en 2 páginas", en: "PDF · Concept map of the whole unit on 2 pages" }, url: { va: "materials/5prim/t3-esquema.pdf", es: "materials/5prim/t3-esquema-es.pdf" }, download: true, date: "2026-12-19" },
+          { type: "exercises", title: { va: "Fitxa d'exercicis per practicar", es: "Ficha de ejercicios para practicar", en: "Practice worksheet" }, desc: { va: "PDF · 37 exercicis graduats, amb problemes de la vida real", es: "PDF · 37 ejercicios graduados, con problemas de la vida real", en: "PDF · 37 graded exercises, with real-life problems" }, url: { va: "materials/5prim/t3-fitxa-exercicis.pdf", es: "materials/5prim/t3-fitxa-exercicis-es.pdf" }, download: true, date: "2026-12-19" },
+          { type: "exercises", title: { va: "Solucions de la fitxa d'exercicis", es: "Soluciones de la ficha de ejercicios", en: "Worksheet solutions" }, desc: { va: "PDF · Solucions dels 37 exercicis", es: "PDF · Soluciones de los 37 ejercicios", en: "PDF · Solutions to all 37 exercises" }, url: { va: "materials/5prim/t3-fitxa-solucions.pdf", es: "materials/5prim/t3-fitxa-solucions-es.pdf" }, download: true, hidden: true, date: "2026-12-19" }
+        ]
+      },
       {
         num: "4", ill: "triangles", block: "geo",
         title: { va: "Les figures geomètriques", es: "Las figuras geométricas", en: "Geometric shapes" },

@@ -1,0 +1,757 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[catalan]{babel}
+\usepackage[lining]{nunito}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2212}{\textminus}
+\usepackage[a4paper,top=2.2cm,bottom=2.1cm,left=1.7cm,right=1.7cm,headheight=1.3cm,headsep=0.4cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fontawesome5}
+\usepackage{ccicons}
+\usepackage{fancyhdr}
+\usepackage{tasks}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage[hidelinks,pdftitle={Fitxa d'exercicis de la unitat 3: La divisió. Múltiples i divisors. 5é de Primària},pdfsubject={Matemàtiques 5é de Primària},pdfkeywords={divisió, divisor de dues xifres, divisor de tres xifres, prova de la divisió, residu, problemes, múltiples, divisors, criteris de divisibilitat}]{hyperref}
+
+\definecolor{navy}{HTML}{1B2748}
+\definecolor{muted}{HTML}{5D6685}
+\definecolor{soft}{HTML}{FDF2F8}
+\definecolor{gridc}{HTML}{9CC7EA}
+\definecolor{solc}{HTML}{1D4ED8}
+\definecolor{amb}{HTML}{F59E0B}
+\definecolor{blau}{HTML}{2563EB}
+\definecolor{verd}{HTML}{16A34A}
+\definecolor{lila}{HTML}{9333EA}
+\definecolor{s1}{HTML}{3B82F6}
+\definecolor{s2}{HTML}{8B5CF6}
+\definecolor{s3}{HTML}{F97316}
+\definecolor{s4}{HTML}{16A34A}
+\definecolor{s5}{HTML}{EC4899}
+\colorlet{sc}{s1}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.1}
+\settasks{label=\alph*), label-format=\bfseries\color{sc}, label-width=1.3em, item-indent=1.8em, column-sep=0.6em, after-item-skip=6pt, before-skip=4pt, after-skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\color{muted}Fitxa d'exercicis · Unitat 3 · 5é de Primària}
+\fancyfoot[L]{\scriptsize\color{muted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ CC BY-NC-SA 4.0 · fentmates.org}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\seccio}[2]{}
+\newcommand{\estrelles}[1]{}
+
+\def\fmneed{16}
+\input{../comu/fentmates.tex}
+\fmcurs{5prim}
+% primera pàgina: només el logo de la Generalitat al peu (aquesta fitxa no és d'un centre concret)
+\fancypagestyle{primera}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\raisebox{-0.32\height}{\includegraphics[height=0.78cm]{logo-gva.png}}}
+  \fancyfoot[R]{\scriptsize\color{muted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ CC BY-NC-SA 4.0 · fentmates.org\qquad\small\thepage}}
+
+% ---------- apartats amb el color de cada punt dels apunts ----------
+\renewcommand{\seccio}[4]{\colorlet{sc}{#1}%
+  \begin{tcolorbox}[colback=#1,colframe=#1,coltext=white,arc=3mm,boxrule=0pt,left=2.5mm,right=3mm,top=1.6mm,bottom=1.6mm]
+  \tikz[baseline=(n.base)]\node[circle,fill=white,text=#1,font=\large\bfseries,inner sep=1.5pt,minimum size=1.7em](n){#2};\ \ {\Large\bfseries #3}\hfill{\Large #4}
+  \end{tcolorbox}\par\vspace{4pt}}
+% cada exercici va sencer en una caixa: no es parteix mai entre dues pàgines
+\newenvironment{exbloc}{\par\medskip\noindent\vbox\bgroup\hsize\linewidth\parskip4pt\relax}{\par\egroup\par}
+\renewcommand{\estrelles}[1]{{\color{sc}\ifcase#1\or\faStar\faStar[regular]\faStar[regular]\or\faStar\faStar\faStar[regular]\or\faStar\faStar\faStar\fi}}
+\newcounter{exer}
+\newcommand{\ex}[1]{\stepcounter{exer}\noindent
+  \tikz[baseline=(b.base)]\node[fill=sc,text=white,rounded corners=3pt,font=\bfseries,inner sep=3pt,minimum width=1.7em](b){\theexer};\ \ {\small\estrelles{#1}}\ \ }
+\newcommand{\recorda}[1]{\par\smallskip\begin{tcolorbox}[colback=sc!7,colframe=sc!55,arc=2.5mm,boxrule=0.6pt,left=2.5mm,right=2.5mm,top=1mm,bottom=1mm]\small{\color{sc}\faLightbulb[regular]}\ \textbf{Recorda:}\ #1\end{tcolorbox}}
+
+% ---------- respostes ----------
+\newif\ifsol
+\newcommand{\mano}{\fontfamily{ComicNeue-TLF}\fontseries{b}\selectfont}
+\newlength{\fmw}
+\newcommand{\resp}[2]{\ifsol\settowidth{\fmw}{\mano #2}\ifdim\fmw<#1\setlength{\fmw}{#1}\else\addtolength{\fmw}{3mm}\fi\underline{\makebox[\fmw][c]{\mano\color{solc}#2}}\else\underline{\makebox[#1]{\rule{0pt}{1.2em}}}\fi}
+\newcommand{\solt}[1]{{\mano\color{solc}#1}}
+\newcommand{\caixa}[1]{\tikz[baseline=-3.5pt]{\draw[navy,line width=.8pt,rounded corners=2pt] (0,-0.25) rectangle (0.5,0.25);\ifsol\node[font=\mano,text=solc] at (0.25,0) {#1};\fi}}
+\newcommand{\vf}[1]{\caixa{#1}}
+\newcommand{\marca}[1]{\tikz[baseline=-3.5pt]{\draw[navy,line width=.8pt,rounded corners=2pt] (0,-0.25) rectangle (0.5,0.25);\ifsol\ifnum#1=1 \draw[solc,line width=1.6pt] (0.1,-0.15)--(0.4,0.15) (0.1,0.15)--(0.4,-0.15);\fi\fi}}
+\newcommand{\sino}[1]{\tikz[baseline=-3.5pt]{\node[font=\small\bfseries,inner sep=2pt] (s) at (0,0) {Sí}; \node[font=\small\bfseries,inner sep=2pt] (n) at (1.1,0) {No};
+  \ifsol\ifnum#1=1 \draw[solc,line width=1.2pt] (s) ellipse (0.36 and 0.26);\else\draw[solc,line width=1.2pt] (n) ellipse (0.4 and 0.26);\fi\fi}}
+\newcommand{\cerc}[1]{\ifsol\tikz[baseline=(c.base)]\node[draw=solc,circle,inner sep=1pt,line width=.9pt](c){#1};\else#1\fi}
+\newcommand{\enc}[2]{\tikz[baseline=(t.base)]{\node[font=\large\bfseries,inner sep=3pt,minimum width=0.9cm] (t) at (0,0) {#1};\ifsol\ifnum#2=1 \draw[solc,line width=1.3pt] (t.center) ellipse (0.45 and 0.32);\fi\fi}}
+\solfalse
+
+\begin{document}
+\thispagestyle{primera}
+
+\capcalera{Matemàtiques}{5é\\Primària}{Fitxa d'exercicis · Unitat 3}{La divisió. Múltiples i divisors}
+\makeatletter\gdef\fm@cursnom{5é Primària}\makeatother
+\vspace{8pt}
+\noindent Nom: \rule{9.2cm}{0.4pt}\hfill Curs: \rule{1.8cm}{0.4pt}\hfill Data: \rule{2.4cm}{0.4pt}
+\vspace{8pt}
+
+\begin{tcolorbox}[colback=soft,colframe=soft,arc=2.5mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm]
+\small Exercicis de tres nivells:\quad \estrelles{1}\ fàcil \qquad \estrelles{2}\ mitjà \qquad \estrelles{3}\ repte.\\[2pt] Fes les divisions en l'espai de cada exercici i comprova-les sempre amb la \textbf{prova}. En els problemes, llig bé què et pregunten, pensa quines operacions has de fer i escriu la resposta amb les unitats.
+\end{tcolorbox}
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s1}
+\begin{exbloc}
+\seccio{s1}{1}{Divisions amb divisor de dues xifres}{\faDivide}
+\ex{1} Observa aquesta divisió i completa.\par\smallskip\noindent\begin{minipage}[c]{0.36\linewidth}\centering\soltrue \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (2.63,-2.62);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {8};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {7};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {5};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (1.770,0) {2};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {3};
+\draw[navy,line width=1.1pt] (1.440,0.46) -- (1.440,-0.2) -- (2.460,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (1.770,-0.580) {3};
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {8};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {6};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {9};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (0.860,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.210,-1.160) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {8};
+\node[anchor=base,font=\large\mano,text=verd] at (1.050,-1.160) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-1.740) {1};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {8};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {4};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-1.870) -- (1.280,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {1};
+\fi
+\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[c]{0.6\linewidth}\begin{tasks}[](2)
+  \task Dividend: \resp{1.6cm}{875}
+  \task Divisor: \resp{1.6cm}{23}
+  \task Quocient: \resp{1.6cm}{38}
+  \task Residu: \resp{1.6cm}{1}
+\end{tasks}\par\smallskip És exacta o entera? \resp{2.6cm}{entera}\par\smallskip Prova: \resp{5.2cm}{23 × 38 + 1 = 875}\end{minipage}\par
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} Fes aquestes divisions i comprova-les amb la prova.\begin{tasks}[after-item-skip=10pt](4)
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (2.63,-2.62);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {9};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {3};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {6};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (1.770,0) {2};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {4};
+\draw[navy,line width=1.1pt] (1.440,0.46) -- (1.440,-0.2) -- (2.460,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (1.770,-0.580) {3};
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {9};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {7};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {2};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (0.860,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.210,-1.160) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {1};
+\node[anchor=base,font=\large\mano,text=verd] at (1.050,-1.160) {6};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-1.740) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {1};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {6};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-1.870) -- (1.280,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {0};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{24 × 39 + 0 = 936}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.05,-2.62);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {2};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {5};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {7};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {5};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {3};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {5};
+\draw[navy,line width=1.1pt] (1.860,0.46) -- (1.860,-0.2) -- (2.880,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {7};
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {3};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {4};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {5};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {2};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {1};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {5};
+\node[anchor=base,font=\mano,text=solc!55] at (0.310,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (0.380,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {0};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{35 × 73 + 20 = 2575}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.05,-2.62);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {4};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {8};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {6};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {2};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {5};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {7};
+\draw[navy,line width=1.1pt] (1.860,0.46) -- (1.860,-0.2) -- (2.880,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {8};
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {4};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {6};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {3};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {0};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {8};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {5};
+\node[anchor=base,font=\mano,text=solc!55] at (0.310,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (0.380,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {7};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{57 × 85 + 17 = 4862}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.47,-3.78);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {7};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {4};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {0};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {9};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {6};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {8};
+\draw[navy,line width=1.1pt] (1.860,0.46) -- (1.860,-0.2) -- (3.300,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {0};
+\node[anchor=base,font=\large\mano,text=solc] at (3.030,-0.580) {8};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {6};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {8};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (0.860,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {6};
+\node[anchor=base,font=\large\mano,text=verd] at (1.050,-1.160) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (0.730,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (0.380,-1.870) -- (1.280,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-2.320) {6};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {0};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-2.320) {9};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-2.900) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-2.900) {4};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-2.900) {4};
+\node[anchor=base,font=\mano,text=solc!55] at (0.310,-2.900) {$-$};
+\draw[solc!45,line width=.7pt] (0.380,-3.030) -- (1.700,-3.030);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-3.480) {6};
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-3.480) {5};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{68 × 108 + 65 = 7409}}
+\end{tasks}\recorda{\textbf{Prova:} divisor $\times$ quocient $+$ residu $=$ dividend. I el residu ha de ser \textbf{més menut} que el divisor.}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Completa la taula. Pensa en la prova de la divisió!\par\smallskip{\centering \renewcommand{\arraystretch}{1.5}\begin{tabular}{|c|c|c|c|}\hline\rowcolor{sc!18}\textbf{Dividend} & \textbf{Divisor} & \textbf{Quocient} & \textbf{Residu}\\\hline \resp{1.5cm}{357} & \textbf{25} & \textbf{14} & \textbf{7}\\\hline \textbf{1000} & \textbf{32} & \resp{1.5cm}{31} & \resp{1.5cm}{8}\\\hline \resp{1.5cm}{975} & \textbf{48} & \textbf{20} & \textbf{15}\\\hline \textbf{650} & \resp{1.5cm}{25} & \textbf{26} & \textbf{0}\\\hline \end{tabular}\par}\smallskip 
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Al teatre de l'escola hi ha \textbf{432} cadires col·locades en \textbf{18} files iguals. Quantes cadires hi ha en cada fila? \resp{2.2cm}{24 cadires}\ifsol\par\solt{432 : 18 = 24}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Una cooperativa ha collit \textbf{1250 kg} de taronges i les envasa en caixes de \textbf{24 kg}. Quantes caixes s'omplin? \resp{2.2cm}{52 caixes}\ \ Quants kg en sobren? \resp{1.6cm}{2 kg}\ifsol\par\solt{1250 : 24 = 52, residu 2}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Per a la festa de final de curs, l'AMPA ha comprat \textbf{960} gots de paper en paquets de \textbf{48}. Quants paquets ha comprat? Si cada paquet costa 3\,€, quant ha pagat? \resp{2.4cm}{20 paquets}\ \ \resp{1.6cm}{60 €}\ifsol\par\solt{960 : 48 = 20;\quad 20 × 3 = 60 €}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} En Pau ha fet \textbf{945 : 27} i diu que el quocient és 34 i el residu, 27. Fa la prova i li ix bé: $27\times34+27=945$. Però la divisió està malament! Per què? Quina és la divisió correcta?\par\smallskip Quocient: \resp{1.4cm}{35}\quad Residu: \resp{1.4cm}{0}\ifsol\par\solt{El residu (27) no pot ser igual que el divisor (27): encara hi cap una vegada més. 27 × 35 = 945.}\else\par\vspace{1.4cm}\fi
+\end{exbloc}
+
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s2}
+\begin{exbloc}
+\seccio{s2}{2}{Divisions amb divisor de tres xifres}{\faCalculator}
+\ex{1} Fes aquestes divisions i comprova-les amb la prova.\begin{tasks}[after-item-skip=12pt](3)
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.47,-2.62);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {2};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {8};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {5};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {6};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {1};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {3};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.030,0) {6};
+\draw[navy,line width=1.1pt] (1.860,0.46) -- (1.860,-0.2) -- (3.300,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {1};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {7};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {2};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {3};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {6};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {1};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {3};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {6};
+\node[anchor=base,font=\mano,text=solc!55] at (0.310,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (0.380,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {0};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{136 × 21 + 0 = 2856}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.47,-2.62);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {7};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {3};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {8};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {4};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {3};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {1};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.030,0) {2};
+\draw[navy,line width=1.1pt] (1.860,0.46) -- (1.860,-0.2) -- (3.300,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {3};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {6};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {4};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.210,-1.160) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {4};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {4};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {9};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {3};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {6};
+\node[anchor=base,font=\mano,text=solc!55] at (0.310,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-2.320) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {0};
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {8};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{312 × 23 + 208 = 7384}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.47,-2.62);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {9};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {4};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {5};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {0};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.190,0) {2};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {2};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.030,0) {5};
+\draw[navy,line width=1.1pt] (1.860,0.46) -- (1.860,-0.2) -- (3.300,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.190,-0.580) {4};
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {9};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {4};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {5};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {4};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (0.310,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (0.380,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {0};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{225 × 42 + 0 = 9450}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.89,-3.78);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {2};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {5};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {3};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {7};
+\node[anchor=base,font=\large\bfseries] at (1.890,0) {5};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {1};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.030,0) {2};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.450,0) {5};
+\draw[navy,line width=1.1pt] (2.280,0.46) -- (2.280,-0.2) -- (3.720,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (3.030,-0.580) {0};
+\node[anchor=base,font=\large\mano,text=solc] at (3.450,-0.580) {3};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {3};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {7};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (1.150,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (0.800,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {3};
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {7};
+\node[anchor=base,font=\large\mano,text=verd] at (1.890,-2.320) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-2.900) {3};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-2.900) {7};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.890,-2.900) {5};
+\node[anchor=base,font=\mano,text=solc!55] at (0.730,-2.900) {$-$};
+\draw[solc!45,line width=.7pt] (0.800,-3.030) -- (2.120,-3.030);
+\node[anchor=base,font=\large\mano,text=solc] at (1.890,-3.480) {0};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{125 × 203 + 0 = 25\,375}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.89,-3.78);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {4};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {8};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {6};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {0};
+\node[anchor=base,font=\large\bfseries] at (1.890,0) {9};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {2};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.030,0) {4};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.450,0) {3};
+\draw[navy,line width=1.1pt] (2.280,0.46) -- (2.280,-0.2) -- (3.720,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (3.030,-0.580) {0};
+\node[anchor=base,font=\large\mano,text=solc] at (3.450,-0.580) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {4};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {8};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {6};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {0};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (1.150,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (0.800,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {0};
+\node[anchor=base,font=\large\mano,text=verd] at (1.890,-2.320) {9};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.890,-2.900) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (1.570,-2.900) {$-$};
+\draw[solc!45,line width=.7pt] (1.220,-3.030) -- (2.120,-3.030);
+\node[anchor=base,font=\large\mano,text=solc] at (1.890,-3.480) {9};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{243 × 200 + 9 = 48\,609}}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round,baseline=0pt]
+\path (-0.3,0.5) rectangle (3.89,-3.78);
+\node[anchor=base,font=\large\bfseries] at (0.210,0) {6};
+\node[anchor=base,font=\large\bfseries] at (0.630,0) {1};
+\node[anchor=base,font=\large\bfseries] at (1.050,0) {2};
+\node[anchor=base,font=\large\bfseries] at (1.470,0) {5};
+\node[anchor=base,font=\large\bfseries] at (1.890,0) {4};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (2.610,0) {5};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.030,0) {0};
+\node[anchor=base,font=\large\bfseries,text=sc!85!black] at (3.450,0) {7};
+\draw[navy,line width=1.1pt] (2.280,0.46) -- (2.280,-0.2) -- (3.720,-0.2);
+\ifsol
+\node[anchor=base,font=\large\mano,text=solc] at (2.610,-0.580) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (3.030,-0.580) {2};
+\node[anchor=base,font=\large\mano,text=solc] at (3.450,-0.580) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-0.580) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-0.580) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-0.580) {7};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-0.580) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-0.710) -- (1.280,-0.710);
+\node[anchor=base,font=\large\mano,text=solc] at (0.210,-1.160) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (0.630,-1.160) {0};
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-1.160) {5};
+\node[anchor=base,font=\large\mano,text=verd] at (1.470,-1.160) {5};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.210,-1.740) {1};
+\node[anchor=base,font=\large\mano,text=solc!55] at (0.630,-1.740) {0};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.050,-1.740) {1};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.470,-1.740) {4};
+\node[anchor=base,font=\mano,text=solc!55] at (-0.110,-1.740) {$-$};
+\draw[solc!45,line width=.7pt] (-0.040,-1.870) -- (1.700,-1.870);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-2.320) {4};
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-2.320) {1};
+\node[anchor=base,font=\large\mano,text=verd] at (1.890,-2.320) {4};
+\node[anchor=base,font=\large\mano,text=solc!55] at (1.890,-2.900) {0};
+\node[anchor=base,font=\mano,text=solc!55] at (1.570,-2.900) {$-$};
+\draw[solc!45,line width=.7pt] (0.800,-3.030) -- (2.120,-3.030);
+\node[anchor=base,font=\large\mano,text=solc] at (1.050,-3.480) {4};
+\node[anchor=base,font=\large\mano,text=solc] at (1.470,-3.480) {1};
+\node[anchor=base,font=\large\mano,text=solc] at (1.890,-3.480) {4};
+\fi
+\end{tikzpicture}\\[3pt]{\small Prova:}\\[1pt]{\footnotesize \resp{3.2cm}{507 × 120 + 414 = 61\,254}}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} \textbf{Tanteja.} Arredoneix el divisor a les centenes i estima quina és la primera xifra del quocient. Després, comprova-ho multiplicant: de vegades cal canviar-la!\begin{tasks}[after-item-skip=8pt](2)
+  \task $1874 : 312$\quad 312 $\approx$ 300\\[3pt]Estimació: \resp{0.9cm}{6}\quad Xifra correcta: \resp{0.9cm}{6}
+  \task $2450 : 489$\quad 489 $\approx$ 500\\[3pt]Estimació: \resp{0.9cm}{4}\quad Xifra correcta: \resp{0.9cm}{5}
+  \task $3150 : 625$\quad 625 $\approx$ 600\\[3pt]Estimació: \resp{0.9cm}{5}\quad Xifra correcta: \resp{0.9cm}{5}
+  \task $1596 : 228$\quad 228 $\approx$ 200\\[3pt]Estimació: \resp{0.9cm}{7}\quad Xifra correcta: \resp{0.9cm}{7}
+\end{tasks}\ifsol\par\solt{b) 4 × 489 = 1956 i sobren 494, que és més que 489: hi cap una vegada més. 5 × 489 = 2445.\quad c) 6 × 625 = 3750, que es passa de 3150: cal posar 5.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Fes la prova i digues si cada divisió està \textbf{bé} (B) o \textbf{malament} (M).\begin{tasks}[](1)
+  \task \vf{B}\ \ $4368 : 182$ \ $\rightarrow$\ quocient 24, residu 0
+  \task \vf{M}\ \ $5000 : 125$ \ $\rightarrow$\ quocient 4, residu 0
+  \task \vf{B}\ \ $8765 : 403$ \ $\rightarrow$\ quocient 21, residu 302
+  \task \vf{B}\ \ $6200 : 150$ \ $\rightarrow$\ quocient 41, residu 50
+  \task \vf{M}\ \ $3900 : 260$ \ $\rightarrow$\ quocient 14, residu 260
+\end{tasks}\ifsol\par\solt{b) 125 × 4 = 500, no 5000 (el quocient és 40).\quad e) el residu no pot ser 260, igual que el divisor: 3900 : 260 = 15.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Una fàbrica de galetes fa \textbf{15\,840} galetes cada dia i les envasa en caixes de \textbf{120}. Quantes caixes omplin cada dia? \resp{2.4cm}{132 caixes}\ifsol\par\solt{15\,840 : 120 = 132}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Un avió ha volat de València a Buenos Aires: \textbf{9576 km}. Si ha recorregut \textbf{798 km} cada hora, quantes hores ha durat el vol? \resp{2cm}{12 hores}\ifsol\par\solt{9576 : 798 = 12}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} En una divisió el divisor és \textbf{215}, el quocient \textbf{36} i el residu \textbf{148}. Quin és el dividend? \resp{1.8cm}{7888}\par\smallskip Quin és el residu més gran que pot tindre una divisió entre 215? \resp{1.6cm}{214}\ifsol\par\solt{215 × 36 + 148 = 7740 + 148 = 7888}\fi
+\end{exbloc}
+
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s3}
+\begin{exbloc}
+\seccio{s3}{3}{Problemes amb diverses operacions}{\faPuzzlePiece}
+\ex{1} A la papereria, el Joan compra \textbf{3 llibretes} de \textbf{4\,€} cadascuna i un \textbf{estoig} de \textbf{9\,€}. Paga amb un bitllet de \textbf{50\,€}. Quant li tornen?\begin{tasks}[](3)
+  \task Llibretes: \resp{2cm}{3 × 4 = 12 €}
+  \task Total: \resp{2cm}{12 + 9 = 21 €}
+  \task Li tornen: \resp{2cm}{50 − 21 = 29 €}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} \textbf{Què fem amb el residu?} En les tres situacions es fa la mateixa divisió: $220 : 50 = 4$, residu 20. Respon cada pregunta.\begin{tasks}[](1)
+  \task \faBus\ \ 220 alumnes van al Bioparc en autobusos de 50 places. Quants autobusos calen? \resp{1.8cm}{5}
+  \task \faIcon{ticket-alt}\ \ Tens 220\,€ i cada entrada del parc aquàtic val 50\,€. Quantes entrades pots comprar? \resp{1.8cm}{4}
+  \task \faCandyCane\ \ Repartim 220 caramels entre 50 xiquets, tots iguals. Quants caramels sobren? \resp{1.8cm}{20}
+\end{tasks}\recorda{Mira bé què et pregunten: de vegades cal \textbf{un més} que el quocient, de vegades n'hi ha prou amb el \textbf{quocient} i de vegades et pregunten el \textbf{residu}.}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} A l'excursió a la granja escola van \textbf{128 alumnes} i \textbf{9 mestres}. Els autobusos tenen \textbf{55 places} i cada autobús costa \textbf{280\,€}.\begin{tasks}[](1)
+  \task Quants autobusos calen? \resp{5.6cm}{128 + 9 = 137;\ 137 : 55 = 2, residu 27 → 3 autobusos}
+  \task Quant costen els autobusos? \resp{3cm}{3 × 280 = 840 €}
+  \task L'escola en paga 200\,€ i la resta es reparteix entre els alumnes. Quant paga cada alumne? \resp{4.6cm}{840 − 200 = 640;\ 640 : 128 = 5 €}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} A la piscina municipal, un \textbf{abonament de 12 entrades} costa \textbf{48\,€} i una \textbf{entrada solta}, \textbf{6\,€}. Quant s'estalvia en cada entrada si compres l'abonament? I en total?\begin{tasks}[](2)
+  \task En cada entrada: \resp{3.6cm}{48 : 12 = 4;\ 6 − 4 = 2 €}
+  \task En total: \resp{2.6cm}{2 × 12 = 24 €}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} En les \textbf{4} primeres setmanes del curs, l'escola ha arreplegat \textbf{1344 taps} de plàstic per a una campanya solidària. Si continua arreplegant-ne els mateixos cada setmana, quants en tindrà al final del curs, que té \textbf{36 setmanes}? \resp{2.4cm}{12\,096 taps}\ifsol\par\solt{1344 : 4 = 336 taps cada setmana;\quad 336 × 36 = 12\,096}\fi\ifsol\else\par\vspace{1.6cm}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} La Laia vol comprar una bicicleta de \textbf{324\,€}. Ja té \textbf{84\,€} estalviats i cada setmana n'estalvia \textbf{15}. Quantes setmanes ha d'estalviar encara? \resp{2.4cm}{16 setmanes}\ifsol\par\solt{324 − 84 = 240 € li falten;\quad 240 : 15 = 16}\fi\ifsol\else\par\vspace{1.6cm}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} Al terrat de l'escola hi ha \textbf{48 plaques solars} iguals, que produeixen \textbf{13\,440 kWh} d'electricitat a l'any. Quant produeix cada placa? Si en posen \textbf{12 més}, quanta electricitat produiran en total?\begin{tasks}[](2)
+  \task Cada placa: \resp{3.4cm}{13\,440 : 48 = 280 kWh}
+  \task En total: \resp{4.2cm}{60 × 280 = 16\,800 kWh}
+\end{tasks}\ifsol\else\par\vspace{1.2cm}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} En una \textbf{cursa solidària}, cada volta a la pista fa \textbf{400 m}. Hi corren \textbf{45 alumnes} i cadascun fa \textbf{10 voltes}. Un patrocinador dona \textbf{3\,€} per cada quilòmetre que corren entre tots. Quants diners es recapten? (1 km = 1000 m) \resp{2cm}{540 €}\ifsol\par\solt{400 × 10 = 4000 m cada alumne;\quad 4000 × 45 = 180\,000 m;\quad 180\,000 : 1000 = 180 km;\quad 180 × 3 = 540 €}\fi\ifsol\else\par\vspace{1.8cm}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} \textbf{Inventa} un problema de la vida real que es resolga amb aquestes dues operacions: \quad $25\times12=300$ \quad i \quad $300:4=75$.\ifsol\par\solt{Resposta oberta. Per exemple: «Una classe compra 25 caixes de 12 retoladors i els reparteix entre 4 classes. Quants retoladors rep cada classe?» (75)}\else\par\vspace{2.2cm}\fi
+\end{exbloc}
+
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s4}
+\begin{exbloc}
+\seccio{s4}{4}{Múltiples d'un nombre}{\faFrog}
+\ex{1} Escriu els \textbf{8 primers múltiples} de cada nombre (sense comptar el 0).\begin{tasks}[](1)
+  \task 6: \ \resp{11cm}{6, 12, 18, 24, 30, 36, 42, 48}
+  \task 9: \ \resp{11cm}{9, 18, 27, 36, 45, 54, 63, 72}
+  \task 12: \ \resp{11cm}{12, 24, 36, 48, 60, 72, 84, 96}
+  \task 25: \ \resp{11cm}{25, 50, 75, 100, 125, 150, 175, 200}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} Marca amb una creu els nombres que són \textbf{múltiples de 7}.\begin{tasks}[](8)
+  \task 21\\[2pt]\marca{1}
+  \task 36\\[2pt]\marca{0}
+  \task 49\\[2pt]\marca{1}
+  \task 54\\[2pt]\marca{0}
+  \task 63\\[2pt]\marca{1}
+  \task 70\\[2pt]\marca{1}
+  \task 85\\[2pt]\marca{0}
+  \task 98\\[2pt]\marca{1}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Divideix per a saber si el primer nombre és \textbf{múltiple} del segon. Encercla \textbf{Sí} o \textbf{No}.\begin{tasks}[](2)
+  \task 96 és múltiple de 8?\ \ \sino{1}\ifsol\\\solt{\small 96 : 8 = 12}\fi
+  \task 135 és múltiple de 15?\ \ \sino{1}\ifsol\\\solt{\small 135 : 15 = 9}\fi
+  \task 152 és múltiple de 12?\ \ \sino{0}\ifsol\\\solt{\small 152 : 12 = 12, residu 8}\fi
+  \task 1000 és múltiple de 25?\ \ \sino{1}\ifsol\\\solt{\small 1000 : 25 = 40}\fi
+\end{tasks}\recorda{Un nombre és múltiple d'un altre si la divisió és \textbf{exacta} (residu 0).}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} L'autobús de la línia 5 ix de la parada a les \textbf{8:00} i en passa un \textbf{cada 15 minuts}. Escriu les hores de pas fins a les 9:30.\par\smallskip{\centering \resp{13cm}{8:00,\ \ 8:15,\ \ 8:30,\ \ 8:45,\ \ 9:00,\ \ 9:15,\ \ 9:30}\par}\smallskip Si arribes a la parada a les 9:20, quant hauràs d'esperar? \resp{2.2cm}{10 minuts}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Les entrades d'un concert només es venen en \textbf{grups de 4}. Es poden comprar exactament\ldots\begin{tasks}[](3)
+  \task 30 entrades?\ \ \sino{0}
+  \task 36 entrades?\ \ \sino{1}
+  \task 100 entrades?\ \ \sino{1}
+\end{tasks}\ifsol\par\solt{Només si el nombre és múltiple de 4: 36 = 4 × 9 i 100 = 4 × 25, però 30 : 4 = 7, residu 2.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} La Laia va a la piscina \textbf{cada 3 dies} i el Pau, \textbf{cada 4 dies}. Hui (dia 0) s'hi han trobat. Escriu els dies que hi va cadascú fins al dia 30 i encercla els dies que coincideixen.\begin{tasks}[](1)
+  \task Laia: \resp{12cm}{3, 6, 9, \cerc{12}, 15, 18, 21, \cerc{24}, 27, 30}
+  \task Pau: \ \resp{12cm}{4, 8, \cerc{12}, 16, 20, \cerc{24}, 28}
+\end{tasks}Cada quants dies coincideixen? \resp{2.2cm}{cada 12 dies}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} Pinta de \textbf{roig} els múltiples de \textbf{4} i de \textbf{blau} els múltiples de \textbf{6}. Quins nombres tenen els dos colors? \resp{4cm}{12, 24, 36, 48}\par\smallskip{\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (0.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (0.50,0.43) {1};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (1.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (1.50,0.43) {2};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (2.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (2.50,0.43) {3};
+\ifsol\fill[red!45] (3.04,0.04) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (3.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (3.50,0.43) {4};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (4.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (4.50,0.43) {5};
+\ifsol\fill[blau!45] (5.04,0.04) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (5.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (5.50,0.43) {6};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (6.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (6.50,0.43) {7};
+\ifsol\fill[red!45] (7.04,0.04) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (7.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (7.50,0.43) {8};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (8.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (8.50,0.43) {9};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (9.04,0.04) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (9.50,0.43) {10};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (0.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (0.50,-0.42) {11};
+\ifsol\fill[red!55] (1.04,-0.81) -- ++(0.92,0) -- ++(0,0.77) -- cycle;\fill[blau!60] (1.04,-0.81) -- ++(0,0.77) -- ++(0.92,0) -- cycle;\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (1.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (1.50,-0.42) {12};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (2.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (2.50,-0.42) {13};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (3.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (3.50,-0.42) {14};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (4.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (4.50,-0.42) {15};
+\ifsol\fill[red!45] (5.04,-0.81) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (5.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (5.50,-0.42) {16};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (6.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (6.50,-0.42) {17};
+\ifsol\fill[blau!45] (7.04,-0.81) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (7.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (7.50,-0.42) {18};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (8.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (8.50,-0.42) {19};
+\ifsol\fill[red!45] (9.04,-0.81) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (9.04,-0.81) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (9.50,-0.42) {20};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (0.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (0.50,-1.27) {21};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (1.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (1.50,-1.27) {22};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (2.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (2.50,-1.27) {23};
+\ifsol\fill[red!55] (3.04,-1.66) -- ++(0.92,0) -- ++(0,0.77) -- cycle;\fill[blau!60] (3.04,-1.66) -- ++(0,0.77) -- ++(0.92,0) -- cycle;\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (3.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (3.50,-1.27) {24};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (4.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (4.50,-1.27) {25};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (5.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (5.50,-1.27) {26};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (6.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (6.50,-1.27) {27};
+\ifsol\fill[red!45] (7.04,-1.66) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (7.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (7.50,-1.27) {28};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (8.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (8.50,-1.27) {29};
+\ifsol\fill[blau!45] (9.04,-1.66) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (9.04,-1.66) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (9.50,-1.27) {30};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (0.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (0.50,-2.12) {31};
+\ifsol\fill[red!45] (1.04,-2.51) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (1.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (1.50,-2.12) {32};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (2.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (2.50,-2.12) {33};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (3.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (3.50,-2.12) {34};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (4.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (4.50,-2.12) {35};
+\ifsol\fill[red!55] (5.04,-2.51) -- ++(0.92,0) -- ++(0,0.77) -- cycle;\fill[blau!60] (5.04,-2.51) -- ++(0,0.77) -- ++(0.92,0) -- cycle;\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (5.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (5.50,-2.12) {36};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (6.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (6.50,-2.12) {37};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (7.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (7.50,-2.12) {38};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (8.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (8.50,-2.12) {39};
+\ifsol\fill[red!45] (9.04,-2.51) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (9.04,-2.51) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (9.50,-2.12) {40};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (0.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (0.50,-2.97) {41};
+\ifsol\fill[blau!45] (1.04,-3.36) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (1.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (1.50,-2.97) {42};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (2.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (2.50,-2.97) {43};
+\ifsol\fill[red!45] (3.04,-3.36) rectangle ++(0.92,0.77);\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (3.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (3.50,-2.97) {44};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (4.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (4.50,-2.97) {45};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (5.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (5.50,-2.97) {46};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (6.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (6.50,-2.97) {47};
+\ifsol\fill[red!55] (7.04,-3.36) -- ++(0.92,0) -- ++(0,0.77) -- cycle;\fill[blau!60] (7.04,-3.36) -- ++(0,0.77) -- ++(0.92,0) -- cycle;\fi\draw[sc!60,line width=.6pt,rounded corners=2pt] (7.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (7.50,-2.97) {48};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (8.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (8.50,-2.97) {49};
+\draw[sc!60,line width=.6pt,rounded corners=2pt] (9.04,-3.36) rectangle ++(0.92,0.77);\node[font=\small\bfseries] at (9.50,-2.97) {50};
+\end{tikzpicture}\par}\smallskip \ifsol\solt{Són els \textbf{múltiples comuns} de 4 i de 6 (fins a 50).}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} \textbf{Endevina, endevinalla.} Sóc un múltiple de 9 que està entre 50 i 70, i també sóc múltiple de 6. Qui sóc? \resp{1.6cm}{54}\ifsol\par\solt{Múltiples de 9 entre 50 i 70: 54 i 63. Només 54 és múltiple de 6 (6 × 9 = 54).}\fi
+\end{exbloc}
+
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s5}
+\begin{exbloc}
+\seccio{s5}{5}{Divisors d'un nombre}{\faThLarge}
+\ex{1} Escriu \textbf{tots} els divisors de cada nombre. Truc: busca'ls per parelles ($1\times12$, $2\times6$\ldots).\begin{tasks}[](1)
+  \task 12: \ \resp{9cm}{1, 2, 3, 4, 6, 12}
+  \task 18: \ \resp{9cm}{1, 2, 3, 6, 9, 18}
+  \task 20: \ \resp{9cm}{1, 2, 4, 5, 10, 20}
+  \task 30: \ \resp{9cm}{1, 2, 3, 5, 6, 10, 15, 30}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} És divisor? Encercla \textbf{Sí} o \textbf{No}.\begin{tasks}[](2)
+  \task 7 és divisor de 56?\ \ \sino{1}
+  \task 8 és divisor de 60?\ \ \sino{0}
+  \task 15 és divisor de 90?\ \ \sino{1}
+  \task 12 és divisor de 100?\ \ \sino{0}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Amb \textbf{24 rajoles quadrades} volem fer un terra rectangular. Dibuixa al quadriculat tots els rectangles que es poden fer (el de $4\times6$ i el de $6\times4$ compten com un de sol). Quins són els divisors de 24?\par\smallskip{\centering \begin{tikzpicture}[x=0.5cm,y=0.5cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\draw[gridc,line width=.35pt,step=1] (0,0) grid (34,12);
+\draw[gridc!70!navy,line width=.6pt,rounded corners=1pt] (0,0) rectangle (34,12);
+\ifsol
+\filldraw[fill=solc!20,draw=solc,line width=1.3pt] (1,10) rectangle ++(24,1);
+\node[font=\small\bfseries\mano,text=solc,anchor=south west] at (1,11) {1 × 24};
+\filldraw[fill=solc!20,draw=solc,line width=1.3pt] (1,6) rectangle ++(12,2);
+\node[font=\small\bfseries\mano,text=solc,anchor=south west] at (1,8) {2 × 12};
+\filldraw[fill=solc!20,draw=solc,line width=1.3pt] (15,5) rectangle ++(8,3);
+\node[font=\small\bfseries\mano,text=solc,anchor=south west] at (15,8) {3 × 8};
+\filldraw[fill=solc!20,draw=solc,line width=1.3pt] (25,4) rectangle ++(6,4);
+\node[font=\small\bfseries\mano,text=solc,anchor=south west] at (25,8) {4 × 6};
+\fi
+\end{tikzpicture}\par}\smallskip Divisors de 24: \resp{8cm}{1, 2, 3, 4, 6, 8, 12, 24}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} A la classe de 5é hi ha \textbf{28 alumnes}. La mestra vol fer equips amb el mateix nombre d'alumnes, sense que en sobre cap. Com els pot fer? (Més d'un equip i més d'un alumne per equip.)\begin{tasks}[](2)
+  \task \resp{5.5cm}{2 equips de 14}
+  \task \resp{5.5cm}{4 equips de 7}
+  \task \resp{5.5cm}{7 equips de 4}
+  \task \resp{5.5cm}{14 equips de 2}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Fes servir els \textbf{criteris de divisibilitat} i marca amb una creu per quins nombres és divisible cadascun.\par\smallskip{\centering \renewcommand{\arraystretch}{1.45}\begin{tabular}{|c|c|c|c|c|}\hline\rowcolor{sc!18} & \textbf{2} & \textbf{3} & \textbf{5} & \textbf{10}\\\hline \textbf{120} & \marca{1} & \marca{1} & \marca{1} & \marca{1}\\\hline \textbf{345} & \marca{0} & \marca{1} & \marca{1} & \marca{0}\\\hline \textbf{512} & \marca{1} & \marca{0} & \marca{0} & \marca{0}\\\hline \textbf{2730} & \marca{1} & \marca{1} & \marca{1} & \marca{1}\\\hline \textbf{1001} & \marca{0} & \marca{0} & \marca{0} & \marca{0}\\\hline \end{tabular}\par}\smallskip \recorda{Per \textbf{2}: acaba en 0, 2, 4, 6 o 8. \ Per \textbf{3}: la suma de les xifres és múltiple de 3. \ Per \textbf{5}: acaba en 0 o 5. \ Per \textbf{10}: acaba en 0.}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} Per a l'esmorzar solidari tenim \textbf{36 magdalenes} i \textbf{48 galetes}. Volem fer safates iguals, totes amb les mateixes magdalenes i les mateixes galetes, sense que en sobre cap. Quantes safates podem fer, com a màxim? \resp{2.2cm}{12 safates}\par\smallskip Què hi haurà en cada safata? \resp{5.6cm}{3 magdalenes i 4 galetes}\ifsol\par\solt{Divisors de 36: 1, 2, 3, 4, 6, 9, 12, 18, 36. Divisors de 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48. El més gran que tenen en comú és 12.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} Un \textbf{nombre primer} només té dos divisors: l'1 i ell mateix. Encercla els nombres primers.\par\smallskip{\centering \enc{2}{1}\quad\enc{9}{0}\quad\enc{11}{1}\quad\enc{15}{0}\quad\enc{17}{1}\quad\enc{21}{0}\quad\enc{23}{1}\quad\enc{27}{0}\par}\smallskip \ifsol\par\solt{9 = 3 × 3,\ 15 = 3 × 5,\ 21 = 3 × 7 i 27 = 3 × 9 tenen més divisors.}\fi
+\end{exbloc}
+
+\vfill
+\begin{center}\color{muted}\small\faCheckCircle[regular]\ \ Molt bé! Si et costa algun exercici, torna a mirar els apunts interactius de la unitat.\end{center}
+
+\end{document}
