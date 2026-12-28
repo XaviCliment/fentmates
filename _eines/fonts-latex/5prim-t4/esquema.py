@@ -428,7 +428,6 @@ def doc():
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
-\fancyfoot[L]{\raisebox{-0.32\height}{\includegraphics[height=0.62cm]{logo-gva.png}}}
 \fancyfoot[R]{\scriptsize\color{muted}''' + t + T(' · Unitat 4 · 5é de Primària', r' · Unidad 4 · 5\textsuperscript{o} de Primaria') + r'''\qquad\href{https://creativecommons.org/licenses/by-nc-sa/4.0/''' + T('deed.ca', 'deed.es') + r'''}{\ccbyncsa}\ \ CC BY-NC-SA 4.0 · fentmates.org\qquad\small\thepage}
 \begin{document}
 \capcalera{''' + T('Matemàtiques', 'Matemáticas') + '}{' + T(r'5é\\Primària', r'5\textsuperscript{o}\\Primaria') + '}{' + T('Esquema per a repassar · Unitat 4', 'Esquema para repasar · Unidad 4') + '}{' + T('Les figures geomètriques', 'Las figuras geométricas') + r'''}
