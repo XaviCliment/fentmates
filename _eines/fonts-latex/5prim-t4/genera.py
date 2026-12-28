@@ -605,7 +605,6 @@ def preamble(sol):
 \fmcurs{5prim}
 % primera pàgina: només el logo de la Generalitat al peu (aquesta fitxa no és d'un centre concret)
 \fancypagestyle{primera}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
-  \fancyfoot[L]{\raisebox{-0.32\height}{\includegraphics[height=0.78cm]{logo-gva.png}}}
   \fancyfoot[R]{\scriptsize\color{muted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/''' + T('deed.ca', 'deed.es') + r'''}{\ccbyncsa}\ \ CC BY-NC-SA 4.0 · fentmates.org\qquad\small\thepage}}
 
 % ---------- apartats amb el color de cada punt dels apunts ----------
