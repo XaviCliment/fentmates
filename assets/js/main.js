@@ -475,18 +475,20 @@
   }
 
   /* Cursos amb sections: true -> dins de la unitat, els materials van en columnes
-     per apartat (Apunts, Exercicis, PAU, Calculadora). Els apartats buits no es mostren. */
+     per apartat (Apunts, Vídeos, Exercicis, PAU, Calculadora). Els apartats buits no es mostren. */
   var SECTIONS = [
     { k: "notes", c: "#4e81bd", ill: "notes" },
+    { k: "video", c: "#d64550", ill: "video" },
     { k: "exercises", c: "#f79645", ill: "worksheet" },
     { k: "pau", c: "#8064a1", ill: "pau" },
     { k: "calc", c: "#2bb3a3", ill: "calc" }
   ];
   function sectionOf(it) {
     if (it.type === "calc") return "calc";
+    if (it.type === "video") return "video";
     if (it.type === "exam") return "pau";
     if (it.type === "exercises") return /pau/i.test(tx(it.title)) ? "pau" : "exercises";
-    return "notes"; // apunts, vídeos i recursos
+    return "notes"; // apunts i recursos
   }
   function sectionsHTML(items) {
     var gs = SECTIONS.map(function (s) {

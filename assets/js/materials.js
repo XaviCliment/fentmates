@@ -25,7 +25,7 @@
    Cursos amb byBlock: true -> les targetes de les unitats s'agrupen per bloc, amb un títol
    per bloc; les unitats de block: "all" (Resum teòric) van a dalt en una franja ampla.
    Cursos amb sections: true -> dins de cada unitat, els materials es reparteixen en
-   columnes: Apunts (notes, video, resource), Exercicis (exercises), PAU (exercises amb
+   columnes: Apunts (notes, resource), Vídeos (video), Exercicis (exercises), PAU (exercises amb
    «PAU» al títol i exam) i Calculadora (calc).
    Per afegir un curs nou: copia un bloc de LEVELS, canvia la clau
    i crea una pàgina .html com 3eso.html amb data-level="clau-nova".
