@@ -47,9 +47,9 @@ window.LEVELS = {
     sections: true,   // dins de cada unitat: columnes Apunts / Exercicis
     name: { va: "5é de Primària", es: "5º de Primaria", en: "5th Primary (Year 6)" },
     desc: {
-      va: "La divisió, múltiples i divisors, i geometria per a tocar: triangles, quadrilàters, circumferències, simetries i translacions.",
-      es: "La división, múltiplos y divisores, y geometría para tocar: triángulos, cuadriláteros, circunferencias, simetrías y traslaciones.",
-      en: "Division, multiples and factors, plus hands-on geometry: triangles, quadrilaterals, circles, symmetry and translations."
+      va: "La divisió, múltiples i divisors, fraccions, i geometria per a tocar: triangles, quadrilàters, circumferències, simetries i translacions.",
+      es: "La división, múltiplos y divisores, fracciones, y geometría para tocar: triángulos, cuadriláteros, circunferencias, simetrías y traslaciones.",
+      en: "Division, multiples and factors, fractions, plus hands-on geometry: triangles, quadrilaterals, circles, symmetry and translations."
     },
     units: [
       {
@@ -70,6 +70,16 @@ window.LEVELS = {
           { type: "notes", title: { va: "Esquema-resum per a repassar", es: "Esquema-resumen para repasar", en: "Revision summary map" }, desc: { va: "PDF · Mapa conceptual de tota la unitat en 2 pàgines", es: "PDF · Mapa conceptual de toda la unidad en 2 páginas", en: "PDF · Concept map of the whole unit on 2 pages" }, url: { va: "materials/5prim/t4-esquema.pdf", es: "materials/5prim/t4-esquema-es.pdf" }, download: true, date: "2026-12-18" },
           { type: "exercises", title: { va: "Fitxa d'exercicis per practicar", es: "Ficha de ejercicios para practicar", en: "Practice worksheet" }, desc: { va: "PDF · 42 exercicis graduats per nivells de dificultat", es: "PDF · 42 ejercicios graduados por niveles de dificultad", en: "PDF · 42 exercises graded by difficulty" }, url: { va: "materials/5prim/t4-fitxa-exercicis.pdf", es: "materials/5prim/t4-fitxa-exercicis-es.pdf" }, download: true, date: "2026-12-18" },
           { type: "exercises", title: { va: "Solucions de la fitxa d'exercicis", es: "Soluciones de la ficha de ejercicios", en: "Worksheet solutions" }, desc: { va: "PDF · Solucions dels 42 exercicis", es: "PDF · Soluciones de los 42 ejercicios", en: "PDF · Solutions to all 42 exercises" }, url: { va: "materials/5prim/t4-fitxa-solucions.pdf", es: "materials/5prim/t4-fitxa-solucions-es.pdf" }, download: true, hidden: true, date: "2026-12-18" }
+        ]
+      },
+      {
+        num: "5", ill: "fraccions", block: "ari",
+        title: { va: "Les fraccions. Comparació", es: "Las fracciones. Comparación", en: "Fractions. Comparing fractions" },
+        items: [
+          { type: "notes", title: { va: "Apunts interactius de la unitat", es: "Apuntes interactivos de la unidad", en: "Interactive unit notes" }, desc: { va: "Per a la pissarra digital: la fàbrica de fraccions, el comparador, la cursa dels animals i problemes", es: "Para la pizarra digital: la fábrica de fracciones, el comparador, la carrera de los animales y problemas", en: "For the interactive whiteboard: the fraction factory, the comparer, the animal race and problems" }, url: "materials/5prim/fraccions.html", date: "2026-12-30" },
+          { type: "notes", title: { va: "Esquema-resum per a repassar", es: "Esquema-resumen para repasar", en: "Revision summary map" }, desc: { va: "PDF · Mapa conceptual de tota la unitat en 2 pàgines", es: "PDF · Mapa conceptual de toda la unidad en 2 páginas", en: "PDF · Concept map of the whole unit on 2 pages" }, url: { va: "materials/5prim/t5-esquema.pdf", es: "materials/5prim/t5-esquema-es.pdf" }, download: true, date: "2026-12-30" },
+          { type: "exercises", title: { va: "Fitxa d'exercicis per practicar", es: "Ficha de ejercicios para practicar", en: "Practice worksheet" }, desc: { va: "PDF · 38 exercicis graduats, amb problemes de la vida real", es: "PDF · 38 ejercicios graduados, con problemas de la vida real", en: "PDF · 38 graded exercises, with real-life problems" }, url: { va: "materials/5prim/t5-fitxa-exercicis.pdf", es: "materials/5prim/t5-fitxa-exercicis-es.pdf" }, download: true, date: "2026-12-30" },
+          { type: "exercises", title: { va: "Solucions de la fitxa d'exercicis", es: "Soluciones de la ficha de ejercicios", en: "Worksheet solutions" }, desc: { va: "PDF · Solucions dels 38 exercicis", es: "PDF · Soluciones de los 38 ejercicios", en: "PDF · Solutions to all 38 exercises" }, url: { va: "materials/5prim/t5-fitxa-solucions.pdf", es: "materials/5prim/t5-fitxa-solucions-es.pdf" }, download: true, hidden: true, date: "2026-12-30" }
         ]
       }
     ]

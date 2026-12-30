@@ -250,6 +250,23 @@ el de la unitat 4, en dues pàgines A4 apaïsades. La primera és la divisió: d
 zeros del quocient, problemes i què fem amb el residu. La segona són els múltiples, els divisors i els criteris de
 divisibilitat.
 
+La unitat 5, «Les fraccions. Comparació», es fa igual. Els apunts (`materials/5prim/fraccions.html`) es generen amb
+`_eines/apunts/5prim-fraccions/build.py`; a `page.html` les fraccions s'escriuen `[[3/4]]`. Els ginys són aquests:
+
+- la fàbrica de fraccions, el nom de cada denominador, i jocs de lectura i de fraccions de la vida real;
+- comparació amb la unitat (pròpies, impròpies o iguals a 1), amb pizzes i recta, i «En tens prou amb una unitat?»;
+- comparador de fraccions, joc de signes, crear fraccions majors o menors, la cursa dels animals i problemes;
+- fracció d'un nombre repartint objectes, pràctica, triar premi i problemes pas a pas.
+
+Només es comparen sense dibuix fraccions amb el mateix denominador o el mateix numerador. La fitxa
+(`_eines/fonts-latex/5prim-t5/genera.py`) té 38 exercicis en 4 apartats i l'esquema (`esquema.py`), dues pàgines. Es
+compilen com els de les altres unitats.
+
+```
+python3 _eines/apunts/5prim-fraccions/build.py
+cd _eines/fonts-latex/5prim-t5 && python3 genera.py && python3 genera-es.py && python3 esquema.py && python3 esquema-es.py
+```
+
 ## Apunts interactius generats
 
 Els apunts de 1r ESO es generen amb `_eines/apunts/1eso-tN/build.py` (contingut), `app.js` (ginys)

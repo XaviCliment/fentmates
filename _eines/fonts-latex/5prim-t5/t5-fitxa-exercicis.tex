@@ -1,0 +1,631 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[catalan]{babel}
+\usepackage[lining]{nunito}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{textcomp}
+\DeclareUnicodeCharacter{2212}{\textminus}
+\usepackage[a4paper,top=2.2cm,bottom=2.1cm,left=1.7cm,right=1.7cm,headheight=1.3cm,headsep=0.4cm,footskip=1cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{fontawesome5}
+\usepackage{ccicons}
+\usepackage{fancyhdr}
+\usepackage{tasks}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\usepackage{array}
+\usepackage[hidelinks,pdftitle={Fitxa d'exercicis de la unitat 5: Les fraccions. Comparació. 5é de Primària},pdfsubject={Matemàtiques 5é de Primària},pdfkeywords={fraccions, numerador, denominador, fracció pròpia, fracció impròpia, comparació de fraccions, fracció d'un nombre}]{hyperref}
+
+\definecolor{navy}{HTML}{1B2748}
+\definecolor{muted}{HTML}{5D6685}
+\definecolor{soft}{HTML}{FDF2F8}
+\definecolor{gridc}{HTML}{9CC7EA}
+\definecolor{solc}{HTML}{1D4ED8}
+\definecolor{amb}{HTML}{F59E0B}
+\definecolor{blau}{HTML}{2563EB}
+\definecolor{verd}{HTML}{16A34A}
+\definecolor{lila}{HTML}{9333EA}
+\definecolor{s1}{HTML}{3B82F6}
+\definecolor{s2}{HTML}{8B5CF6}
+\definecolor{s3}{HTML}{F97316}
+\definecolor{s4}{HTML}{16A34A}
+\colorlet{sc}{s1}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.1}
+\settasks{label=\alph*), label-format=\bfseries\color{sc}, label-width=1.3em, item-indent=1.8em, column-sep=0.6em, after-item-skip=6pt, before-skip=4pt, after-skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small\color{muted}Fitxa d'exercicis · Unitat 5 · 5é de Primària}
+\fancyfoot[L]{\scriptsize\color{muted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ CC BY-NC-SA 4.0 · fentmates.org}
+\fancyfoot[R]{\small\color{muted}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\seccio}[2]{}
+\newcommand{\estrelles}[1]{}
+
+\def\fmneed{16}
+\input{../comu/fentmates.tex}
+\fmcurs{5prim}
+% primera pàgina: només el logo de la Generalitat al peu (aquesta fitxa no és d'un centre concret)
+\fancypagestyle{primera}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[R]{\scriptsize\color{muted}\href{https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca}{\ccbyncsa}\ \ CC BY-NC-SA 4.0 · fentmates.org\qquad\small\thepage}}
+
+% ---------- apartats amb el color de cada punt dels apunts ----------
+\renewcommand{\seccio}[4]{\colorlet{sc}{#1}%
+  \begin{tcolorbox}[colback=#1,colframe=#1,coltext=white,arc=3mm,boxrule=0pt,left=2.5mm,right=3mm,top=1.6mm,bottom=1.6mm]
+  \tikz[baseline=(n.base)]\node[circle,fill=white,text=#1,font=\large\bfseries,inner sep=1.5pt,minimum size=1.7em](n){#2};\ \ {\Large\bfseries #3}\hfill{\Large #4}
+  \end{tcolorbox}\par\vspace{4pt}}
+% cada exercici va sencer en una caixa: no es parteix mai entre dues pàgines
+\newenvironment{exbloc}{\par\medskip\noindent\vbox\bgroup\hsize\linewidth\parskip4pt\lineskiplimit3pt\lineskip5pt\relax}{\par\egroup\par}
+\renewcommand{\estrelles}[1]{{\color{sc}\ifcase#1\or\faStar\faStar[regular]\faStar[regular]\or\faStar\faStar\faStar[regular]\or\faStar\faStar\faStar\fi}}
+\newcounter{exer}
+\newcommand{\ex}[1]{\stepcounter{exer}\noindent
+  \tikz[baseline=(b.base)]\node[fill=sc,text=white,rounded corners=3pt,font=\bfseries,inner sep=3pt,minimum width=1.7em](b){\theexer};\ \ {\small\estrelles{#1}}\ \ }
+\newcommand{\recorda}[1]{\par\smallskip\begin{tcolorbox}[colback=sc!7,colframe=sc!55,arc=2.5mm,boxrule=0.6pt,left=2.5mm,right=2.5mm,top=1mm,bottom=1mm]\small{\color{sc}\faLightbulb[regular]}\ \textbf{Recorda:}\ #1\end{tcolorbox}}
+
+% ---------- respostes ----------
+\newif\ifsol
+\newcommand{\mano}{\fontfamily{ComicNeue-TLF}\fontseries{b}\selectfont}
+\newlength{\fmw}
+\newcommand{\resp}[2]{\ifsol\settowidth{\fmw}{\mano #2}\ifdim\fmw<#1\setlength{\fmw}{#1}\else\addtolength{\fmw}{3mm}\fi\underline{\makebox[\fmw][c]{\mano\color{solc}#2}}\else\underline{\makebox[#1]{\rule{0pt}{1.2em}}}\fi}
+\newcommand{\solt}[1]{{\mano\color{solc}#1}}
+% fraccions: \fr escrita, \fresp per a completar (dos quadres), \frn només el numerador i \frd només el denominador
+\newcommand{\fr}[2]{\ensuremath{\dfrac{\text{\bfseries\,#1\,}}{\text{\bfseries\,#2\,}}}}
+\newcommand{\buit}[1]{\tikz[baseline=(q.base)]\node[draw=sc!80,dashed,line width=.7pt,rounded corners=1.5pt,inner sep=0pt,minimum width=.78cm,minimum height=.56cm](q){\mano\color{solc}\ifsol #1\else\phantom{0}\fi};}
+\newcommand{\pfr}[2]{\ensuremath{\dfrac{\raisebox{2pt}{#1}}{\rule{0pt}{.5cm}#2}}}
+\newcommand{\fresp}[2]{\pfr{\buit{#1}}{\buit{#2}}}
+\newcommand{\frn}[2]{\ensuremath{\dfrac{\raisebox{2pt}{\buit{#1}}}{\text{\bfseries #2}}}}
+\newcommand{\frd}[2]{\ensuremath{\dfrac{\text{\bfseries #1}}{\rule{0pt}{.5cm}\buit{#2}}}}
+\newcommand{\signe}[1]{\tikz[baseline=-3.5pt]{\draw[navy,line width=.8pt] (0,0) circle (.29);\ifsol\node[text=solc,font=\boldmath] at (0,0) {#1};\fi}}
+\newcommand{\caixa}[1]{\tikz[baseline=-3.5pt]{\draw[navy,line width=.8pt,rounded corners=2pt] (0,-0.25) rectangle (0.5,0.25);\ifsol\node[font=\mano,text=solc] at (0.25,0) {#1};\fi}}
+\newcommand{\vf}[1]{\caixa{#1}}
+\newcommand{\marca}[1]{\tikz[baseline=-3.5pt]{\draw[navy,line width=.8pt,rounded corners=2pt] (0,-0.25) rectangle (0.5,0.25);\ifsol\ifnum#1=1 \draw[solc,line width=1.6pt] (0.1,-0.15)--(0.4,0.15) (0.1,0.15)--(0.4,-0.15);\fi\fi}}
+\newcommand{\sino}[1]{\tikz[baseline=-3.5pt]{\node[font=\small\bfseries,inner sep=2pt] (s) at (0,0) {Sí}; \node[font=\small\bfseries,inner sep=2pt] (n) at (1.1,0) {No};
+  \ifsol\ifnum#1=1 \draw[solc,line width=1.2pt] (s) ellipse (0.36 and 0.26);\else\draw[solc,line width=1.2pt] (n) ellipse (0.4 and 0.26);\fi\fi}}
+\newcommand{\cerc}[1]{\ifsol\tikz[baseline=(c.base)]\node[draw=solc,circle,inner sep=1pt,line width=.9pt](c){#1};\else#1\fi}
+\newcommand{\enc}[2]{\tikz[baseline=(t.base)]{\node[font=\large\bfseries,inner sep=3pt,minimum width=0.9cm] (t) at (0,0) {#1};\ifsol\ifnum#2=1 \draw[solc,line width=1.3pt] (t.center) ellipse (0.45 and 0.32);\fi\fi}}
+\solfalse
+
+\begin{document}
+\thispagestyle{primera}
+
+\capcalera{Matemàtiques}{5é\\Primària}{Fitxa d'exercicis · Unitat 5}{Les fraccions. Comparació}
+\makeatletter\gdef\fm@cursnom{5é Primària}\makeatother
+\vspace{8pt}
+\noindent Nom: \rule{9.2cm}{0.4pt}\hfill Curs: \rule{1.8cm}{0.4pt}\hfill Data: \rule{2.4cm}{0.4pt}
+\vspace{8pt}
+
+\begin{tcolorbox}[colback=soft,colframe=soft,arc=2.5mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm]
+\small Exercicis de tres nivells:\quad \estrelles{1}\ fàcil \qquad \estrelles{2}\ mitjà \qquad \estrelles{3}\ repte.\\[2pt] Escriu cada nombre de la fracció en el seu quadre. Si dubtes, \textbf{fes un dibuix}: parteix la unitat en parts iguals i pinta. En els problemes, escriu la resposta amb les unitats.
+\end{tcolorbox}
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s1}
+\begin{exbloc}
+\seccio{s1}{1}{Fraccions: parts i lectura}{\faPizzaSlice}
+\ex{1} Quina fracció està pintada? Escriu-la amb xifres i amb lletres.\par\smallskip\noindent \begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0) -- ++(90.00:0.850) arc (90.00:0.00:0.850) -- cycle;\fill[sc!55] (0.000,0) -- ++(0.00:0.850) arc (0.00:-90.00:0.850) -- cycle;\fill[sc!55] (0.000,0) -- ++(-90.00:0.850) arc (-90.00:-180.00:0.850) -- cycle;
+\draw[navy,line width=.8pt] (0.000,0) -- ++(90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(0.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-180.00:0.850);
+\draw[navy,line width=1.1pt] (0.000,0) circle (0.850);
+\end{tikzpicture}\\[7pt]\fresp{3}{4}\\[5pt]\resp{3.3cm}{tres quarts}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0.000) rectangle ++(0.680,0.700);\fill[sc!55] (0.680,0.000) rectangle ++(0.680,0.700);
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.680,0.700);
+\draw[navy,line width=.7pt] (0.680,0.000) rectangle ++(0.680,0.700);
+\draw[navy,line width=.7pt] (1.360,0.000) rectangle ++(0.680,0.700);
+\draw[navy,line width=.7pt] (2.040,0.000) rectangle ++(0.680,0.700);
+\draw[navy,line width=.7pt] (2.720,0.000) rectangle ++(0.680,0.700);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(3.400,0.700);
+\end{tikzpicture}\\[7pt]\fresp{2}{5}\\[5pt]\resp{3.3cm}{dos cinquens}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0) -- ++(90.00:0.850) arc (90.00:45.00:0.850) -- cycle;\fill[sc!55] (0.000,0) -- ++(45.00:0.850) arc (45.00:0.00:0.850) -- cycle;\fill[sc!55] (0.000,0) -- ++(0.00:0.850) arc (0.00:-45.00:0.850) -- cycle;\fill[sc!55] (0.000,0) -- ++(-45.00:0.850) arc (-45.00:-90.00:0.850) -- cycle;\fill[sc!55] (0.000,0) -- ++(-90.00:0.850) arc (-90.00:-135.00:0.850) -- cycle;
+\draw[navy,line width=.8pt] (0.000,0) -- ++(90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(45.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(0.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-45.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-135.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-180.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-225.00:0.850);
+\draw[navy,line width=1.1pt] (0.000,0) circle (0.850);
+\end{tikzpicture}\\[7pt]\fresp{5}{8}\\[5pt]\resp{3.3cm}{cinc huitens}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0.000) rectangle ++(0.567,0.600);\fill[sc!55] (0.567,0.000) rectangle ++(0.567,0.600);\fill[sc!55] (1.133,0.000) rectangle ++(0.567,0.600);\fill[sc!55] (1.700,0.000) rectangle ++(0.567,0.600);\fill[sc!55] (2.267,0.000) rectangle ++(0.567,0.600);\fill[sc!55] (2.833,0.000) rectangle ++(0.567,0.600);\fill[sc!55] (0.000,-0.600) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (0.567,0.000) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (1.133,0.000) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (1.700,0.000) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (2.267,0.000) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (2.833,0.000) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (0.000,-0.600) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (0.567,-0.600) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (1.133,-0.600) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (1.700,-0.600) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (2.267,-0.600) rectangle ++(0.567,0.600);
+\draw[navy,line width=.7pt] (2.833,-0.600) rectangle ++(0.567,0.600);
+\draw[navy,line width=1.4pt] (0.000,-0.600) rectangle ++(3.400,1.200);
+\end{tikzpicture}\\[7pt]\fresp{7}{12}\\[5pt]\resp{3.3cm}{set dotzens}\end{minipage}\par\recorda{el \textbf{denominador} (baix) diu en quantes parts \textbf{iguals} partim la unitat. El \textbf{numerador} (dalt) diu quantes n\textquotesingle{}agafem.}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} Pinta la fracció que s'indica en cada figura.\par\smallskip\noindent \begin{minipage}[t]{0.250\linewidth}\centering \fr{2}{3}\\[7pt]\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0) -- ++(90.00:0.850) arc (90.00:-30.00:0.850) -- cycle;\fill[solc!45] (0.000,0) -- ++(-30.00:0.850) arc (-30.00:-150.00:0.850) -- cycle;\fi
+\draw[navy,line width=.8pt] (0.000,0) -- ++(90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-30.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-150.00:0.850);
+\draw[navy,line width=1.1pt] (0.000,0) circle (0.850);
+\end{tikzpicture}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \fr{5}{6}\\[7pt]\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(0.567,0.700);\fill[solc!45] (0.567,0.000) rectangle ++(0.567,0.700);\fill[solc!45] (1.133,0.000) rectangle ++(0.567,0.700);\fill[solc!45] (1.700,0.000) rectangle ++(0.567,0.700);\fill[solc!45] (2.267,0.000) rectangle ++(0.567,0.700);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.567,0.700);
+\draw[navy,line width=.7pt] (0.567,0.000) rectangle ++(0.567,0.700);
+\draw[navy,line width=.7pt] (1.133,0.000) rectangle ++(0.567,0.700);
+\draw[navy,line width=.7pt] (1.700,0.000) rectangle ++(0.567,0.700);
+\draw[navy,line width=.7pt] (2.267,0.000) rectangle ++(0.567,0.700);
+\draw[navy,line width=.7pt] (2.833,0.000) rectangle ++(0.567,0.700);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(3.400,0.700);
+\end{tikzpicture}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \fr{3}{8}\\[7pt]\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0) -- ++(90.00:0.850) arc (90.00:45.00:0.850) -- cycle;\fill[solc!45] (0.000,0) -- ++(45.00:0.850) arc (45.00:0.00:0.850) -- cycle;\fill[solc!45] (0.000,0) -- ++(0.00:0.850) arc (0.00:-45.00:0.850) -- cycle;\fi
+\draw[navy,line width=.8pt] (0.000,0) -- ++(90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(45.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(0.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-45.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-135.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-180.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-225.00:0.850);
+\draw[navy,line width=1.1pt] (0.000,0) circle (0.850);
+\end{tikzpicture}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \fr{7}{10}\\[7pt]\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(0.680,0.600);\fill[solc!45] (0.680,0.000) rectangle ++(0.680,0.600);\fill[solc!45] (1.360,0.000) rectangle ++(0.680,0.600);\fill[solc!45] (2.040,0.000) rectangle ++(0.680,0.600);\fill[solc!45] (2.720,0.000) rectangle ++(0.680,0.600);\fill[solc!45] (0.000,-0.600) rectangle ++(0.680,0.600);\fill[solc!45] (0.680,-0.600) rectangle ++(0.680,0.600);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (0.680,0.000) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (1.360,0.000) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (2.040,0.000) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (2.720,0.000) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (0.000,-0.600) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (0.680,-0.600) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (1.360,-0.600) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (2.040,-0.600) rectangle ++(0.680,0.600);
+\draw[navy,line width=.7pt] (2.720,-0.600) rectangle ++(0.680,0.600);
+\draw[navy,line width=1.4pt] (0.000,-0.600) rectangle ++(3.400,1.200);
+\end{tikzpicture}\end{minipage}\par
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} Completa la taula.\par\smallskip{\centering \renewcommand{\arraystretch}{2.3}\begin{tabular}{|l|w{c}{2.55cm}|w{c}{2.55cm}|w{c}{2.55cm}|w{c}{2.55cm}|w{c}{2.55cm}|}\hline \cellcolor{sc!18}\textbf{Fracció} & \fr{5}{9} & \fr{1}{7} & \fresp{7}{10} & \fresp{4}{11} & \fr{3}{2}\\\hline \cellcolor{sc!18}\textbf{Es llig} & \resp{2.2cm}{cinc novens} & \resp{2.2cm}{un seté} & set desens & quatre onzens & \resp{2.2cm}{tres mitjos}\\\hline\end{tabular}\par}\smallskip 
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Marca amb una creu les figures que tenen pintat \textbf{un quart}. Pensa si les parts són iguals!\par\smallskip\noindent \begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0) -- ++(90.00:0.850) arc (90.00:0.00:0.850) -- cycle;
+\draw[navy,line width=.8pt] (0.000,0) -- ++(90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(0.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-90.00:0.850);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-180.00:0.850);
+\draw[navy,line width=1.1pt] (0.000,0) circle (0.850);
+\end{tikzpicture}\\[7pt]\marca{1}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0,0) rectangle (1.50,.7);
+\draw[navy,line width=.7pt] (1.50,0) -- ++(0,.7);
+\draw[navy,line width=.7pt] (2.20,0) -- ++(0,.7);
+\draw[navy,line width=.7pt] (2.80,0) -- ++(0,.7);
+\draw[navy,line width=1.4pt] (0,0) rectangle (3.4,.7);
+\end{tikzpicture}\\[7pt]\marca{0}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0.000) rectangle ++(0.850,0.700);
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.850,0.700);
+\draw[navy,line width=.7pt] (0.850,0.000) rectangle ++(0.850,0.700);
+\draw[navy,line width=.7pt] (1.700,0.000) rectangle ++(0.850,0.700);
+\draw[navy,line width=.7pt] (2.550,0.000) rectangle ++(0.850,0.700);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(3.400,0.700);
+\end{tikzpicture}\\[7pt]\marca{1}\end{minipage}\begin{minipage}[t]{0.250\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0,0) -- (90:.85) arc (90:-50:.85) -- cycle;
+\draw[navy,line width=.8pt] (0,0) -- (90:.85);
+\draw[navy,line width=.8pt] (0,0) -- (-50:.85);
+\draw[navy,line width=.8pt] (0,0) -- (-120:.85);
+\draw[navy,line width=.8pt] (0,0) -- (170:.85);
+\draw[navy,line width=1.1pt] (0,0) circle (.85);
+\end{tikzpicture}\\[7pt]\marca{0}\end{minipage}\par\ifsol\par\solt{A la segona i a la quarta figura les quatre parts no són iguals.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Per a fer truites hem gastat \textbf{5 ous} d'una caixa de \textbf{12}. Quina fracció de la caixa hem gastat? I quina fracció queda?\begin{tasks}[](2)
+  \task Hem gastat: \fresp{5}{12}
+  \task Queden: \fresp{7}{12}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Escriu la fracció que correspon a cada situació.\begin{tasks}[after-item-skip=9pt](2)
+  \task 3 dies de la setmana: \fresp{3}{7}
+  \task 5 mesos de l'any: \fresp{5}{12}
+  \task 9 hores d'un dia: \fresp{9}{24}
+  \task 25 minuts d'una hora: \fresp{25}{60}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} A l'equip d'atletisme de l'escola hi ha \textbf{5 xiques} i \textbf{4 xics}. Quina fracció de l'equip són xiques? \fresp{5}{9}\ifsol\par\solt{En total són 5 + 4 = 9 persones: el denominador és 9, no 4.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} Dissenya la bandera del teu equip: pinta \fr{3}{10} de \textbf{roig}, \fr{5}{10} de \textbf{blau} i la resta de \textbf{groc}. Quina fracció és groga? \fresp{2}{10}\par\smallskip{\centering \begin{tikzpicture}[x=0.85cm,y=0.85cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol\fill[red!60] (0,0) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (0,0) rectangle ++(1,1);
+\ifsol\fill[red!60] (1,0) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (1,0) rectangle ++(1,1);
+\ifsol\fill[red!60] (2,0) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (2,0) rectangle ++(1,1);
+\ifsol\fill[blau!60] (3,0) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (3,0) rectangle ++(1,1);
+\ifsol\fill[blau!60] (4,0) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (4,0) rectangle ++(1,1);
+\ifsol\fill[blau!60] (0,-1) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (0,-1) rectangle ++(1,1);
+\ifsol\fill[blau!60] (1,-1) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (1,-1) rectangle ++(1,1);
+\ifsol\fill[blau!60] (2,-1) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (2,-1) rectangle ++(1,1);
+\ifsol\fill[yellow!75] (3,-1) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (3,-1) rectangle ++(1,1);
+\ifsol\fill[yellow!75] (4,-1) rectangle ++(1,1);\fi\draw[navy,line width=.8pt] (4,-1) rectangle ++(1,1);
+\end{tikzpicture}\par}\smallskip \ifsol\par\solt{Els quadres es poden triar de moltes maneres: 3 de rojos, 5 de blaus i 2 de grocs.}\fi
+\end{exbloc}
+
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s2}
+\begin{exbloc}
+\seccio{s2}{2}{Comparació de fraccions amb la unitat}{\faBalanceScale}
+\ex{1} Escriu davall de cada fracció si és \textbf{pròpia}, \textbf{impròpia} o \textbf{igual a 1}.\begin{tasks}[after-item-skip=9pt](4)
+  \task \fr{3}{7}\\[5pt]\resp{2.3cm}{pròpia}
+  \task \fr{9}{9}\\[5pt]\resp{2.3cm}{igual a 1}
+  \task \fr{8}{5}\\[5pt]\resp{2.3cm}{impròpia}
+  \task \fr{12}{11}\\[5pt]\resp{2.3cm}{impròpia}
+  \task \fr{6}{10}\\[5pt]\resp{2.3cm}{pròpia}
+  \task \fr{4}{4}\\[5pt]\resp{2.3cm}{igual a 1}
+  \task \fr{1}{8}\\[5pt]\resp{2.3cm}{pròpia}
+  \task \fr{15}{6}\\[5pt]\resp{2.3cm}{impròpia}
+\end{tasks}\recorda{\textbf{pròpia}: numerador menor que el denominador (menor que 1). \textbf{Impròpia}: numerador major que el denominador (major que 1).}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} Escriu el signe que falta: $<$, $=$ o $>$.\begin{tasks}[after-item-skip=9pt](4)
+  \task \fr{5}{6}\ \signe{$<$}\ \textbf{1}
+  \task \fr{7}{4}\ \signe{$>$}\ \textbf{1}
+  \task \fr{3}{3}\ \signe{$=$}\ \textbf{1}
+  \task \fr{2}{9}\ \signe{$<$}\ \textbf{1}
+  \task \fr{10}{7}\ \signe{$>$}\ \textbf{1}
+  \task \fr{11}{12}\ \signe{$<$}\ \textbf{1}
+  \task \fr{8}{8}\ \signe{$=$}\ \textbf{1}
+  \task \fr{100}{99}\ \signe{$>$}\ \textbf{1}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Cada figura sencera és una unitat. Quina fracció està pintada?\par\smallskip\noindent \begin{minipage}[t]{0.333\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0) -- ++(90.00:0.750) arc (90.00:0.00:0.750) -- cycle;\fill[sc!55] (0.000,0) -- ++(0.00:0.750) arc (0.00:-90.00:0.750) -- cycle;\fill[sc!55] (0.000,0) -- ++(-90.00:0.750) arc (-90.00:-180.00:0.750) -- cycle;\fill[sc!55] (0.000,0) -- ++(-180.00:0.750) arc (-180.00:-270.00:0.750) -- cycle;
+\draw[navy,line width=.8pt] (0.000,0) -- ++(90.00:0.750);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(0.00:0.750);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-90.00:0.750);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-180.00:0.750);
+\draw[navy,line width=1.1pt] (0.000,0) circle (0.750);
+\fill[sc!55] (1.750,0) -- ++(90.00:0.750) arc (90.00:0.00:0.750) -- cycle;
+\draw[navy,line width=.8pt] (1.750,0) -- ++(90.00:0.750);
+\draw[navy,line width=.8pt] (1.750,0) -- ++(0.00:0.750);
+\draw[navy,line width=.8pt] (1.750,0) -- ++(-90.00:0.750);
+\draw[navy,line width=.8pt] (1.750,0) -- ++(-180.00:0.750);
+\draw[navy,line width=1.1pt] (1.750,0) circle (0.750);
+\end{tikzpicture}\\[7pt]\fresp{5}{4}\end{minipage}\begin{minipage}[t]{0.333\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0.000) rectangle ++(0.500,0.700);\fill[sc!55] (0.500,0.000) rectangle ++(0.500,0.700);\fill[sc!55] (1.000,0.000) rectangle ++(0.500,0.700);\fill[sc!55] (1.500,0.000) rectangle ++(0.500,0.700);\fill[sc!55] (2.000,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (0.500,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (1.000,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (1.500,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (2.000,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(2.500,0.700);
+\fill[sc!55] (2.500,0.000) rectangle ++(0.500,0.700);\fill[sc!55] (3.000,0.000) rectangle ++(0.500,0.700);\fill[sc!55] (3.500,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (2.500,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (3.000,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (3.500,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (4.000,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=.7pt] (4.500,0.000) rectangle ++(0.500,0.700);
+\draw[navy,line width=1.4pt] (2.500,0.000) rectangle ++(2.500,0.700);
+\end{tikzpicture}\\[7pt]\fresp{8}{5}\end{minipage}\begin{minipage}[t]{0.333\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!55] (0.000,0) -- ++(90.00:0.750) arc (90.00:-30.00:0.750) -- cycle;\fill[sc!55] (0.000,0) -- ++(-30.00:0.750) arc (-30.00:-150.00:0.750) -- cycle;\fill[sc!55] (0.000,0) -- ++(-150.00:0.750) arc (-150.00:-270.00:0.750) -- cycle;
+\draw[navy,line width=.8pt] (0.000,0) -- ++(90.00:0.750);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-30.00:0.750);
+\draw[navy,line width=.8pt] (0.000,0) -- ++(-150.00:0.750);
+\draw[navy,line width=1.1pt] (0.000,0) circle (0.750);
+\fill[sc!55] (1.750,0) -- ++(90.00:0.750) arc (90.00:-30.00:0.750) -- cycle;\fill[sc!55] (1.750,0) -- ++(-30.00:0.750) arc (-30.00:-150.00:0.750) -- cycle;\fill[sc!55] (1.750,0) -- ++(-150.00:0.750) arc (-150.00:-270.00:0.750) -- cycle;
+\draw[navy,line width=.8pt] (1.750,0) -- ++(90.00:0.750);
+\draw[navy,line width=.8pt] (1.750,0) -- ++(-30.00:0.750);
+\draw[navy,line width=.8pt] (1.750,0) -- ++(-150.00:0.750);
+\draw[navy,line width=1.1pt] (1.750,0) circle (0.750);
+\end{tikzpicture}\\[7pt]\fresp{6}{3}\end{minipage}\par\ifsol\par\solt{Totes tres són majors que la unitat: són impròpies.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Situa aquestes fraccions a la recta: \fr{1}{4},\ \ \fr{4}{4},\ \ \fr{7}{4},\ \ \fr{10}{4}. Quines són majors que la unitat? \resp{2.4cm}{\fr{7}{4} i \fr{10}{4}}\par\smallskip{\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\draw[navy,line width=1.2pt,-{Stealth[length=6pt]}] (-0.2,0) -- (13.70,0);
+\draw[navy,line width=1.2pt] (0.000,-0.17) -- ++(0,0.34);
+\node[font=\bfseries,anchor=north] at (0.000,-.22) {0};
+\draw[navy,line width=.6pt] (1.100,-0.10) -- ++(0,0.20);
+\draw[navy,line width=.6pt] (2.200,-0.10) -- ++(0,0.20);
+\draw[navy,line width=.6pt] (3.300,-0.10) -- ++(0,0.20);
+\draw[navy,line width=1.2pt] (4.400,-0.17) -- ++(0,0.34);
+\node[font=\bfseries,anchor=north] at (4.400,-.22) {1};
+\draw[navy,line width=.6pt] (5.500,-0.10) -- ++(0,0.20);
+\draw[navy,line width=.6pt] (6.600,-0.10) -- ++(0,0.20);
+\draw[navy,line width=.6pt] (7.700,-0.10) -- ++(0,0.20);
+\draw[navy,line width=1.2pt] (8.800,-0.17) -- ++(0,0.34);
+\node[font=\bfseries,anchor=north] at (8.800,-.22) {2};
+\draw[navy,line width=.6pt] (9.900,-0.10) -- ++(0,0.20);
+\draw[navy,line width=.6pt] (11.000,-0.10) -- ++(0,0.20);
+\draw[navy,line width=.6pt] (12.100,-0.10) -- ++(0,0.20);
+\draw[navy,line width=1.2pt] (13.200,-0.17) -- ++(0,0.34);
+\node[font=\bfseries,anchor=north] at (13.200,-.22) {3};
+\ifsol
+\fill[solc] (1.100,0) circle (.1);\node[anchor=south,text=solc,font=\mano\small] at (1.100,.12) {\fr{1}{4}};
+\fill[solc] (4.400,0) circle (.1);\node[anchor=south,text=solc,font=\mano\small] at (4.400,.12) {\fr{4}{4}};
+\fill[solc] (7.700,0) circle (.1);\node[anchor=south,text=solc,font=\mano\small] at (7.700,.12) {\fr{7}{4}};
+\fill[solc] (11.000,0) circle (.1);\node[anchor=south,text=solc,font=\mano\small] at (11.000,.12) {\fr{10}{4}};
+\else\path (0,1);\fi
+\end{tikzpicture}\par}\smallskip 
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Tens \textbf{un brik d'1 litre} de llet. En tens prou per a cada recepta? Encercla \textbf{Sí} o \textbf{No}.\begin{tasks}[](3)
+  \task Flam: \fr{3}{4} L\\[4pt]\sino{1}
+  \task Crema: \fr{5}{4} L\\[4pt]\sino{0}
+  \task Arròs amb llet: \fr{4}{4} L\\[4pt]\sino{1}
+\end{tasks}\ifsol\par\solt{Flam: en sobra 1/4 de litre. Crema: en falta 1/4 de litre. Arròs amb llet: hi ha just.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Quant falta per a arribar a la unitat?\begin{tasks}[after-item-skip=9pt](1)
+  \task El Marc ha recorregut \fr{7}{10} d'una cursa. Li falten \fresp{3}{10} de la cursa.
+  \task La bateria del mòbil està a \fr{5}{8}. Li falten \fresp{3}{8} per a estar plena.
+  \task Ja hem pintat \fr{4}{9} del mural. En queden \fresp{5}{9} per pintar.
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} Completa cada fracció.\begin{tasks}[after-item-skip=9pt](1)
+  \task El numerador més gran que fa que la fracció siga pròpia: \frn{6}{7}
+  \task El numerador més menut que fa que la fracció siga impròpia: \frn{8}{7}
+  \task El denominador que fa que la fracció siga igual a la unitat: \frd{7}{7}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} Per a una festa hem comprat \textbf{3 pizzes} partides en \textbf{8 trossos} iguals cadascuna. Hi ha \textbf{19 convidats} i cadascun es menja un tros. Quina fracció de pizza es mengen entre tots? \fresp{19}{8}\par\smallskip Quantes pizzes senceres es mengen? \resp{1cm}{2}\quad Quina fracció de pizza sobra? \fresp{5}{8}\ifsol\par\solt{2 pizzes són 16 trossos i de la tercera se'n mengen 3: en sobren 8 − 3 = 5.}\fi
+\end{exbloc}
+
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s3}
+\begin{exbloc}
+\seccio{s3}{3}{Comparació de fraccions}{\faNotEqual}
+\ex{1} \textbf{Gràficament.} Pinta les dues fraccions i escriu el signe: $<$, $=$ o $>$.\par\smallskip\noindent \begin{minipage}[t]{0.333\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(1.150,0.620);\fill[solc!45] (1.150,0.000) rectangle ++(1.150,0.620);\fill[solc!45] (2.300,0.000) rectangle ++(1.150,0.620);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(1.150,0.620);
+\draw[navy,line width=.7pt] (1.150,0.000) rectangle ++(1.150,0.620);
+\draw[navy,line width=.7pt] (2.300,0.000) rectangle ++(1.150,0.620);
+\draw[navy,line width=.7pt] (3.450,0.000) rectangle ++(1.150,0.620);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(4.600,0.620);
+\end{tikzpicture}\\[5pt]\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(0.575,0.620);\fill[solc!45] (0.575,0.000) rectangle ++(0.575,0.620);\fill[solc!45] (1.150,0.000) rectangle ++(0.575,0.620);\fill[solc!45] (1.725,0.000) rectangle ++(0.575,0.620);\fill[solc!45] (2.300,0.000) rectangle ++(0.575,0.620);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=.7pt] (0.575,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=.7pt] (1.150,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=.7pt] (1.725,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=.7pt] (2.300,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=.7pt] (2.875,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=.7pt] (3.450,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=.7pt] (4.025,0.000) rectangle ++(0.575,0.620);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(4.600,0.620);
+\end{tikzpicture}\\[8pt]\fr{3}{4}\ \signe{$>$}\ \fr{5}{8}\end{minipage}\begin{minipage}[t]{0.333\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(0.920,0.620);\fill[solc!45] (0.920,0.000) rectangle ++(0.920,0.620);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.920,0.620);
+\draw[navy,line width=.7pt] (0.920,0.000) rectangle ++(0.920,0.620);
+\draw[navy,line width=.7pt] (1.840,0.000) rectangle ++(0.920,0.620);
+\draw[navy,line width=.7pt] (2.760,0.000) rectangle ++(0.920,0.620);
+\draw[navy,line width=.7pt] (3.680,0.000) rectangle ++(0.920,0.620);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(4.600,0.620);
+\end{tikzpicture}\\[5pt]\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(2.300,0.620);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(2.300,0.620);
+\draw[navy,line width=.7pt] (2.300,0.000) rectangle ++(2.300,0.620);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(4.600,0.620);
+\end{tikzpicture}\\[8pt]\fr{2}{5}\ \signe{$<$}\ \fr{1}{2}\end{minipage}\begin{minipage}[t]{0.333\linewidth}\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(1.533,0.620);\fill[solc!45] (1.533,0.000) rectangle ++(1.533,0.620);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(1.533,0.620);
+\draw[navy,line width=.7pt] (1.533,0.000) rectangle ++(1.533,0.620);
+\draw[navy,line width=.7pt] (3.067,0.000) rectangle ++(1.533,0.620);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(4.600,0.620);
+\end{tikzpicture}\\[5pt]\begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol \fill[solc!45] (0.000,0.000) rectangle ++(0.767,0.620);\fill[solc!45] (0.767,0.000) rectangle ++(0.767,0.620);\fill[solc!45] (1.533,0.000) rectangle ++(0.767,0.620);\fill[solc!45] (2.300,0.000) rectangle ++(0.767,0.620);\fi
+\draw[navy,line width=.7pt] (0.000,0.000) rectangle ++(0.767,0.620);
+\draw[navy,line width=.7pt] (0.767,0.000) rectangle ++(0.767,0.620);
+\draw[navy,line width=.7pt] (1.533,0.000) rectangle ++(0.767,0.620);
+\draw[navy,line width=.7pt] (2.300,0.000) rectangle ++(0.767,0.620);
+\draw[navy,line width=.7pt] (3.067,0.000) rectangle ++(0.767,0.620);
+\draw[navy,line width=.7pt] (3.833,0.000) rectangle ++(0.767,0.620);
+\draw[navy,line width=1.4pt] (0.000,0.000) rectangle ++(4.600,0.620);
+\end{tikzpicture}\\[8pt]\fr{2}{3}\ \signe{$=$}\ \fr{4}{6}\end{minipage}\par
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} \textbf{Mateix denominador.} Escriu el signe que falta.\begin{tasks}[](4)
+  \task \fr{3}{7}\ \signe{$<$}\ \fr{5}{7}
+  \task \fr{8}{9}\ \signe{$>$}\ \fr{4}{9}
+  \task \fr{1}{6}\ \signe{$<$}\ \fr{5}{6}
+  \task \fr{9}{10}\ \signe{$>$}\ \fr{7}{10}
+\end{tasks}\recorda{amb el \textbf{mateix denominador}, és major la que té el \textbf{numerador més gran}: té més trossos.}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} \textbf{Mateix numerador.} Escriu el signe que falta.\begin{tasks}[](4)
+  \task \fr{3}{5}\ \signe{$>$}\ \fr{3}{8}
+  \task \fr{2}{9}\ \signe{$<$}\ \fr{2}{3}
+  \task \fr{7}{12}\ \signe{$<$}\ \fr{7}{10}
+  \task \fr{5}{6}\ \signe{$>$}\ \fr{5}{11}
+\end{tasks}\recorda{amb el \textbf{mateix numerador}, és major la que té el \textbf{denominador més menut}: els trossos són més grans.}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Ordena les fraccions.\begin{tasks}[after-item-skip=10pt](1)
+  \task De menor a major: \fr{5}{9},\ \fr{2}{9},\ \fr{8}{9},\ \fr{4}{9}\quad$\rightarrow$\quad \fresp{2}{9} \signe{$<$} \fresp{4}{9} \signe{$<$} \fresp{5}{9} \signe{$<$} \fresp{8}{9}
+  \task De major a menor: \fr{3}{5},\ \fr{3}{10},\ \fr{3}{4},\ \fr{3}{8}\quad$\rightarrow$\quad \fresp{3}{4} \signe{$>$} \fresp{3}{5} \signe{$>$} \fresp{3}{8} \signe{$>$} \fresp{3}{10}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} \textbf{Crea fraccions.} Escriu dues fraccions que complisquen cada condició.\begin{tasks}[after-item-skip=10pt](2)
+  \task Majors que \fr{4}{9} amb denominador 9: \\[6pt]\fresp{5}{9}\ i\ \fresp{7}{9}
+  \task Menors que \fr{7}{12} amb denominador 12: \\[6pt]\fresp{3}{12}\ i\ \fresp{6}{12}
+  \task Majors que \fr{5}{8} amb numerador 5: \\[6pt]\fresp{5}{7}\ i\ \fresp{5}{6}
+  \task Menors que \fr{3}{7} amb numerador 3: \\[6pt]\fresp{3}{8}\ i\ \fresp{3}{10}
+\end{tasks}\ifsol\par\solt{Hi ha altres respostes bones. a) Numerador major que 4. b) Numerador menor que 7. c) Denominador menor que 8. d) Denominador major que 7.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Escriu un nombre que faça certa cada comparació.\begin{tasks}[](4)
+  \task \frn{6}{8}\ $>$\ \fr{5}{8}
+  \task \frn{2}{11}\ $<$\ \fr{4}{11}
+  \task \frd{3}{9}\ $<$\ \fr{3}{5}
+  \task \frd{2}{4}\ $>$\ \fr{2}{7}
+\end{tasks}\ifsol\par\solt{Hi ha altres respostes. a) 6 o més. b) Menys de 4. c) 6 o més. d) Un denominador de l'1 al 6.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} La Laia i el Pau han comprat dues pizzes iguals. La Laia s'ha menjat \fr{5}{8} de la seua i el Pau, \fr{3}{8} de la seua. Qui ha menjat més? \resp{1.8cm}{la Laia}\par\smallskip A qui li queda més pizza? \resp{1.8cm}{al Pau}\ifsol\par\solt{5/8 > 3/8. A la Laia li queden 3/8 i al Pau, 5/8.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Dues botelles iguals: la blava té aigua fins a \fr{2}{3} i la verda, fins a \fr{2}{5}. Quina té més aigua? \resp{2cm}{la blava} Per què? \ifsol\par\solt{Totes dues tenen 2 parts, però els terços són més grans que els cinquens: 2/3 > 2/5.}\else\par\vspace{1.2cm}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} En una cursa popular, quan sona la sirena cada corredor ha fet aquesta part del recorregut. Qui va primer, segon, tercer i quart?\par\smallskip{\centering \textbf{Aina}: \fr{7}{12}\qquad \textbf{Hugo}: \fr{11}{12}\qquad \textbf{Lola}: \fr{5}{12}\qquad \textbf{Nil}: \fr{9}{12}\par}\smallskip \par\smallskip{\centering 1r \resp{2.2cm}{Hugo}\quad 2n \resp{2.2cm}{Nil}\quad 3r \resp{2.2cm}{Aina}\quad 4t \resp{2.2cm}{Lola}\par}\smallskip 
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} El Biel diu: «\fr{1}{8} de coca és més que \fr{1}{6}, perquè 8 és més gran que 6». Té raó? Explica-ho amb un dibuix o amb paraules.\ifsol\par\solt{No. Si partim la coca en 8 trossos, cada tros és més menut que si la partim en 6: 1/8 < 1/6.}\else\par\vspace{2cm}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} \textbf{Endevina, endevinalla.} Soc una fracció amb numerador 4. Soc major que \fr{4}{9} i menor que \fr{4}{5}. Quines fraccions puc ser? \fresp{4}{6}\ \ \fresp{4}{7}\ \ \fresp{4}{8}
+\end{exbloc}
+
+
+% =====================================================
+\par\bigskip\colorlet{sc}{s4}
+\begin{exbloc}
+\seccio{s4}{4}{Fracció d'un nombre}{\faIcon{apple-alt}}
+\ex{1} Pinta els grups que calguen i completa.\begin{tasks}[](2)
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol\fill[solc!18,rounded corners=2.5mm] (0.00,0) rectangle ++(1.8,1.25);\fi\draw[sc!70,line width=1pt,rounded corners=2.5mm] (0.00,0) rectangle ++(1.8,1.25);
+\node[text=sc!85!black] at (0.55,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (1.25,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (0.55,0.35) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (1.25,0.35) {\small\faIcon{apple-alt}};
+\ifsol\fill[solc!18,rounded corners=2.5mm] (1.95,0) rectangle ++(1.8,1.25);\fi\draw[sc!70,line width=1pt,rounded corners=2.5mm] (1.95,0) rectangle ++(1.8,1.25);
+\node[text=sc!85!black] at (2.50,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (3.20,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (2.50,0.35) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (3.20,0.35) {\small\faIcon{apple-alt}};
+\ifsol\fi\draw[sc!70,line width=1pt,rounded corners=2.5mm] (3.90,0) rectangle ++(1.8,1.25);
+\node[text=sc!85!black] at (4.45,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (5.15,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (4.45,0.35) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (5.15,0.35) {\small\faIcon{apple-alt}};
+\end{tikzpicture}\\[6pt]\fr{2}{3} de 12 = \resp{1.2cm}{8}
+  \task \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\ifsol\fill[solc!18,rounded corners=2.5mm] (0.00,0) rectangle ++(1.8,1.25);\fi\draw[sc!70,line width=1pt,rounded corners=2.5mm] (0.00,0) rectangle ++(1.8,1.25);
+\node[text=sc!85!black] at (0.55,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (1.25,0.90) {\small\faIcon{apple-alt}};
+\ifsol\fill[solc!18,rounded corners=2.5mm] (1.95,0) rectangle ++(1.8,1.25);\fi\draw[sc!70,line width=1pt,rounded corners=2.5mm] (1.95,0) rectangle ++(1.8,1.25);
+\node[text=sc!85!black] at (2.50,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (3.20,0.90) {\small\faIcon{apple-alt}};
+\ifsol\fill[solc!18,rounded corners=2.5mm] (3.90,0) rectangle ++(1.8,1.25);\fi\draw[sc!70,line width=1pt,rounded corners=2.5mm] (3.90,0) rectangle ++(1.8,1.25);
+\node[text=sc!85!black] at (4.45,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (5.15,0.90) {\small\faIcon{apple-alt}};
+\ifsol\fi\draw[sc!70,line width=1pt,rounded corners=2.5mm] (5.85,0) rectangle ++(1.8,1.25);
+\node[text=sc!85!black] at (6.40,0.90) {\small\faIcon{apple-alt}};
+\node[text=sc!85!black] at (7.10,0.90) {\small\faIcon{apple-alt}};
+\end{tikzpicture}\\[6pt]\fr{3}{4} de 8 = \resp{1.2cm}{6}
+\end{tasks}\recorda{per a calcular la fracció d'un nombre, \textbf{dividim} entre el denominador i \textbf{multipliquem} pel numerador.}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{1} Calcula.\begin{tasks}[after-item-skip=9pt](3)
+  \task \fr{1}{4} de 36 = \resp{1.5cm}{9}\ifsol\\\solt{\footnotesize 36 : 4 = 9}\fi
+  \task \fr{1}{5} de 45 = \resp{1.5cm}{9}\ifsol\\\solt{\footnotesize 45 : 5 = 9}\fi
+  \task \fr{1}{10} de 250 = \resp{1.5cm}{25}\ifsol\\\solt{\footnotesize 250 : 10 = 25}\fi
+  \task \fr{3}{4} de 24 = \resp{1.5cm}{18}\ifsol\\\solt{\footnotesize 24 : 4 = 6;\ 6 × 3 = 18}\fi
+  \task \fr{2}{5} de 35 = \resp{1.5cm}{14}\ifsol\\\solt{\footnotesize 35 : 5 = 7;\ 7 × 2 = 14}\fi
+  \task \fr{5}{6} de 42 = \resp{1.5cm}{35}\ifsol\\\solt{\footnotesize 42 : 6 = 7;\ 7 × 5 = 35}\fi
+  \task \fr{3}{8} de 120 = \resp{1.5cm}{45}\ifsol\\\solt{\footnotesize 120 : 8 = 15;\ 15 × 3 = 45}\fi
+  \task \fr{7}{10} de 300 = \resp{1.5cm}{210}\ifsol\\\solt{\footnotesize 300 : 10 = 30;\ 30 × 7 = 210}\fi
+  \task \fr{4}{9} de 1800 = \resp{1.5cm}{800}\ifsol\\\solt{\footnotesize 1800 : 9 = 200;\ 200 × 4 = 800}\fi
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} Una hora té \textbf{60 minuts}. Quants minuts són?\par\smallskip{\centering \renewcommand{\arraystretch}{2.3}\begin{tabular}{|l|w{c}{2cm}|w{c}{2cm}|w{c}{2cm}|w{c}{2cm}|w{c}{2cm}|}\hline\cellcolor{sc!18}\textbf{Fracció d'hora} & \fr{1}{2} & \fr{1}{4} & \fr{3}{4} & \fr{2}{3} & \fr{1}{5}\\\hline\cellcolor{sc!18}\textbf{Minuts} & \resp{1.4cm}{30} & \resp{1.4cm}{15} & \resp{1.4cm}{45} & \resp{1.4cm}{40} & \resp{1.4cm}{12}\\\hline\end{tabular}\par}\smallskip 
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} En una classe hi ha \textbf{24 alumnes} i \fr{5}{8} es queden al menjador.\begin{tasks}[](2)
+  \task Es queden: \resp{4.2cm}{24 : 8 = 3;\ 3 × 5 = 15}
+  \task Se'n van a casa: \resp{3cm}{24 − 15 = 9}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} El llibre de la Marta té \textbf{240 pàgines} i ja n\textquotesingle{}ha llegit \fr{3}{5}.\begin{tasks}[](2)
+  \task Ha llegit: \resp{5.2cm}{240 : 5 = 48;\ 48 × 3 = 144}
+  \task Li'n falten: \resp{3.2cm}{240 − 144 = 96}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} \textbf{Rebaixes!} Una jaqueta costava \textbf{60\,€} i ara li descompten \fr{1}{4} del preu.\begin{tasks}[](2)
+  \task Descompte: \resp{3.4cm}{60 : 4 = 15 €}
+  \task Preu rebaixat: \resp{3.4cm}{60 − 15 = 45 €}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{2} En un hort hi ha \textbf{84 arbres}: \fr{2}{7} són tarongers, \fr{4}{7} són llimeres i la resta, oliveres. Quants arbres hi ha de cada classe?\begin{tasks}[](3)
+  \task Tarongers: \resp{1.5cm}{24}
+  \task Llimeres: \resp{1.5cm}{48}
+  \task Oliveres: \resp{1.5cm}{12}
+\end{tasks}\ifsol\par\solt{84 : 7 = 12;\quad 12 × 2 = 24;\quad 12 × 4 = 48;\quad 84 − 24 − 48 = 12}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} \textbf{Quin premi tries?} Has guanyat un concurs i pots quedar-te \fr{2}{3} de \textbf{60\,€} o \fr{3}{4} de \textbf{48\,€}. Amb quin tens més diners? \resp{3cm}{2/3 de 60 €}\ifsol\par\solt{60 : 3 = 20;\ 20 × 2 = 40\quad>\quad 48 : 4 = 12;\ 12 × 3 = 36}\fi\ifsol\else\par\vspace{.9cm}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} El dipòsit d'aigua de l'hort escolar té \textbf{900 litres} quan està ple. Ara està ple fins a \fr{5}{6}. Quants litres hi ha? Quantes regadores de \textbf{10 litres} podem omplir?\begin{tasks}[](2)
+  \task Litres: \resp{5.4cm}{900 : 6 = 150;\ 150 × 5 = 750}
+  \task Regadores: \resp{3.2cm}{750 : 10 = 75}
+\end{tasks}
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} L'Anna s'ha gastat \textbf{6\,€}, que són \fr{1}{4} dels diners que tenia. Quants diners tenia? \resp{1.6cm}{24 €}\par\smallskip{\centering \begin{tikzpicture}[x=1cm,y=1cm,baseline=(current bounding box.center),line join=round,line cap=round]
+\fill[sc!40] (0,0) rectangle (2.2,.8);\draw[navy,line width=1pt] (0.0,0) rectangle ++(2.2,.8);\node[font=\bfseries] at (1.1,.4) {6 €};
+\draw[navy,line width=1pt] (2.2,0) rectangle ++(2.2,.8);\ifsol\node[font=\mano,text=solc] at (3.3,.4) {6 €};\fi
+\draw[navy,line width=1pt] (4.4,0) rectangle ++(2.2,.8);\ifsol\node[font=\mano,text=solc] at (5.5,.4) {6 €};\fi
+\draw[navy,line width=1pt] (6.6,0) rectangle ++(2.2,.8);\ifsol\node[font=\mano,text=solc] at (7.7,.4) {6 €};\fi
+\end{tikzpicture}\par}\smallskip \ifsol\par\solt{Si una part són 6 €, les 4 parts són 6 × 4 = 24 €.}\fi
+\end{exbloc}
+
+\begin{exbloc}
+\ex{3} \textbf{Inventa} un problema de la vida real que es resolga calculant \fr{2}{5} de 50.\ifsol\par\solt{Resposta oberta. Per exemple: «Un autobús té 50 places i 2/5 estan ocupades. Quantes persones hi ha a l\textquotesingle{}autobús?» 50 : 5 = 10;\ 10 × 2 = 20 persones.}\else\par\vspace{1.8cm}\fi
+\end{exbloc}
+
+\vfill
+\begin{center}\color{muted}\small\faCheckCircle[regular]\ \ Molt bé! Si et costa algun exercici, torna a mirar els apunts interactius de la unitat.\end{center}
+
+\end{document}
