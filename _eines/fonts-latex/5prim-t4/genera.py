@@ -169,9 +169,6 @@ c7 = dist(B7, C7); CHK(abs(c7 - 4.6) < 0.05)
 # 1 costat i 2 angles: 7 cm, 40° i 60°
 O8 = (5.0, 1.0); T8 = [add(O8, p) for p in tri_angles(40, 60, 7)]
 CHK(abs(angle_at(T8[2], T8[0], T8[1]) - 80) < 1e-6)
-def ok3(a, b, c): s = sorted([a, b, c]); return s[2] < s[0] + s[1]
-E9 = [(3, 4, 5), (2, 3, 7), (5, 5, 5), (4, 4, 8)]
-CHK([ok3(*t) for t in E9] == [True, False, True, False])
 S_.append(('s2', T('Construïm triangles', 'Construimos triángulos'), '\\faDraftingCompass', [
  (1, T(r"Construeix amb el regle i el compàs un triangle amb costats de \textbf{6\,cm}, \textbf{5\,cm} i \textbf{4\,cm}.", r"Construye con la regla y el compás un triángulo con lados de \textbf{6\,cm}, \textbf{5\,cm} y \textbf{4\,cm}.")
      + recorda(T(r"Dibuixa el costat de 6\,cm. Obri el compàs 5\,cm, punxa en un extrem i fes un arc. Obri'l 4\,cm, punxa en l'altre extrem i fes un altre arc. On es tallen hi ha el tercer vèrtex.", r"Dibuja el lado de 6\,cm. Abre el compás 5\,cm, pincha en un extremo y traza un arco. Ábrelo 4\,cm, pincha en el otro extremo y traza otro arco. Donde se cortan está el tercer vértice."))
@@ -180,10 +177,6 @@ S_.append(('s2', T('Construïm triangles', 'Construimos triángulos'), '\\faDraf
      + centre(area(17, 5, sol=tri_sol(A7, B7, C7, extra=amark(A7, B7, C7, 0.6, '50°', 'solc'))))),
  (2, T(r"Construeix un triangle amb un costat de \textbf{7\,cm} i, als seus extrems, angles de \textbf{40°} i \textbf{60°}. Quant fa el tercer angle? ", r"Construye un triángulo con un lado de \textbf{7\,cm} y, en sus extremos, ángulos de \textbf{40°} y \textbf{60°}. ¿Cuánto mide el tercer ángulo? ") + R('1.6cm', '80°')
      + centre(area(17, 5.5, sol=tri_sol(*T8, extra=amark(T8[0], T8[1], T8[2], 0.6, '40°', 'solc') + amark(T8[1], T8[2], T8[0], 0.6, '60°', 'solc'))))),
- (3, T(r"Es pot construir un triangle amb aquestes mides? Encercla \textbf{Sí} o \textbf{No}.", r"¿Se puede construir un triángulo con estas medidas? Rodea \textbf{Sí} o \textbf{No}.")
-     + tasks(2, [T(r"%d\,cm, %d\,cm i %d\,cm\ \ \ \sino{%d}", r"%d\,cm, %d\,cm y %d\,cm\ \ \ \sino{%d}") % (a, b, c, int(ok3(a, b, c))) for a, b, c in E9])
-     + recorda(T(r"Només es pot construir si el costat més llarg és \textbf{més curt} que els altres dos junts.", r"Solo se puede construir si el lado más largo es \textbf{más corto} que los otros dos juntos."))
-     + T(r"\ifsol\par\solt{b) 2 + 3 = 5, que és menys que 7.\quad d) 4 + 4 = 8: els arcs es toquen just damunt del costat i no hi ha triangle.}\fi", r"\ifsol\par\solt{b) 2 + 3 = 5, que es menos que 7.\quad d) 4 + 4 = 8: los arcos se tocan justo encima del lado y no hay triángulo.}\fi")),
 ]))
 
 # =====================================================================
@@ -399,7 +392,7 @@ S_.append(('s7', T('Posicions relatives', 'Posiciones relativas'), '\\faGlobe', 
      + costat(T(r'\renewcommand{\arraystretch}{1.7}\begin{tabular}{|c|c|c|}\hline\rowcolor{sc!18}\textbf{Recta} & \textbf{Posició} & \textbf{Punts en comú}\\\hline', r'\renewcommand{\arraystretch}{1.7}\begin{tabular}{|c|c|c|}\hline\rowcolor{sc!18}\textbf{Recta} & \textbf{Posición} & \textbf{Puntos en común}\\\hline')
               + ''.join(r'\textbf{%s} & %s & %s\\\hline' % (n, R('2.4cm', p), R('1cm', str(k))) for n, p, k in [('r', 'exterior', 0), ('s', T('tangent', 'tangente'), 1), ('t', T('secant', 'secante'), 2), ('u', 'exterior', 0)]) + r'\end{tabular}',
               lines_fig(), 0.52)),
- (2, T(r"Dibuixa amb el regle una recta \textbf{tangent} a la circumferència (en blau), una de \textbf{secant} (en roig) i una d'\textbf{exterior} (en verd).", r"Dibuja con la regla una recta \textbf{tangente} a la circunferencia (en azul), una \textbf{secante} (en rojo) y una \textbf{exterior} (en verde).")
+ (2, T(r"Dibuixa amb el regle una recta \textbf{tangent} a la circumferència (en blau), una \textbf{secant} (en roig) i una d'\textbf{exterior} (en verd).", r"Dibuja con la regla una recta \textbf{tangente} a la circunferencia (en azul), una \textbf{secante} (en rojo) y una \textbf{exterior} (en verde).")
      + centre(tz(['\\filldraw[fill=s7!12,draw=s7,line width=1.4pt] (0,0) circle (1.6);', '\\fill[navy] (0,0) circle (1.8pt);', '\\path (-3.3,-2.4) rectangle (3.3,2.4);',
                 '\\ifsol', '\\draw[blue!80!black,line width=1.3pt] (-3,1.6) -- (3,1.6);', '\\fill[red] (0,1.6) circle (2.4pt);',
                 '\\draw[red!80!black,line width=1.3pt] (-3,-1.6) -- (3,0.2);', '\\draw[green!50!black,line width=1.3pt] (-3.2,-2.3) -- (3.2,-2.0);', '\\fi']))),
@@ -629,8 +622,6 @@ def preamble(sol):
 \newcommand{\caixa}[1]{\tikz[baseline=-3.5pt]{\draw[navy,line width=.8pt,rounded corners=2pt] (0,-0.25) rectangle (0.5,0.25);\ifsol\node[font=\mano,text=solc] at (0.25,0) {#1};\fi}}
 \newcommand{\vf}[1]{\caixa{#1}}
 \newcommand{\marca}[1]{\tikz[baseline=-3.5pt]{\draw[navy,line width=.8pt,rounded corners=2pt] (0,-0.25) rectangle (0.5,0.25);\ifsol\ifnum#1=1 \draw[solc,line width=1.6pt] (0.1,-0.15)--(0.4,0.15) (0.1,0.15)--(0.4,-0.15);\fi\fi}}
-\newcommand{\sino}[1]{\tikz[baseline=-3.5pt]{\node[font=\small\bfseries,inner sep=2pt] (s) at (0,0) {Sí}; \node[font=\small\bfseries,inner sep=2pt] (n) at (1.1,0) {No};
-  \ifsol\ifnum#1=1 \draw[solc,line width=1.2pt] (s) ellipse (0.36 and 0.26);\else\draw[solc,line width=1.2pt] (n) ellipse (0.4 and 0.26);\fi\fi}}
 '''
 
 def build(sol):
@@ -647,8 +638,8 @@ def build(sol):
     out.append(r'''\vspace{8pt}
 
 \begin{tcolorbox}[colback=soft,colframe=soft,arc=2.5mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm]
-\small ''' + (T(r"Les respostes estan escrites en \solt{blau}. Els dibuixos de les construccions són a mida real; els que es fan a mà alçada o al quadriculat poden tindre altres solucions correctes (per exemple, en els exercicis 5, 13 i 27).",
-                    r"Las respuestas están escritas en \solt{azul}. Los dibujos de las construcciones están a tamaño real; los que se hacen a mano alzada o en la cuadrícula pueden tener otras soluciones correctas (por ejemplo, en los ejercicios 5, 13 y 27).")
+\small ''' + (T(r"Les respostes estan escrites en \solt{blau}. Els dibuixos de les construccions són a mida real; els que es fan a mà alçada o al quadriculat poden tindre altres solucions correctes (per exemple, en els exercicis 5, 12 i 26).",
+                    r"Las respuestas están escritas en \solt{azul}. Los dibujos de las construcciones están a tamaño real; los que se hacen a mano alzada o en la cuadrícula pueden tener otras soluciones correctas (por ejemplo, en los ejercicios 5, 12 y 26).")
              if sol else T(r"Exercicis de tres nivells:\quad \estrelles{1}\ fàcil \qquad \estrelles{2}\ mitjà \qquad \estrelles{3}\ repte.\\[2pt] Tin a mà el \textbf{regle}, l'\textbf{escaire}, el \textbf{compàs}, el \textbf{transportador} i colors. Llig bé cada exercici i fes els dibuixos amb cura!",
                            r"Ejercicios de tres niveles:\quad \estrelles{1}\ fácil \qquad \estrelles{2}\ medio \qquad \estrelles{3}\ reto.\\[2pt] Ten a mano la \textbf{regla}, la \textbf{escuadra}, el \textbf{compás}, el \textbf{transportador} y colores. ¡Lee bien cada ejercicio y haz los dibujos con cuidado!")) + r'''
 \end{tcolorbox}

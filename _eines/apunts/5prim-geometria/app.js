@@ -1056,7 +1056,9 @@
     var inp = h("input", { type: "range", min: min, max: max, step: step || 1, value: val }, row);
     var out = h("output", {}, row, val + un);
     inp.addEventListener("input", function () { out.textContent = inp.value + un; onCh(); });
-    return function () { return +inp.value; };
+    var get = function () { return +inp.value; };
+    get.set = function (v) { inp.value = v; out.textContent = inp.value + un; };
+    return get;
   }
 
   /* ---------- 2. construcció d'un triangle ---------- */
@@ -1065,11 +1067,13 @@
     var setup = function (box, onCh) {
       var seg = h("div", { class: "seg-ctl", style: "flex-wrap:wrap" }, box);
       var M = [["sss", L3("3 costats", "3 lados", "3 sides")], ["sas", L3("2 costats i 1 angle", "2 lados y 1 ángulo", "2 sides, 1 angle")], ["asa", L3("1 costat i 2 angles", "1 lado y 2 ángulos", "1 side, 2 angles")]];
-      var mb = M.map(function (m) { var b = h("button", { type: "button" }, seg, m[1]); b.addEventListener("click", function () { mode = m[0]; sync(); onCh(); }); return b; });
+      var mb = M.map(function (m) { var b = h("button", { type: "button" }, seg, m[1]); b.addEventListener("click", function () { mode = m[0]; sync(); chS(); }); return b; });
       var sl = h("div", { class: "sliders", style: "margin-top:10px" }, box);
       var rows = {};
       function row(k) { rows[k] = h("div", {}, sl); return rows[k]; }
-      var c = slider(row("c"), "c", 3, 9, 7, onCh), b = slider(row("b"), "b", 2, 8, 5, onCh), a = slider(row("a"), "a", 2, 9, 6, onCh);
+      var c = slider(row("c"), "c", 3, 9, 7, chS), b = slider(row("b"), "b", 2, 8, 5, chS), a = slider(row("a"), "a", 2, 9, 6, chS);
+      /* amb 3 costats, el costat a s'ajusta sol perquè el triangle sempre es puga construir */
+      function chS() { if (mode === "sss") a.set(clamp(a(), Math.abs(b() - c()) + 1, b() + c() - 1)); onCh(); }
       var A = slider(row("A"), "Â", 20, 150, 60, onCh, 5, "°"), Bn = slider(row("B"), "B̂", 20, 140, 50, onCh, 5, "°");
       var SHOW = { sss: ["c", "b", "a"], sas: ["c", "b", "A"], asa: ["c", "A", "B"] };
       function sync() {
@@ -1138,35 +1142,29 @@
     setup.plan = function (p) { return mode === "sas" ? planSAS(p) : mode === "asa" ? planASA(p) : planSSS(p); };
     function planSSS(p) {
       var a = p.a, b = p.b, c = p.c, x0 = 8 - c / 2;
-      var ok = a + b > c && a + c > b && b + c > a;
-      var xC = (b * b - a * a + c * c) / (2 * c), hC = ok ? Math.sqrt(Math.max(0, b * b - xC * xC)) : 9, y0 = Math.min(10.4, 6.4 + hC / 2);
+      var xC = (b * b - a * a + c * c) / (2 * c), hC = Math.sqrt(Math.max(0, b * b - xC * xC)), y0 = Math.min(10.4, 6.4 + hC / 2);
       var A = P(x0 * U, y0 * U), Bp = P((x0 + c) * U, y0 * U);
-      var C = ok ? P((x0 + xC) * U, (y0 - Math.sqrt(Math.max(0, b * b - xC * xC))) * U) : null;
-      var tA = ok ? Math.atan2(C.y - A.y, C.x - A.x) : -PI / 2, tB = ok ? Math.atan2(C.y - Bp.y, C.x - Bp.x) : -PI / 2;
-      var spA = ok ? .42 : 1.2, spB = ok ? .42 : 1.2;
-      if (!ok) { tA = -PI / 2 + .2; tB = -PI / 2 - .2; }
+      var C = P((x0 + xC) * U, (y0 - hC) * U);
+      var tA = Math.atan2(C.y - A.y, C.x - A.x), tB = Math.atan2(C.y - Bp.y, C.x - Bp.x), sp = .42;
       var steps = [
         { text: function () { return T("Amb el <b>regle</b>, dibuixem el costat <b>c = " + c + " cm</b>. Els seus extrems són els vèrtexs <b>A</b> i <b>B</b>.", "Con la <b>regla</b>, dibujamos el lado <b>c = " + c + " cm</b>. Sus extremos son los vértices <b>A</b> y <b>B</b>.", "With the <b>ruler</b>, we draw side <b>c = " + c + " cm</b>. Its ends are vertices <b>A</b> and <b>B</b>."); },
           acts: [{ t: "ruler", a: A, b: Bp }, { t: "pt", p: A, label: "A", off: P(-14, 22) }, { t: "pt", p: Bp, label: "B", off: P(14, 22) }] },
         { text: function () { return T("Obrim el <b>compàs</b> " + b + " cm (la mida de b). Punxem en <b>A</b> i fem un arc.", "Abrimos el <b>compás</b> " + b + " cm (la medida de b). Pinchamos en <b>A</b> y hacemos un arco.", "We open the <b>compass</b> to " + b + " cm (length b). Needle on <b>A</b>, and we draw an arc."); },
-          acts: [{ t: "arc", c: A, r: b * U, a0: tA - spA, a1: tA + spA }] },
+          acts: [{ t: "arc", c: A, r: b * U, a0: tA - sp, a1: tA + sp }] },
         { text: function () { return T("Ara obrim el compàs " + a + " cm (la mida de a). Punxem en <b>B</b> i fem un altre arc.", "Ahora abrimos el compás " + a + " cm (la medida de a). Pinchamos en <b>B</b> y hacemos otro arco.", "Now we open the compass to " + a + " cm (length a). Needle on <b>B</b>, and we draw another arc."); },
-          acts: [{ t: "arc", c: Bp, r: a * U, a0: tB + spB, a1: tB - spB }] }
+          acts: [{ t: "arc", c: Bp, r: a * U, a0: tB + sp, a1: tB - sp }] }
       ];
-      if (!ok) steps.push({ text: function () { return T("😮 <b>Els arcs no es tallen!</b> Amb aquestes mides no es pot fer un triangle: el costat més llarg és massa llarg. Canvia les mides.", "😮 <b>¡Los arcos no se cortan!</b> Con estas medidas no se puede hacer un triángulo: el lado más largo es demasiado largo. Cambia las medidas.", "😮 <b>The arcs don't cross!</b> With these lengths there's no triangle: the longest side is too long. Change the lengths."); }, acts: [] });
-      else {
-        var info = triInfo([A, Bp, C]);
-        steps.push({ text: function () { return T("On es tallen els dos arcs hi ha el tercer vèrtex: <b>C</b>.", "Donde se cortan los dos arcos está el tercer vértice: <b>C</b>.", "Where the two arcs cross is the third vertex: <b>C</b>."); },
-          acts: [{ t: "pt", p: C, label: "C", off: P(0, -22) }] });
-        steps.push({ text: function () { return T("Amb el regle, unim <b>C</b> amb <b>A</b> i <b>C</b> amb <b>B</b>.", "Con la regla, unimos <b>C</b> con <b>A</b> y <b>C</b> con <b>B</b>.", "With the ruler, we join <b>C</b> to <b>A</b> and <b>C</b> to <b>B</b>."); },
-          acts: [{ t: "ruler", a: A, b: C }, { t: "ruler", a: Bp, b: C }] });
-        var cen = centroid([A, Bp, C]);
-        function lp(p1, p2) { var m = mid(p1, p2); return add(m, mul(unit(sub(m, cen)), 26)); }
-        steps.push({ text: function () { return T("🎉 Ja tenim el triangle! És <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> i <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>.", "🎉 ¡Ya tenemos el triángulo! Es <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> y <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>.", "🎉 There's our triangle! It's <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> and <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>."); },
-          acts: [{ t: "fill", pts: [A, Bp, C] }, { t: "len", p: lp(A, Bp), text: "c = " + c + " cm" }, { t: "len", p: lp(A, C), text: "b = " + b + " cm" }, { t: "len", p: lp(Bp, C), text: "a = " + a + " cm" }] });
-      }
+      var info = triInfo([A, Bp, C]);
+      steps.push({ text: function () { return T("On es tallen els dos arcs hi ha el tercer vèrtex: <b>C</b>.", "Donde se cortan los dos arcos está el tercer vértice: <b>C</b>.", "Where the two arcs cross is the third vertex: <b>C</b>."); },
+        acts: [{ t: "pt", p: C, label: "C", off: P(0, -22) }] });
+      steps.push({ text: function () { return T("Amb el regle, unim <b>C</b> amb <b>A</b> i <b>C</b> amb <b>B</b>.", "Con la regla, unimos <b>C</b> con <b>A</b> y <b>C</b> con <b>B</b>.", "With the ruler, we join <b>C</b> to <b>A</b> and <b>C</b> to <b>B</b>."); },
+        acts: [{ t: "ruler", a: A, b: C }, { t: "ruler", a: Bp, b: C }] });
+      var cen = centroid([A, Bp, C]);
+      function lp(p1, p2) { var m = mid(p1, p2); return add(m, mul(unit(sub(m, cen)), 26)); }
+      steps.push({ text: function () { return T("🎉 Ja tenim el triangle! És <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> i <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>.", "🎉 ¡Ya tenemos el triángulo! Es <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> y <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>.", "🎉 There's our triangle! It's <b>" + TN(SIDE_N[info.sk]).toLowerCase() + "</b> and <b>" + TN(ANG_N[info.ak]).toLowerCase() + "</b>."); },
+        acts: [{ t: "fill", pts: [A, Bp, C] }, { t: "len", p: lp(A, Bp), text: "c = " + c + " cm" }, { t: "len", p: lp(A, C), text: "b = " + b + " cm" }, { t: "len", p: lp(Bp, C), text: "a = " + a + " cm" }] });
       return {
-        steps: steps, happy: ok, center: ok ? centroid([A, Bp, C]) : P(A.x + c * U / 2, A.y - 100),
+        steps: steps, happy: true, center: centroid([A, Bp, C]),
         intro: function () { return T("Volem un triangle amb els costats <b>a = " + a + " cm</b>, <b>b = " + b + " cm</b> i <b>c = " + c + " cm</b>. Prem «Següent pas»!", "Queremos un triángulo con los lados <b>a = " + a + " cm</b>, <b>b = " + b + " cm</b> y <b>c = " + c + " cm</b>. ¡Pulsa «Siguiente paso»!", "We want a triangle with sides <b>a = " + a + " cm</b>, <b>b = " + b + " cm</b> and <b>c = " + c + " cm</b>. Press “Next step”!"); }
       };
     }
